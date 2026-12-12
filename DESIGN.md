@@ -62,7 +62,8 @@ TTL, a new sub-task (fresh context), session start.
 2. **Context integrity: an observed Ownership finding.** Switching Nemotron/Groq → Gemini mid-session gave
    `HTTP 400 "Function call is missing a thought_signature in functionCall parts"`. Gemini 3.x
    requires a signature on every earlier tool call, and calls made by another provider have none. Evidence:
-   the first switch test (pool v3) and `traces/switch-test/decisions.jsonl` (pool v4, after the fix). Fix:
+   `traces/switch-test-pool-v3-400/decisions.jsonl`, call 1 (the error) and
+   `traces/switch-test/decisions.jsonl` (pool v4, after the fix: `foreign_tool_calls_patched: 1`, call succeeds). Fix:
    in `before_provider_request` we add Google's documented placeholder signature only where it is missing,
    and log `foreign_tool_calls_patched`. The cost: Gemini cannot use its own reasoning state for those calls.
 3. **Provider quirks follow the model, not the task.** gpt-oss-20b on Groq sometimes emits the tool name

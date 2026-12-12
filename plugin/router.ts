@@ -277,6 +277,8 @@ export function routerExtension(pi: any) {
     const served = `${m.provider}/${m.model}`;
     const rec = { ...st.pending, reported_usage: { input: u.input, cached: u.cacheRead, cache_write: u.cacheWrite, output: u.output, provider_cost: u.cost?.total ?? null },
       list_price_usd: +usd.toFixed(6), latency_ms: latency, served_model: served,
+      throttle_wait_ms: (globalThis as any).__throttle?.lastWaitMs ?? null,
+      latency_ms_excl_throttle: latency - ((globalThis as any).__throttle?.lastWaitMs ?? 0),
       // Guard G1 check (interim scenario "The unexpectedly expensive switch"): compare the estimator's
       // cache state with what the provider reported. A mismatch is logged, never hidden.
       estimate_check: st.pending.level === "call" ? {

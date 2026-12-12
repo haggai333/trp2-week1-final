@@ -1,0 +1,35 @@
+{
+  "task": "throttle-test",
+  "routing_off": false,
+  "engine": "rules",
+  "calls": 5,
+  "switches": 1,
+  "model_mix": {
+    "groq/openai/gpt-oss-20b": {
+      "calls": 1,
+      "usd": 0.00019394000000000003
+    },
+    "google/gemini-3.5-flash-lite": {
+      "calls": 4,
+      "usd": 0.0021751
+    }
+  },
+  "cost_usd_list_price": 0.002369,
+  "tokens": {
+    "input": 5754,
+    "cached": 512,
+    "write": 0,
+    "output": 329
+  },
+  "cache_hit_rate": 0.0817,
+  "median_latency_ms": 1063,
+  "estimate_if_pinned_to_A_usd": {
+    "value": 0.002564,
+    "label": "estimate: same reported tokens priced at the pinned model; ignores that A would take a different path"
+  },
+  "floor_hit": null,
+  "step_ups": {},
+  "provider_error_recoveries": 0,
+  "policy_version": 5,
+  "policy_sha": "cb788695a8ca"
+}

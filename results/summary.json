@@ -67,28 +67,33 @@
     "cfg": "A",
     "task": "nesquena__hermes-webui-330_interface",
     "suffix": ".final2",
-    "reward": null,
+    "reward": "0",
     "passed": false,
-    "calls": 0,
-    "calls_error": 0,
-    "calls_429": 0,
+    "calls": 20,
+    "calls_error": 2,
+    "calls_429": 1,
     "tokens": {
-      "input": 0,
-      "cached": 0,
+      "input": 71856,
+      "cached": 268606,
       "write": 0,
-      "output": 0
+      "output": 2869
     },
-    "cache_hit_rate": null,
+    "cache_hit_rate": 0.7889,
     "cost_usd": {
-      "uncached": 0.0,
-      "cached": 0.0,
-      "output": 0.0
+      "uncached": 0.021557,
+      "cached": 0.008058,
+      "output": 0.007173
     },
-    "cost_total_usd": 0.0,
-    "median_latency_ms_per_call": null,
-    "wall_clock_s": null,
+    "cost_total_usd": 0.036787,
+    "median_latency_ms_per_call": 954.0,
+    "wall_clock_s": 147,
     "model_switches": 0,
-    "calls_per_model": {}
+    "calls_per_model": {
+      "gemini-3.5-flash-lite": {
+        "calls": 20,
+        "errors": 2
+      }
+    }
   },
   {
     "cfg": "A",
@@ -397,6 +402,33 @@
     "cost_total_usd": 0.0,
     "median_latency_ms_per_call": null,
     "wall_clock_s": 30,
+    "model_switches": 0,
+    "calls_per_model": {}
+  },
+  {
+    "cfg": "Best",
+    "task": "nesquena__hermes-webui-330_interface",
+    "suffix": ".final2",
+    "reward": null,
+    "passed": false,
+    "calls": 0,
+    "calls_error": 0,
+    "calls_429": 0,
+    "tokens": {
+      "input": 0,
+      "cached": 0,
+      "write": 0,
+      "output": 0
+    },
+    "cache_hit_rate": null,
+    "cost_usd": {
+      "uncached": 0.0,
+      "cached": 0.0,
+      "output": 0.0
+    },
+    "cost_total_usd": 0.0,
+    "median_latency_ms_per_call": null,
+    "wall_clock_s": null,
     "model_switches": 0,
     "calls_per_model": {}
   }

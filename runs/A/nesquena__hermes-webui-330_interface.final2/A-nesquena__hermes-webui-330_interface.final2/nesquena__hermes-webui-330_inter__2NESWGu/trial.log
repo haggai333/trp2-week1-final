@@ -16,3 +16,6 @@ lines.on("line", line => {
         fs.writeFileSync(1, line + "\n");
     }
 });' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to /home/ubuntu/trp2-week1-final/runs/A/nesquena__hermes-webui-330_interface.final2/A-nesquena__hermes-webui-330_interface.final2/nesquena__hermes-webui-330_inter__2NESWGu/agent/trajectory.json
+Collecting main service artifacts

@@ -1,0 +1,5 @@
+{"ts":"2026-12-12T15:35:13.005Z","call":1,"provider":"groq","throttled":false,"wait_ms":0,"est_prompt_tokens":1488,"window_requests_before":0,"window_tokens_before":0}
+{"ts":"2026-12-12T15:35:13.411Z","call":2,"provider":"google","throttled":true,"wait_ms":0,"est_prompt_tokens":1365,"window_requests_before":0,"window_tokens_before":0}
+{"ts":"2026-12-12T15:35:16.068Z","call":3,"provider":"google","throttled":true,"wait_ms":0,"est_prompt_tokens":1531,"window_requests_before":1,"window_tokens_before":1365}
+{"ts":"2026-12-12T15:36:13.505Z","call":4,"provider":"google","throttled":true,"wait_ms":56369,"est_prompt_tokens":1690,"window_requests_before":1,"window_tokens_before":1570}
+{"ts":"2026-12-12T15:36:16.119Z","call":5,"provider":"google","throttled":true,"wait_ms":1772,"est_prompt_tokens":1740,"window_requests_before":1,"window_tokens_before":1674}

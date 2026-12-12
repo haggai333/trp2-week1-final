@@ -1,0 +1,4 @@
+All steps completed successfully:
+1. Read `calc.py`.
+2. Fixed the bug in `add` (changed `a - b` to `a + b`).
+3. Ran `python3 -c "import calc; print(calc.add(2,3))"` resulting in `5`.
