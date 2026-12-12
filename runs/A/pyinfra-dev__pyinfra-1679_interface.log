@@ -1,0 +1,27 @@
+LiteLLM could not resolve model 'google/gemini-3.8-flash'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'google/gemini-3.8-flash'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:48 0:00:00
+adhoc • pi • google/gemini-3.8-flash
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 48s
+Results written to 
+/home/ubuntu/trp2-week1-final/runs/A/pyinfra-dev__pyinfra-1679_interface/A-pyinf
+ra-dev__pyinfra-1679_interface/result.json
+Inspect results by running `harbor view 
+/home/ubuntu/trp2-week1-final/runs/A/pyinfra-dev__pyinfra-1679_interface`
+Share results by running `harbor upload 
+/home/ubuntu/trp2-week1-final/runs/A/pyinfra-dev__pyinfra-1679_interface/A-pyinf
+ra-dev__pyinfra-1679_interface`
+

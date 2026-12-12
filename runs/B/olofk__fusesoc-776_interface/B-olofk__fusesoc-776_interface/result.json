@@ -2,20 +2,39 @@
     "schema_version": 1,
     "id": "20cb7bbd-d351-4d53-b998-becf58e7f00a",
     "started_at": "2026-12-12T15:03:27.971595",
-    "updated_at": "2026-12-12T15:03:28.047798Z",
-    "finished_at": null,
+    "updated_at": "2026-12-12T15:05:06.307322",
+    "finished_at": "2026-12-12T15:05:06.307322",
     "n_total_trials": 1,
     "stats": {
-        "n_completed_trials": 0,
+        "n_completed_trials": 1,
         "n_errored_trials": 0,
-        "n_running_trials": 1,
+        "n_running_trials": 0,
         "n_pending_trials": 0,
         "n_cancelled_trials": 0,
         "n_retries": 0,
-        "evals": {},
-        "n_input_tokens": null,
-        "n_cache_tokens": null,
-        "n_output_tokens": null,
+        "evals": {
+            "pi__nvidia/nemotron-3.5-super-vl:free__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "olofk__fusesoc-776_interface__e28AAp7"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 155654,
+        "n_cache_tokens": 108400,
+        "n_output_tokens": 2637,
         "cost_usd": null
     }
 }

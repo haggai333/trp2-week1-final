@@ -1,1 +1,62 @@
 [2026-12-12T14:55:38Z] START A nesquena__hermes-webui-330_interface
+LiteLLM could not resolve model 'google/gemini-3.8-flash'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+Tip: There are many benchmarks available in Harbor's registry.
+Run `harbor datasets list` to see all available datasets.
+
+LiteLLM could not resolve model 'google/gemini-3.8-flash'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:09:59 0:00:00
+adhoc • pi • google/gemini-3.8-flash
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 9m 59s
+Results written to 
+/home/ubuntu/trp2-week1-final/runs/A/nesquena__hermes-webui-330_interface/A-nesq
+uena__hermes-webui-330_interface/result.json
+Inspect results by running `harbor view 
+/home/ubuntu/trp2-week1-final/runs/A/nesquena__hermes-webui-330_interface`
+Share results by running `harbor upload 
+/home/ubuntu/trp2-week1-final/runs/A/nesquena__hermes-webui-330_interface/A-nesq
+uena__hermes-webui-330_interface`
+
+[2026-12-12T15:05:48Z] END A nesquena__hermes-webui-330_interface
+[2026-12-12T15:05:48Z] START A pyinfra-dev__pyinfra-1679_interface
+LiteLLM could not resolve model 'google/gemini-3.8-flash'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'google/gemini-3.8-flash'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:48 0:00:00
+adhoc • pi • google/gemini-3.8-flash
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 48s
+Results written to 
+/home/ubuntu/trp2-week1-final/runs/A/pyinfra-dev__pyinfra-1679_interface/A-pyinf
+ra-dev__pyinfra-1679_interface/result.json
+Inspect results by running `harbor view 
+/home/ubuntu/trp2-week1-final/runs/A/pyinfra-dev__pyinfra-1679_interface`
+Share results by running `harbor upload 
+/home/ubuntu/trp2-week1-final/runs/A/pyinfra-dev__pyinfra-1679_interface/A-pyinf
+ra-dev__pyinfra-1679_interface`
+
+[2026-12-12T15:06:44Z] END A pyinfra-dev__pyinfra-1679_interface
+[2026-12-12T15:06:44Z] START A copier-org__copier-2646
