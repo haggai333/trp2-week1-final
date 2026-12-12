@@ -1,0 +1,31 @@
+{
+  "task": "switch-test",
+  "routing_off": false,
+  "engine": "rules",
+  "calls": 5,
+  "switches": 1,
+  "model_mix": {
+    "groq/openai/gpt-oss-20b": {
+      "calls": 1,
+      "usd": 0.0002479
+    },
+    "google/gemini-3.5-flash-lite": {
+      "calls": 4,
+      "usd": 0.0031234999999999995
+    }
+  },
+  "cost_usd_list_price": 0.003371,
+  "tokens": {
+    "input": 8319,
+    "cached": 0,
+    "write": 0,
+    "output": 491
+  },
+  "cache_hit_rate": 0,
+  "median_latency_ms": 698,
+  "estimate_if_pinned_to_A_usd": {
+    "value": 0.003723,
+    "label": "estimate: same reported tokens priced at the pinned model; ignores that A would take a different path"
+  },
+  "floor_hit": null
+}

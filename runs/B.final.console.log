@@ -1,0 +1,27 @@
+[2026-12-12T15:20:39Z] START B olofk__fusesoc-776_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:36 0:00:00
+adhoc • pi • openai/gpt-oss-20b
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 36s
+Results written to 
+/home/ubuntu/trp2-week1-final/runs/B/olofk__fusesoc-776_interface.final/B-olofk_
+_fusesoc-776_interface.final/result.json
+Inspect results by running `harbor view 
+/home/ubuntu/trp2-week1-final/runs/B/olofk__fusesoc-776_interface.final`
+Share results by running `harbor upload 
+/home/ubuntu/trp2-week1-final/runs/B/olofk__fusesoc-776_interface.final/B-olofk_
+_fusesoc-776_interface.final`
+
+[2026-12-12T15:21:22Z] END B olofk__fusesoc-776_interface
