@@ -25,9 +25,12 @@
 | Best | nesquena__hermes-webui-330_interface | .final | None | 0 (0/0) | 0 | 0 | 0 | None | 0.0000 (0.0000/0.0000/0.0000) | None | 30 (None) | 0 |  | "" |
 | Best | nesquena__hermes-webui-330_interface | .final2 | None | 0 (0/0) | 0 | 0 | 0 | None | 0.0000 (0.0000/0.0000/0.0000) | None | 28 (None) | 0 |  | "" |
 | Best | nesquena__hermes-webui-330_interface | .final3 | 0 | 41 (1/0) | 144800 | 910301 | 7477 | 0.8628 | 0.0877 (0.0421/0.0273/0.0182) | 1390 | 380 (116.4) | 1 | openai/gpt-oss-20b:4; gemini-3.5-flash-lite:37 | {"step_up.provider_error": 1} |
+| Best | nesquena__hermes-webui-330_interface | .fix1 | 0 | 41 (0/0) | 159391 | 1811704 | 15801 | 0.9191 | 0.1402 (0.0467/0.0544/0.0392) | 4272.0 | 728 (124.1) | 1 | openai/gpt-oss-20b:4; gemini-3.5-flash-lite:37 | {"step_up.no_progress": 1} |
 | Best | pyinfra-dev__pyinfra-1679_interface | .final3 | 0 | 31 (4/0) | 157660 | 773771 | 19983 | 0.8307 | 0.1198 (0.0470/0.0232/0.0495) | 6843 | 368 (186.3) | 3 | openai/gpt-oss-20b:3; gemini-3.5-flash-lite:28 | {"step_up.provider_error": 2} |
+| Best | pyinfra-dev__pyinfra-1679_interface | .fix1 | 1 | 34 (1/1) | 125257 | 916608 | 29580 | 0.8798 | 0.1368 (0.0365/0.0276/0.0727) | 2368 | 420 (180.5) | 1 | openai/gpt-oss-20b:4; gemini-3.5-flash-lite:30 | {"step_up.no_progress": 1} |
 | Best | copier-org__copier-2646 | .final3 | 0 | 2 (0/0) | 3022 | 0 | 103 | 0.0 | 0.0006 (0.0005/0.0000/0.0000) | 445.0 | 1240 (1240.0) | 0 | openai/gpt-oss-20b:2 | {} |
 | Best | copier-org__copier-2646 | .fix1 | 0 | 41 (0/0) | 128100 | 519315 | 1291 | 0.8021 | 0.0554 (0.0371/0.0156/0.0027) | 761.0 | 286 (130.5) | 1 | openai/gpt-oss-20b:4; gemini-3.5-flash-lite:37 | {"step_up.no_progress": 1} |
 | Best | olofk__fusesoc-776_interface | .final3 | 0 | 3 (0/0) | 10268 | 0 | 133 | 0.0 | 0.0018 (0.0017/0.0000/0.0000) | 504 | 1239 (1239.0) | 0 | openai/gpt-oss-20b:3 | {} |
 | Best | olofk__fusesoc-776_interface | .fix1 | 0 | 41 (1/0) | 157412 | 1760663 | 18375 | 0.9179 | 0.1446 (0.0460/0.0529/0.0457) | 15634 | 772 (204.6) | 1 | openai/gpt-oss-20b:4; gemini-3.5-flash-lite:37 | {"step_up.provider_error": 1} |
 | Best | sigma67__ytmusicapi-909_interface | .final3 | 0 | 41 (1/0) | 138646 | 924930 | 17651 | 0.8696 | 0.1123 (0.0407/0.0278/0.0439) | 1655 | 389 (142.0) | 1 | openai/gpt-oss-20b:4; gemini-3.5-flash-lite:37 | {"step_up.provider_error": 1} |
+| Best | sigma67__ytmusicapi-909_interface | .fix1 | 0 | 4 (2/1) | 4470 | 0 | 121 | 0.0 | 0.0008 (0.0008/0.0000/0.0000) | 442.5 | 98 (98.0) | 1 | openai/gpt-oss-20b:3; gemini-3.5-flash-lite:1 | {"step_up.provider_error": 1} |

@@ -1,0 +1,37 @@
+{
+  "task": "sigma67__ytmusicapi-909_interface",
+  "routing_off": false,
+  "engine": "rules",
+  "calls": 4,
+  "switches": 1,
+  "model_mix": {
+    "groq/openai/gpt-oss-20b": {
+      "calls": 3,
+      "usd": 0.0008034600000000001
+    },
+    "google/gemini-3.5-flash-lite": {
+      "calls": 1,
+      "usd": 0
+    }
+  },
+  "cost_usd_list_price": 0.000803,
+  "tokens": {
+    "input": 4470,
+    "cached": 0,
+    "write": 0,
+    "output": 121
+  },
+  "cache_hit_rate": 0,
+  "median_latency_ms": 23763,
+  "estimate_if_pinned_to_A_usd": {
+    "value": 0.001643,
+    "label": "estimate: same reported tokens priced at the pinned model; ignores that A would take a different path"
+  },
+  "floor_hit": null,
+  "step_ups": {
+    "step_up.provider_error": 1
+  },
+  "provider_error_recoveries": 1,
+  "policy_version": 6,
+  "policy_sha": "5ef902c8cde4"
+}

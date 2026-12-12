@@ -42,11 +42,13 @@ hdr = ("| Config | Attempt | Passed / run (of 5) | Cost per passed task $ (uncac
        "Cache hit rate | Median latency / call (ms) | Median wall-clock / task s (excl. throttle wait) | Switches | Calls per model | Step-ups |")
 out += [hdr, "|" + "---|" * 11]
 specs = [("A", ".final3", TASKS), ("B", ".final3", TASKS), ("Best", ".final3", TASKS),
-         ("Best", ".fix1", ["copier-org__copier-2646", "olofk__fusesoc-776_interface"])]
+         ("Best", ".fix1", ["copier-org__copier-2646", "olofk__fusesoc-776_interface"]),
+         ("Best", ".fix1", ["nesquena__hermes-webui-330_interface", "pyinfra-dev__pyinfra-1679_interface",
+                            "sigma67__ytmusicapi-909_interface"])]  # 3 remaining tasks, predicted first (PREDICTIONS.md)
 data = []
 for cfg, suf, tasks in specs:
     a = agg(cfg, suf, tasks)
-    label = {"A": "A: Pi pinned strong", "B": "B: Pi pinned cheap", "Best": "Best: Pi + router"}[cfg] + (" **after fix (v6), 2 tasks only**" if suf == ".fix1" else "")
+    label = {"A": "A: Pi pinned strong", "B": "B: Pi pinned cheap", "Best": "Best: Pi + router"}[cfg] + ((" **after fix (v6), 2 tasks only**" if len(tasks) == 2 else " **after fix (v6), 3 remaining tasks (predicted first)**") if suf == ".fix1" else "")
     if a is None:
         out.append(f"| {label} | {suf} | not run | — | — | — | — | — | — | — | — |"); continue
     data.append(a)

@@ -1,0 +1,37 @@
+{
+  "task": "pyinfra-dev__pyinfra-1679_interface",
+  "routing_off": false,
+  "engine": "rules",
+  "calls": 34,
+  "switches": 1,
+  "model_mix": {
+    "groq/openai/gpt-oss-20b": {
+      "calls": 4,
+      "usd": 0.00178919
+    },
+    "google/gemini-3.5-flash-lite": {
+      "calls": 30,
+      "usd": 0.13504149999999998
+    }
+  },
+  "cost_usd_list_price": 0.136831,
+  "tokens": {
+    "input": 125257,
+    "cached": 916608,
+    "write": 0,
+    "output": 29580
+  },
+  "cache_hit_rate": 0.8798,
+  "median_latency_ms": 4786,
+  "estimate_if_pinned_to_A_usd": {
+    "value": 0.139025,
+    "label": "estimate: same reported tokens priced at the pinned model; ignores that A would take a different path"
+  },
+  "floor_hit": null,
+  "step_ups": {
+    "step_up.no_progress": 1
+  },
+  "provider_error_recoveries": 0,
+  "policy_version": 6,
+  "policy_sha": "5ef902c8cde4"
+}

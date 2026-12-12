@@ -52,6 +52,12 @@ for f in glob.glob("runs/Best/*/*/*/agent/router/receipt.json"):
 # ---- explicit headline checks ----
 S = json.load(open("results/summary.json"))
 def rows(cfg, suf): return [r for r in S if r["cfg"] == cfg and r["suffix"] == suf]
+FIX1_OLD = ("copier-org__copier-2646", "olofk__fusesoc-776_interface")  # .fix1 on the 3 other tasks: checked below (PREDICTIONS.md)
+_rows = rows
+def rows(cfg, suf, new=False):
+    rs = _rows(cfg, suf)
+    if suf != ".fix1": return rs
+    return [r for r in rs if (r["task"] in FIX1_OLD) != new]
 fails = []
 def check(name, got, want):
     ok = got == want
@@ -61,6 +67,8 @@ check("A passes .final3", sum(r["passed"] for r in rows("A", ".final3")), 2)
 check("B passes .final3", sum(r["passed"] for r in rows("B", ".final3")), 0)
 check("Best passes .final3", sum(r["passed"] for r in rows("Best", ".final3")), 0)
 check("Best passes .fix1", sum(r["passed"] for r in rows("Best", ".fix1")), 0)
+check("Best passes .fix1 (3 remaining tasks)", sum(r["passed"] for r in rows("Best", ".fix1", new=True)), 1)
+check("Best .fix1 runs (3 remaining tasks)", len(rows("Best", ".fix1", new=True)), 3)
 check("runs per cfg .final3", [len(rows(c, ".final3")) for c in ("A", "B", "Best")], [5, 5, 5])
 check("A total cost", round(sum(r["cost_total_usd"] for r in rows("A", ".final3")), 4), 0.7780)
 check("Best total cost", round(sum(r["cost_total_usd"] for r in rows("Best", ".final3")), 4), 0.3221)

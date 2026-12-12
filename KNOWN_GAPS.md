@@ -28,7 +28,9 @@ Every gap we know of, most important first.
    Earlier attempts without these settings are kept and labelled (`pilot`, `.final`, `.final2`), not hidden.
 7. **B (pool v4) ran with the same retry and throttle settings, but its first pool-v4 attempt
    (`runs/B/olofk__fusesoc-776_interface.final`) ran before them.** That attempt failed on a 400, which is never retried.
-8. **Latency target (30 s/call) is recorded but not enforced.** No rule avoids a slow model yet.
+8. **Latency target (30 s/call) is recorded in traces, NOT enforced.** `latency_target_ms_per_call` is in `policy.yaml`,
+   but `plugin/router.ts` only checks that the field exists (guard G0); no rule uses it, so a slow model is never avoided. POLICY.md says so (section 3). The grader
+   flagged that POLICY.md described it as a rule; it is now marked as not enforced.
 9. **Routing level 2 (`delegate_subtask`) was never called on a held-out run** (checked: all 7 Best decisions.jsonl,
    0 `level: "subtask"` records). It is shown only by an offline test with a fake child. The `score` engine was never
    selected for a run (no record has `engine: "score"`). Step-down fired once on a held-out run (pyinfra line 16, F5).

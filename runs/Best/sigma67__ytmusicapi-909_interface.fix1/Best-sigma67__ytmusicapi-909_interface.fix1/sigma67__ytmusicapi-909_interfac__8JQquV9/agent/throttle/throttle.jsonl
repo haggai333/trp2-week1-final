@@ -1,0 +1,4 @@
+{"ts":"2026-12-12T18:47:15.699Z","call":1,"provider":"groq","throttled":false,"wait_ms":0,"est_prompt_tokens":2073,"window_requests_before":0,"window_tokens_before":0}
+{"ts":"2026-12-12T18:47:16.171Z","call":2,"provider":"groq","throttled":false,"wait_ms":0,"est_prompt_tokens":2515,"window_requests_before":1,"window_tokens_before":1810}
+{"ts":"2026-12-12T18:47:16.604Z","call":3,"provider":"groq","throttled":false,"wait_ms":0,"est_prompt_tokens":5657,"window_requests_before":2,"window_tokens_before":4470}
+{"ts":"2026-12-12T18:47:40.406Z","call":4,"provider":"google","throttled":true,"wait_ms":0,"est_prompt_tokens":5687,"window_requests_before":0,"window_tokens_before":0}

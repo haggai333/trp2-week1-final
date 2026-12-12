@@ -44,3 +44,4 @@ Gemini 3.5-flash-lite free daily limit: not published; recorded here if hit.
 
 All `.final3` and `.fix1` runs finished before the cutoffs (A/Best 20:45 EAT, B 21:30 EAT): no task is "not run".
 Per-task numbers: RESULTS.md (generated from `results/summary.json`).
+- `.fix1` (3 remaining): Best after fix (v6) on nesquena, pyinfra, sigma67, 21:27–21:48 EAT, after PREDICTIONS.md was pushed (commit 1d2d475). 1 / 3 passed.

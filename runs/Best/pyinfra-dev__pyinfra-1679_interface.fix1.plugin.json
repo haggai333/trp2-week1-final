@@ -1,0 +1,8 @@
+{
+  "run": "runs/Best/pyinfra-dev__pyinfra-1679_interface.fix1",
+  "run_start_utc": "2026-12-12T18:39:50.550973+00:00",
+  "plugin_commit": "62dbbd8",
+  "plugin_commit_subject": "policy v6: tool guard (bash timeout 60 s default / 300 s cap; block grep/find/ls on .. or /) after Best hung on copier + olofk; offline test",
+  "router_ts_sha256_12": "3e626f5ab585",
+  "method": "newest commit (git-log order) touching plugin/ committed before run start; start = meta mtime - wall_clock_s. Note: the author rewrite at 15:41 UTC reset older commit times, all runs here started after it."
+}

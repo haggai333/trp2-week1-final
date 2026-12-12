@@ -4,3 +4,4 @@
 | B: Pi pinned cheap | .final3 | 0 / 5 | no passes | 0.0056 | 11.1% | 462 | 129 (129) | 0 | openai/gpt-oss-20b: 16 | — |
 | Best: Pi + router | .final3 | 0 / 5 | no passes | 0.3221 | 85.2% | 1390 | 389 (186) | 5 | openai/gpt-oss-20b: 16; gemini-3.5-flash-lite: 102 | {"step_up.provider_error": 4} |
 | Best: Pi + router **after fix (v6), 2 tasks only** | .fix1 | 0 / 2 | no passes | 0.2000 | 88.9% | 8198 | 529 (168) | 2 | openai/gpt-oss-20b: 8; gemini-3.5-flash-lite: 74 | {"step_up.no_progress": 1, "step_up.provider_error": 1} |
+| Best: Pi + router **after fix (v6), 3 remaining tasks (predicted first)** | .fix1 | 1 / 3 | 0.2778 (0.0839 / 0.0820 / 0.1119) | 0.2778 | 90.4% | 2368 | 420 (124) | 3 | openai/gpt-oss-20b: 11; gemini-3.5-flash-lite: 68 | {"step_up.no_progress": 2, "step_up.provider_error": 1} |

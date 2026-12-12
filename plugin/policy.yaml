@@ -30,7 +30,7 @@ pinned_model: strong
 
 # 3. Budgets.
 cost_ceiling_per_task_usd: 0.40   # at list prices; above 80% of this we only step DOWN
-latency_target_ms_per_call: 30000 # a model slower than this on 3 calls in a row is avoided
+latency_target_ms_per_call: 30000 # recorded in traces, NOT enforced: no rule uses it (KNOWN_GAPS 8)
 
 # 4. Minimum quality floors. If the agent reads or edits a matching path,
 #    it may never use a model below this tier for the rest of the task.
