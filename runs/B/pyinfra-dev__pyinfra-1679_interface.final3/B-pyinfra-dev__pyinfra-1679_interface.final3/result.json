@@ -1,0 +1,44 @@
+{
+    "schema_version": 1,
+    "id": "84293b04-7105-4453-beda-a2c29d2e1eea",
+    "started_at": "2026-12-12T17:06:52.212710",
+    "updated_at": "2026-12-12T17:27:23.550886",
+    "finished_at": "2026-12-12T17:27:23.550886",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__openai/gpt-oss-20b__adhoc": {
+                "n_trials": 1,
+                "n_errors": 1,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "pyinfra-dev__pyinfra-1679_interf__23BArVZ"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "AgentTimeoutError": [
+                        "pyinfra-dev__pyinfra-1679_interf__23BArVZ"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 1942,
+        "n_cache_tokens": 512,
+        "n_output_tokens": 461,
+        "cost_usd": 0.00045514000000000004
+    }
+}

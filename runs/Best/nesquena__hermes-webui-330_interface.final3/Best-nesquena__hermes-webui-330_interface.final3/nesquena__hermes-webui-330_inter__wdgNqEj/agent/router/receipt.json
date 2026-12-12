@@ -1,0 +1,37 @@
+{
+  "task": "nesquena__hermes-webui-330_interface",
+  "routing_off": false,
+  "engine": "rules",
+  "calls": 41,
+  "switches": 1,
+  "model_mix": {
+    "groq/openai/gpt-oss-20b": {
+      "calls": 4,
+      "usd": 0.0018233000000000001
+    },
+    "google/gemini-3.5-flash-lite": {
+      "calls": 37,
+      "usd": 0.08585375
+    }
+  },
+  "cost_usd_list_price": 0.087677,
+  "tokens": {
+    "input": 144800,
+    "cached": 910301,
+    "write": 0,
+    "output": 7477
+  },
+  "cache_hit_rate": 0.8628,
+  "median_latency_ms": 1300,
+  "estimate_if_pinned_to_A_usd": {
+    "value": 0.089442,
+    "label": "estimate: same reported tokens priced at the pinned model; ignores that A would take a different path"
+  },
+  "floor_hit": null,
+  "step_ups": {
+    "step_up.provider_error": 1
+  },
+  "provider_error_recoveries": 1,
+  "policy_version": 5,
+  "policy_sha": "cb788695a8ca"
+}

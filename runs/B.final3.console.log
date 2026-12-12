@@ -1,0 +1,149 @@
+[2026-12-12T17:04:38Z] START B nesquena__hermes-webui-330_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:02:04 0:00:00
+adhoc • pi • openai/gpt-oss-20b
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 2m 4s
+Results written to 
+/home/ubuntu/trp2-week1-final/runs/B/nesquena__hermes-webui-330_interface.final3
+/B-nesquena__hermes-webui-330_interface.final3/result.json
+Inspect results by running `harbor view 
+/home/ubuntu/trp2-week1-final/runs/B/nesquena__hermes-webui-330_interface.final3
+`
+Share results by running `harbor upload 
+/home/ubuntu/trp2-week1-final/runs/B/nesquena__hermes-webui-330_interface.final3
+/B-nesquena__hermes-webui-330_interface.final3`
+
+[2026-12-12T17:06:47Z] END B nesquena__hermes-webui-330_interface
+[2026-12-12T17:06:47Z] START B pyinfra-dev__pyinfra-1679_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:20:31 0:00:00
+adhoc • pi • openai/gpt-oss-20b
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          1 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Exception         ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ AgentTimeoutError │     1 │
+└───────────────────┴───────┘
+
+Job Info
+Total runtime: 20m 31s
+Results written to 
+/home/ubuntu/trp2-week1-final/runs/B/pyinfra-dev__pyinfra-1679_interface.final3/
+B-pyinfra-dev__pyinfra-1679_interface.final3/result.json
+Inspect results by running `harbor view 
+/home/ubuntu/trp2-week1-final/runs/B/pyinfra-dev__pyinfra-1679_interface.final3`
+Share results by running `harbor upload 
+/home/ubuntu/trp2-week1-final/runs/B/pyinfra-dev__pyinfra-1679_interface.final3/
+B-pyinfra-dev__pyinfra-1679_interface.final3`
+
+[2026-12-12T17:27:25Z] END B pyinfra-dev__pyinfra-1679_interface
+[2026-12-12T17:27:25Z] START B copier-org__copier-2646
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:20:34 0:00:00
+adhoc • pi • openai/gpt-oss-20b
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          1 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Exception         ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ AgentTimeoutError │     1 │
+└───────────────────┴───────┘
+
+Job Info
+Total runtime: 20m 34s
+Results written to 
+/home/ubuntu/trp2-week1-final/runs/B/copier-org__copier-2646.final3/B-copier-org
+__copier-2646.final3/result.json
+Inspect results by running `harbor view 
+/home/ubuntu/trp2-week1-final/runs/B/copier-org__copier-2646.final3`
+Share results by running `harbor upload 
+/home/ubuntu/trp2-week1-final/runs/B/copier-org__copier-2646.final3/B-copier-org
+__copier-2646.final3`
+
+[2026-12-12T17:48:05Z] END B copier-org__copier-2646
+[2026-12-12T17:48:05Z] START B olofk__fusesoc-776_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:35 0:00:00
+adhoc • pi • openai/gpt-oss-20b
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 35s
+Results written to 
+/home/ubuntu/trp2-week1-final/runs/B/olofk__fusesoc-776_interface.final3/B-olofk
+__fusesoc-776_interface.final3/result.json
+Inspect results by running `harbor view 
+/home/ubuntu/trp2-week1-final/runs/B/olofk__fusesoc-776_interface.final3`
+Share results by running `harbor upload 
+/home/ubuntu/trp2-week1-final/runs/B/olofk__fusesoc-776_interface.final3/B-olofk
+__fusesoc-776_interface.final3`
+
+[2026-12-12T17:48:46Z] END B olofk__fusesoc-776_interface
+[2026-12-12T17:48:46Z] START B sigma67__ytmusicapi-909_interface
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:47 0:00:00
+adhoc • pi • openai/gpt-oss-20b
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 47s
+Results written to 
+/home/ubuntu/trp2-week1-final/runs/B/sigma67__ytmusicapi-909_interface.final3/B-
+sigma67__ytmusicapi-909_interface.final3/result.json
+Inspect results by running `harbor view 
+/home/ubuntu/trp2-week1-final/runs/B/sigma67__ytmusicapi-909_interface.final3`
+Share results by running `harbor upload 
+/home/ubuntu/trp2-week1-final/runs/B/sigma67__ytmusicapi-909_interface.final3/B-
+sigma67__ytmusicapi-909_interface.final3`
+
+[2026-12-12T17:49:38Z] END B sigma67__ytmusicapi-909_interface
+B-DONE

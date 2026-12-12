@@ -29,9 +29,11 @@ Every gap we know of, most important first.
 7. **B (pool v4) ran with the same retry and throttle settings, but its first pool-v4 attempt
    (`runs/B/olofk__fusesoc-776_interface.final`) ran before them.** That attempt failed on a 400, which is never retried.
 8. **Latency target (30 s/call) is recorded but not enforced.** No rule avoids a slow model yet.
-9. **[VERIFY FROM TRACES AT 21:00]** `delegate_subtask` (routing level 2): whether the model ever called it on held-out tasks.
-   Step-down rules and the `score` engine: whether they fired in a measured run (the `score` engine was never selected for a run).
-10. **[VERIFY FROM TRACES]** Floors: whether any held-out task touched `payments/`, `auth/`, `billing/` or `security/`.
+9. **Routing level 2 (`delegate_subtask`) was never called on a held-out run** (checked: all 7 Best decisions.jsonl,
+   0 `level: "subtask"` records). It is shown only by an offline test with a fake child. The `score` engine was never
+   selected for a run (no record has `engine: "score"`). Step-down fired once on a held-out run (pyinfra line 16, F5).
+10. **No held-out task touched a floor path**, and no compaction happened (0 floor rules and 0 compaction resets in
+   all 7 Best traces). G2 and G3 are shown only by offline tests.
 11. **The "estimate if pinned to A" in each receipt prices Best's own tokens at A's model.** It ignores that
     A would take a different path. It is labelled "estimate".
 12. **Cache-warming by Pi.** Pi's default `cacheWarming: "idle"` may send background requests. We did not
@@ -45,6 +47,17 @@ Every gap we know of, most important first.
     commit touching `plugin/` before the run start.
 17. **Commit timestamps before 15:41 UTC are not original.** The author rewrite (setting the owner's name and email) reset them.
     Real event times are in RUNLOG.md, in the run files (`meta.json`, `trial.log`) and in the trace timestamps.
+
+18. **Policy v6 (tool guard) was built after seeing held-out failures** (Best copier and olofk hung on `grep -R … ..`).
+    Deployed 17:28:29 UTC (20:28 EAT), commit `62dbbd8` (`runs/fix1_deploy.txt`), after Best sigma67 had loaded v5.
+    It was re-run only on those two tasks (`.fix1`). That is tuning on the test set: `.fix1` is not a blind result, and
+    the original Best runs stay in the main table.
+19. **The 40-turn cap is shared across models** (Harbor's cap extension, reused unchanged). Groq's turns reduce
+    Gemini's budget after a step-up. Not fixed. A per-model budget would change the comparison with A.
+20. **The throttle can cost a pinned run its time budget.** A sigma67 waited 883 s in the throttle and hit the 1200 s
+    agent timeout. The throttle is identical for A, B and Best, but it hurts the config with the most Gemini calls.
+21. **Groq's free tier allows 8,000 tokens per minute**, which is smaller than one agent prompt after a few turns. Four of
+    five Groq provider errors were 413 "request too large". A paid tier would change B and Best.
 
 ## Security / operations
 

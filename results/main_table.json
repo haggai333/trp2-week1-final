@@ -1,0 +1,121 @@
+[
+  {
+    "cfg": "A",
+    "attempt": ".final3",
+    "n": 5,
+    "missing": [],
+    "passed": 2,
+    "cost_total": 0.777954,
+    "cost": {
+      "uncached": 0.419055,
+      "cached": 0.156123,
+      "output": 0.202776
+    },
+    "per_pass": {
+      "uncached": 0.2095275,
+      "cached": 0.0780615,
+      "output": 0.101388,
+      "total": 0.388977
+    },
+    "cache_hit": 0.7883865056577385,
+    "median_latency_ms": 4206,
+    "median_wall_s": 535,
+    "median_wall_excl_throttle_s": 313.8,
+    "switches": 0,
+    "calls_per_model": {
+      "gemini-3.5-flash-lite": 163
+    },
+    "step_ups": {}
+  },
+  {
+    "cfg": "B",
+    "attempt": ".final3",
+    "n": 5,
+    "missing": [],
+    "passed": 0,
+    "cost_total": 0.005568,
+    "cost": {
+      "uncached": 0.0049,
+      "cached": 0.000306,
+      "output": 0.000362
+    },
+    "per_pass": {
+      "uncached": null,
+      "cached": null,
+      "output": null,
+      "total": null
+    },
+    "cache_hit": 0.11059339031690685,
+    "median_latency_ms": 462.5,
+    "median_wall_s": 129,
+    "median_wall_excl_throttle_s": 129.0,
+    "switches": 0,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": 16
+    },
+    "step_ups": {}
+  },
+  {
+    "cfg": "Best",
+    "attempt": ".final3",
+    "n": 5,
+    "missing": [],
+    "passed": 0,
+    "cost_total": 0.322136,
+    "cost": {
+      "uncached": 0.132077,
+      "cached": 0.07833999999999999,
+      "output": 0.11171900000000001
+    },
+    "per_pass": {
+      "uncached": null,
+      "cached": null,
+      "output": null,
+      "total": null
+    },
+    "cache_hit": 0.8516692901150944,
+    "median_latency_ms": 1390,
+    "median_wall_s": 389,
+    "median_wall_excl_throttle_s": 186.3,
+    "switches": 5,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": 16,
+      "gemini-3.5-flash-lite": 102
+    },
+    "step_ups": {
+      "step_up.provider_error": 4
+    }
+  },
+  {
+    "cfg": "Best",
+    "attempt": ".fix1",
+    "n": 2,
+    "missing": [],
+    "passed": 0,
+    "cost_total": 0.199964,
+    "cost": {
+      "uncached": 0.083107,
+      "cached": 0.068484,
+      "output": 0.048373
+    },
+    "per_pass": {
+      "uncached": null,
+      "cached": null,
+      "output": null,
+      "total": null
+    },
+    "cache_hit": 0.8887105387274945,
+    "median_latency_ms": 8197.5,
+    "median_wall_s": 529.0,
+    "median_wall_excl_throttle_s": 167.55,
+    "switches": 2,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": 8,
+      "gemini-3.5-flash-lite": 74
+    },
+    "step_ups": {
+      "step_up.no_progress": 1,
+      "step_up.provider_error": 1
+    }
+  }
+]

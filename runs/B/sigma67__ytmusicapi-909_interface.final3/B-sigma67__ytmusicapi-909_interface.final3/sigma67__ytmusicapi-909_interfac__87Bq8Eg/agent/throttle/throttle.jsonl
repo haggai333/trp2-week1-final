@@ -1,0 +1,3 @@
+{"ts":"2026-12-12T17:49:09.178Z","call":1,"provider":"groq","throttled":false,"wait_ms":0,"est_prompt_tokens":1966,"window_requests_before":0,"window_tokens_before":0}
+{"ts":"2026-12-12T17:49:09.423Z","call":2,"provider":"groq","throttled":false,"wait_ms":0,"est_prompt_tokens":2822,"window_requests_before":1,"window_tokens_before":1731}
+{"ts":"2026-12-12T17:49:10.020Z","call":3,"provider":"groq","throttled":false,"wait_ms":0,"est_prompt_tokens":3165,"window_requests_before":2,"window_tokens_before":4841}

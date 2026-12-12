@@ -70,6 +70,26 @@ TTL, a new sub-task (fresh context), session start.
    `read<|channel|>commentary`. Groq rejects it with a 400, and Pi ends the run. Policy v5 steps up to the
    strong model and continues (`step_up.provider_error`). B has no such rule.
 
+## What per-call routing cannot see (observed)
+
+The router decides once per LLM call. If a tool call never returns, no next call happens, and the router gets no signal.
+It cannot step up, switch or stop. On copier and olofk, the cheap model ran `grep -R … ..` (no timeout). The
+command never returned, and the agent hit its 1200 s timeout (FAILURES.md F4). 2 of Best's 4 losses came from this.
+n = 2: a pattern, not proof. Policy v6 adds a **tool guard** at the tool-call level: a default bash timeout of 60 s
+(cap 300 s), and searches on `..` or `/` are blocked with an explanation. It is routing-adjacent: the same policy file,
+traced as `level: "tool_guard"`.
+
+## Capacity is part of switch cost (observed)
+
+The estimator priced a step-down on cache state and list price only. On pyinfra it approved moving a 38,381-token prefix
+to Groq, whose free tier accepts 8,000 tokens per minute. The result was a 413 and a switch back (FAILURES.md F5). A switch
+must also check the target's per-request capacity. Not built.
+
+## Throttle (harness, identical for A, B and Best)
+
+`plugin/throttle.ts` is a separate extension: ≤ 200k input tokens and ≤ 12 requests per rolling 60 s on Gemini. Its waits
+are logged per call, so wall-clock is reported with and without them (RESULTS.md).
+
 ## Was the mid-run model change effective?
 
 Test (`traces/switch-test/`): we ran Pi with `ROUTER_FORCE_SWITCH_AT_CALL=1` on a 3-step fix task. For each
@@ -84,3 +104,11 @@ with `applied_on_this_call: true` from call 1 on. **The change takes effect at t
   and `estimate_if_pinned_to_A_usd` (same tokens priced at A's model, labelled "estimate").
 - `/route` (interactive Pi): the last 10 decisions with rule, confidence, stay vs switch and cache state.
 - `ROUTER_OFF=1`: every call pinned to the strong model; still traced.
+
+## Offline tests (no API calls)
+
+`plugin/test/offline.test.ts` drives the real `router.ts` with a fake Pi and fake usage numbers. It exercises what the
+held-out runs did not (or not cleanly): floors (path and ticket text), step-up, step-down, the warm-cache estimate (G1),
+compaction as a reset (G2), a renamed policy field (G0), provider-error recovery, the off switch, the score engine,
+sub-task routing with a fake child, `/route`, the receipt and the tool guard. Traces: `traces/offline-tests/`. These are
+**tests, not held-out results**. Summary: `traces/offline-tests/RESULTS_OF_TESTS.txt`.

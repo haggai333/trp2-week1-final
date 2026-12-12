@@ -1,0 +1,31 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:20:31 0:00:00
+adhoc • pi • openai/gpt-oss-20b
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          1 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━┓
+┃ Exception         ┃ Count ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━┩
+│ AgentTimeoutError │     1 │
+└───────────────────┴───────┘
+
+Job Info
+Total runtime: 20m 31s
+Results written to 
+/home/ubuntu/trp2-week1-final/runs/B/pyinfra-dev__pyinfra-1679_interface.final3/
+B-pyinfra-dev__pyinfra-1679_interface.final3/result.json
+Inspect results by running `harbor view 
+/home/ubuntu/trp2-week1-final/runs/B/pyinfra-dev__pyinfra-1679_interface.final3`
+Share results by running `harbor upload 
+/home/ubuntu/trp2-week1-final/runs/B/pyinfra-dev__pyinfra-1679_interface.final3/
+B-pyinfra-dev__pyinfra-1679_interface.final3`
+

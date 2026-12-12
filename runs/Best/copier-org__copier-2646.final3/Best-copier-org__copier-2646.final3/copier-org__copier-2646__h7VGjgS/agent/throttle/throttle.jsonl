@@ -1,0 +1,2 @@
+{"ts":"2026-12-12T16:11:19.889Z","call":1,"provider":"groq","throttled":false,"wait_ms":0,"est_prompt_tokens":1694,"window_requests_before":0,"window_tokens_before":0}
+{"ts":"2026-12-12T16:11:20.310Z","call":2,"provider":"groq","throttled":false,"wait_ms":0,"est_prompt_tokens":1570,"window_requests_before":1,"window_tokens_before":1459}

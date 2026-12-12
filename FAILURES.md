@@ -82,7 +82,7 @@ Offline test: `traces/offline-tests/tool-guard/`. Deploy time and commit: `runs/
 "Best, after fix" on copier and olofk only (`.fix1`). The original Best runs are unchanged. The fix was built after seeing
 these held-out failures, so `.fix1` is not a blind result (KNOWN_GAPS.md).
 
-### F4b. copier, Best after fix (`.fix1`, policy v6): no hang, still 0. The turn cap ran out
+### F4b. copier and olofk, Best after fix (`.fix1`, policy v6): no hang, still 0. The turn cap ran out
 - **Shown** (`runs/Best/copier-org__copier-2646.fix1/…`): the tool guard set a 60 s timeout on 4 bash calls
   (`agent/router/decisions.jsonl`, `level: "tool_guard"`). No search left the repo. After 4 Groq calls,
   `step_up.no_progress` moved the run to Gemini. Gemini made 37 calls (reads and in-repo greps, **no edit**), then
@@ -90,7 +90,11 @@ these held-out failures, so `.fix1` is not a blind result (KNOWN_GAPS.md).
 - **Fact (cap scope):** the 40-turn cap counts **all turns, all models**. Harbor's max-turns extension (`_build_max_turns_extension`
   in `harbor/agents/installed/pi.py`, 0.28.0; reused unchanged in our bundle) increments one counter on every
   `turn_end`, with no model check, and calls `ctx.abort()` at 40. The trace agrees: 4 Groq + 37 Gemini = 41 turns, the last one aborted.
-- **HYPOTHESIS (n = 1):** the cheap model's turns are taken from the strong model's budget. A passed copier at call 34
+- **olofk `.fix1` is the same shape:** the guard blocked `grep -R "parse_errors" -n .. | head` (the command that hung
+  in `.final3`) and set a 60 s timeout on `ls -R`. Groq hit a 413 at call 3 (`step_up.provider_error`, decisions.jsonl
+  line 7). Gemini made 37 calls and hit the cap (41 `turn_end`, last `aborted`). Reward 0, wall 772 s, $0.1446.
+  A passed olofk using 41 Gemini turns.
+- **HYPOTHESIS (n = 2):** the cheap model's turns are taken from the strong model's budget. A passed copier at call 34
   with all 40 turns on Gemini. Best's Gemini phase had at most 36 turns left and hit the cap at its 37th call
   without editing. Possible fix (not built): count the cap per model, or give the step-up target a fresh budget.
 
@@ -109,6 +113,23 @@ these held-out failures, so `.fix1` is not a blind result (KNOWN_GAPS.md).
   acceptable but that cost more than staying. Here the cause was capacity, not cache state.
 - **Fix (not built):** a step-down guard. Do not move to a model whose per-request token limit is below the current prefix.
 
-### F6–Fn. Remaining .final3 failures
-_TO FILL from runs + traces only after 21:00: estimate mismatches (G1), compaction resets (G2), floor hits (G3),
-step-ups that did not help, tasks where Best did worse than A._
+### F6. Estimate mismatches (G1 check, logged, not hidden)
+20 `estimate_check.mismatch` records in 7 Best runs (estimator said warm, provider reported 0 cached tokens):
+- 10 on served Groq calls (1,563–4,996 input tokens). Groq reported no cached tokens on these short early prompts.
+  The estimator assumes its 2 h TTL means warm. **Lesson:** a published TTL is not a cache hit; use observed hits.
+- 8 on error or aborted calls with no usage (413s, the final aborted call). Not real misses; the check should skip them.
+- 2 genuine Gemini misses: pyinfra calls 28–29 (lines 31–32), 33,351 input tokens, 0 cached.
+**Matches:** *The unexpectedly expensive switch* (G1 is the guard from it). The guard did its job: it logged the
+disagreement. It did not change a decision.
+
+### F7. Compaction (G2) and floors (G3): not exercised on held-out runs
+No `session_compact` event and no floor path (`payments/`, `auth/`, `billing/`, `security/`) in any Best run.
+These guards are shown only by offline tests (`traces/offline-tests/`). No claim about them rests on held-out data.
+
+### F8. Other `.final3` failures (no routing cause shown)
+- A nesquena, A pyinfra, A sigma67: 0. A sigma67 ended with AgentTimeoutError at 1200 s; 883 s of its wall time was
+  throttle wait (`throttle.jsonl`), so the throttle cost A this run's time budget. Pinned runs, no router involved.
+- B: 0 / 5. B pyinfra and B copier hung on `grep -R … ..` exactly like Best (F4). B nesquena and B olofk ended with
+  Groq "attempted to call tool 'search'" (a tool that does not exist); B sigma67 ended after 3 turns with "parameters
+  for tool edit did not match schema". All F2's class (malformed tool call, 400, never retried). B has no step-up by design.
+- Best nesquena, pyinfra, sigma67: stepped up early, then Gemini failed the task like A did on the same tasks.

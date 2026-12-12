@@ -30,6 +30,7 @@
         "errors": 4
       }
     },
+    "plugin_commit": null,
     "throttle_wait_s": null,
     "wall_clock_excl_throttle_s": null
   },
@@ -64,6 +65,7 @@
         "errors": 2
       }
     },
+    "plugin_commit": null,
     "throttle_wait_s": null,
     "wall_clock_excl_throttle_s": null
   },
@@ -98,6 +100,7 @@
         "errors": 2
       }
     },
+    "plugin_commit": null,
     "throttle_wait_s": null,
     "wall_clock_excl_throttle_s": null
   },
@@ -105,30 +108,36 @@
     "cfg": "A",
     "task": "nesquena__hermes-webui-330_interface",
     "suffix": ".final3",
-    "reward": null,
+    "reward": "0",
     "passed": false,
-    "calls": 0,
-    "calls_error": 0,
+    "calls": 27,
+    "calls_error": 8,
     "calls_429": 0,
     "tokens": {
-      "input": 0,
-      "cached": 0,
+      "input": 469393,
+      "cached": 401303,
       "write": 0,
-      "output": 0
+      "output": 14282
     },
-    "cache_hit_rate": null,
+    "cache_hit_rate": 0.4609,
     "cost_usd": {
-      "uncached": 0.0,
-      "cached": 0.0,
-      "output": 0.0
+      "uncached": 0.140818,
+      "cached": 0.012039,
+      "output": 0.035705
     },
-    "cost_total_usd": 0.0,
-    "median_latency_ms_per_call": null,
-    "wall_clock_s": null,
+    "cost_total_usd": 0.188562,
+    "median_latency_ms_per_call": 1267,
+    "wall_clock_s": 448,
     "model_switches": 0,
-    "calls_per_model": {},
-    "throttle_wait_s": null,
-    "wall_clock_excl_throttle_s": null
+    "calls_per_model": {
+      "gemini-3.5-flash-lite": {
+        "calls": 27,
+        "errors": 8
+      }
+    },
+    "plugin_commit": null,
+    "throttle_wait_s": 115.9,
+    "wall_clock_excl_throttle_s": 332.1
   },
   {
     "cfg": "A",
@@ -161,6 +170,7 @@
         "errors": 1
       }
     },
+    "plugin_commit": null,
     "throttle_wait_s": null,
     "wall_clock_excl_throttle_s": null
   },
@@ -195,8 +205,44 @@
         "errors": 1
       }
     },
+    "plugin_commit": null,
     "throttle_wait_s": null,
     "wall_clock_excl_throttle_s": null
+  },
+  {
+    "cfg": "A",
+    "task": "pyinfra-dev__pyinfra-1679_interface",
+    "suffix": ".final3",
+    "reward": "0",
+    "passed": false,
+    "calls": 25,
+    "calls_error": 6,
+    "calls_429": 0,
+    "tokens": {
+      "input": 162231,
+      "cached": 140953,
+      "write": 0,
+      "output": 13407
+    },
+    "cache_hit_rate": 0.4649,
+    "cost_usd": {
+      "uncached": 0.048669,
+      "cached": 0.004229,
+      "output": 0.033517
+    },
+    "cost_total_usd": 0.086415,
+    "median_latency_ms_per_call": 860,
+    "wall_clock_s": 326,
+    "model_switches": 0,
+    "calls_per_model": {
+      "gemini-3.5-flash-lite": {
+        "calls": 25,
+        "errors": 6
+      }
+    },
+    "plugin_commit": null,
+    "throttle_wait_s": 12.2,
+    "wall_clock_excl_throttle_s": 313.8
   },
   {
     "cfg": "A",
@@ -224,6 +270,7 @@
     "wall_clock_s": 34,
     "model_switches": 0,
     "calls_per_model": {},
+    "plugin_commit": null,
     "throttle_wait_s": null,
     "wall_clock_excl_throttle_s": null
   },
@@ -258,8 +305,149 @@
         "errors": 0
       }
     },
+    "plugin_commit": null,
     "throttle_wait_s": null,
     "wall_clock_excl_throttle_s": null
+  },
+  {
+    "cfg": "A",
+    "task": "copier-org__copier-2646",
+    "suffix": ".final3",
+    "reward": "1",
+    "passed": true,
+    "calls": 34,
+    "calls_error": 0,
+    "calls_429": 0,
+    "tokens": {
+      "input": 130651,
+      "cached": 1240642,
+      "write": 0,
+      "output": 16982
+    },
+    "cache_hit_rate": 0.9047,
+    "cost_usd": {
+      "uncached": 0.039195,
+      "cached": 0.037219,
+      "output": 0.042455
+    },
+    "cost_total_usd": 0.11887,
+    "median_latency_ms_per_call": 5778.5,
+    "wall_clock_s": 535,
+    "model_switches": 0,
+    "calls_per_model": {
+      "gemini-3.5-flash-lite": {
+        "calls": 34,
+        "errors": 0
+      }
+    },
+    "plugin_commit": null,
+    "throttle_wait_s": 328.5,
+    "wall_clock_excl_throttle_s": 206.5
+  },
+  {
+    "cfg": "A",
+    "task": "olofk__fusesoc-776_interface",
+    "suffix": ".final3",
+    "reward": "1",
+    "passed": true,
+    "calls": 41,
+    "calls_error": 0,
+    "calls_429": 0,
+    "tokens": {
+      "input": 142943,
+      "cached": 1332215,
+      "write": 0,
+      "output": 18711
+    },
+    "cache_hit_rate": 0.9031,
+    "cost_usd": {
+      "uncached": 0.042883,
+      "cached": 0.039966,
+      "output": 0.046777
+    },
+    "cost_total_usd": 0.129627,
+    "median_latency_ms_per_call": 5647.5,
+    "wall_clock_s": 559,
+    "model_switches": 0,
+    "calls_per_model": {
+      "gemini-3.5-flash-lite": {
+        "calls": 41,
+        "errors": 0
+      }
+    },
+    "plugin_commit": null,
+    "throttle_wait_s": 393.9,
+    "wall_clock_excl_throttle_s": 165.1
+  },
+  {
+    "cfg": "A",
+    "task": "sigma67__ytmusicapi-909_interface",
+    "suffix": ".final3",
+    "reward": "0",
+    "passed": false,
+    "calls": 36,
+    "calls_error": 3,
+    "calls_429": 0,
+    "tokens": {
+      "input": 491634,
+      "cached": 2088994,
+      "write": 0,
+      "output": 17729
+    },
+    "cache_hit_rate": 0.8095,
+    "cost_usd": {
+      "uncached": 0.14749,
+      "cached": 0.06267,
+      "output": 0.044322
+    },
+    "cost_total_usd": 0.254483,
+    "median_latency_ms_per_call": 4206,
+    "wall_clock_s": 1238,
+    "model_switches": 0,
+    "calls_per_model": {
+      "gemini-3.5-flash-lite": {
+        "calls": 36,
+        "errors": 3
+      }
+    },
+    "plugin_commit": null,
+    "throttle_wait_s": 882.7,
+    "wall_clock_excl_throttle_s": 355.3
+  },
+  {
+    "cfg": "B",
+    "task": "nesquena__hermes-webui-330_interface",
+    "suffix": ".final3",
+    "reward": "0",
+    "passed": false,
+    "calls": 5,
+    "calls_error": 1,
+    "calls_429": 0,
+    "tokens": {
+      "input": 13439,
+      "cached": 0,
+      "write": 0,
+      "output": 141
+    },
+    "cache_hit_rate": 0.0,
+    "cost_usd": {
+      "uncached": 0.002285,
+      "cached": 0.0,
+      "output": 5.1e-05
+    },
+    "cost_total_usd": 0.002335,
+    "median_latency_ms_per_call": 9483.0,
+    "wall_clock_s": 129,
+    "model_switches": 0,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 5,
+        "errors": 1
+      }
+    },
+    "plugin_commit": null,
+    "throttle_wait_s": 0.0,
+    "wall_clock_excl_throttle_s": 129.0
   },
   {
     "cfg": "B",
@@ -292,8 +480,44 @@
         "errors": 4
       }
     },
+    "plugin_commit": null,
     "throttle_wait_s": null,
     "wall_clock_excl_throttle_s": null
+  },
+  {
+    "cfg": "B",
+    "task": "pyinfra-dev__pyinfra-1679_interface",
+    "suffix": ".final3",
+    "reward": "0",
+    "passed": false,
+    "calls": 1,
+    "calls_error": 0,
+    "calls_429": 0,
+    "tokens": {
+      "input": 1430,
+      "cached": 512,
+      "write": 0,
+      "output": 461
+    },
+    "cache_hit_rate": 0.2636,
+    "cost_usd": {
+      "uncached": 0.000243,
+      "cached": 4.4e-05,
+      "output": 0.000166
+    },
+    "cost_total_usd": 0.000453,
+    "median_latency_ms_per_call": 1213,
+    "wall_clock_s": 1238,
+    "model_switches": 0,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 1,
+        "errors": 0
+      }
+    },
+    "plugin_commit": null,
+    "throttle_wait_s": 0.0,
+    "wall_clock_excl_throttle_s": 1238.0
   },
   {
     "cfg": "B",
@@ -326,8 +550,44 @@
         "errors": 4
       }
     },
+    "plugin_commit": null,
     "throttle_wait_s": null,
     "wall_clock_excl_throttle_s": null
+  },
+  {
+    "cfg": "B",
+    "task": "copier-org__copier-2646",
+    "suffix": ".final3",
+    "reward": "0",
+    "passed": false,
+    "calls": 4,
+    "calls_error": 0,
+    "calls_429": 0,
+    "tokens": {
+      "input": 7748,
+      "cached": 512,
+      "write": 0,
+      "output": 201
+    },
+    "cache_hit_rate": 0.062,
+    "cost_usd": {
+      "uncached": 0.001317,
+      "cached": 4.4e-05,
+      "output": 7.2e-05
+    },
+    "cost_total_usd": 0.001433,
+    "median_latency_ms_per_call": 462.5,
+    "wall_clock_s": 1240,
+    "model_switches": 0,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 4,
+        "errors": 0
+      }
+    },
+    "plugin_commit": null,
+    "throttle_wait_s": 0.0,
+    "wall_clock_excl_throttle_s": 1240.0
   },
   {
     "cfg": "B",
@@ -360,6 +620,7 @@
         "errors": 5
       }
     },
+    "plugin_commit": null,
     "throttle_wait_s": null,
     "wall_clock_excl_throttle_s": null
   },
@@ -394,8 +655,44 @@
         "errors": 1
       }
     },
+    "plugin_commit": null,
     "throttle_wait_s": null,
     "wall_clock_excl_throttle_s": null
+  },
+  {
+    "cfg": "B",
+    "task": "olofk__fusesoc-776_interface",
+    "suffix": ".final3",
+    "reward": "0",
+    "passed": false,
+    "calls": 3,
+    "calls_error": 1,
+    "calls_429": 0,
+    "tokens": {
+      "input": 1877,
+      "cached": 2048,
+      "write": 0,
+      "output": 98
+    },
+    "cache_hit_rate": 0.5218,
+    "cost_usd": {
+      "uncached": 0.000319,
+      "cached": 0.000174,
+      "output": 3.5e-05
+    },
+    "cost_total_usd": 0.000528,
+    "median_latency_ms_per_call": 344.0,
+    "wall_clock_s": 41,
+    "model_switches": 0,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 3,
+        "errors": 1
+      }
+    },
+    "plugin_commit": null,
+    "throttle_wait_s": 0.0,
+    "wall_clock_excl_throttle_s": 41.0
   },
   {
     "cfg": "B",
@@ -428,8 +725,44 @@
         "errors": 0
       }
     },
+    "plugin_commit": null,
     "throttle_wait_s": null,
     "wall_clock_excl_throttle_s": null
+  },
+  {
+    "cfg": "B",
+    "task": "sigma67__ytmusicapi-909_interface",
+    "suffix": ".final3",
+    "reward": "0",
+    "passed": false,
+    "calls": 3,
+    "calls_error": 1,
+    "calls_429": 0,
+    "tokens": {
+      "input": 4329,
+      "cached": 512,
+      "write": 0,
+      "output": 106
+    },
+    "cache_hit_rate": 0.1058,
+    "cost_usd": {
+      "uncached": 0.000736,
+      "cached": 4.4e-05,
+      "output": 3.8e-05
+    },
+    "cost_total_usd": 0.000818,
+    "median_latency_ms_per_call": 396.5,
+    "wall_clock_s": 52,
+    "model_switches": 0,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 3,
+        "errors": 1
+      }
+    },
+    "plugin_commit": null,
+    "throttle_wait_s": 0.0,
+    "wall_clock_excl_throttle_s": 52.0
   },
   {
     "cfg": "Best",
@@ -457,6 +790,7 @@
     "wall_clock_s": 30,
     "model_switches": 0,
     "calls_per_model": {},
+    "plugin_commit": null,
     "throttle_wait_s": null,
     "wall_clock_excl_throttle_s": null
   },
@@ -486,7 +820,538 @@
     "wall_clock_s": 28,
     "model_switches": 0,
     "calls_per_model": {},
+    "plugin_commit": null,
     "throttle_wait_s": null,
     "wall_clock_excl_throttle_s": null
+  },
+  {
+    "cfg": "Best",
+    "task": "nesquena__hermes-webui-330_interface",
+    "suffix": ".final3",
+    "reward": "0",
+    "passed": false,
+    "calls": 41,
+    "calls_error": 1,
+    "calls_429": 0,
+    "tokens": {
+      "input": 144800,
+      "cached": 910301,
+      "write": 0,
+      "output": 7477
+    },
+    "cache_hit_rate": 0.8628,
+    "cost_usd": {
+      "uncached": 0.042122,
+      "cached": 0.027323,
+      "output": 0.018232
+    },
+    "cost_total_usd": 0.087677,
+    "median_latency_ms_per_call": 1390,
+    "wall_clock_s": 380,
+    "model_switches": 1,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 4,
+        "errors": 1
+      },
+      "gemini-3.5-flash-lite": {
+        "calls": 37,
+        "errors": 0
+      }
+    },
+    "plugin_commit": "6c3d283",
+    "throttle_wait_s": 263.6,
+    "wall_clock_excl_throttle_s": 116.4,
+    "router": {
+      "decisions": 42,
+      "step_ups": {
+        "step_up.provider_error": 1
+      },
+      "step_downs": 0,
+      "floor_rules": 0,
+      "estimate_mismatch": 3,
+      "policy_versions": [
+        "v5/cb788695a8ca"
+      ],
+      "receipt": {
+        "task": "nesquena__hermes-webui-330_interface",
+        "routing_off": false,
+        "engine": "rules",
+        "calls": 41,
+        "switches": 1,
+        "model_mix": {
+          "groq/openai/gpt-oss-20b": {
+            "calls": 4,
+            "usd": 0.0018233000000000001
+          },
+          "google/gemini-3.5-flash-lite": {
+            "calls": 37,
+            "usd": 0.08585375
+          }
+        },
+        "cost_usd_list_price": 0.087677,
+        "tokens": {
+          "input": 144800,
+          "cached": 910301,
+          "write": 0,
+          "output": 7477
+        },
+        "cache_hit_rate": 0.8628,
+        "median_latency_ms": 1300,
+        "estimate_if_pinned_to_A_usd": {
+          "value": 0.089442,
+          "label": "estimate: same reported tokens priced at the pinned model; ignores that A would take a different path"
+        },
+        "floor_hit": null,
+        "step_ups": {
+          "step_up.provider_error": 1
+        },
+        "provider_error_recoveries": 1,
+        "policy_version": 5,
+        "policy_sha": "cb788695a8ca"
+      }
+    }
+  },
+  {
+    "cfg": "Best",
+    "task": "pyinfra-dev__pyinfra-1679_interface",
+    "suffix": ".final3",
+    "reward": "0",
+    "passed": false,
+    "calls": 31,
+    "calls_error": 4,
+    "calls_429": 0,
+    "tokens": {
+      "input": 157660,
+      "cached": 773771,
+      "write": 0,
+      "output": 19983
+    },
+    "cache_hit_rate": 0.8307,
+    "cost_usd": {
+      "uncached": 0.047035,
+      "cached": 0.023213,
+      "output": 0.049521
+    },
+    "cost_total_usd": 0.119769,
+    "median_latency_ms_per_call": 6843,
+    "wall_clock_s": 368,
+    "model_switches": 3,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 3,
+        "errors": 2
+      },
+      "gemini-3.5-flash-lite": {
+        "calls": 28,
+        "errors": 2
+      }
+    },
+    "plugin_commit": "6c3d283",
+    "throttle_wait_s": 181.7,
+    "wall_clock_excl_throttle_s": 186.3,
+    "router": {
+      "decisions": 33,
+      "step_ups": {
+        "step_up.provider_error": 2
+      },
+      "step_downs": 1,
+      "floor_rules": 0,
+      "estimate_mismatch": 3,
+      "policy_versions": [
+        "v5/cb788695a8ca"
+      ],
+      "receipt": {
+        "task": "pyinfra-dev__pyinfra-1679_interface",
+        "routing_off": false,
+        "engine": "rules",
+        "calls": 31,
+        "switches": 3,
+        "model_mix": {
+          "groq/openai/gpt-oss-20b": {
+            "calls": 3,
+            "usd": 0.00041701000000000005
+          },
+          "google/gemini-3.5-flash-lite": {
+            "calls": 28,
+            "usd": 0.11935232999999999
+          }
+        },
+        "cost_usd_list_price": 0.119769,
+        "tokens": {
+          "input": 157660,
+          "cached": 773771,
+          "write": 0,
+          "output": 19983
+        },
+        "cache_hit_rate": 0.8307,
+        "median_latency_ms": 6475,
+        "estimate_if_pinned_to_A_usd": {
+          "value": 0.120469,
+          "label": "estimate: same reported tokens priced at the pinned model; ignores that A would take a different path"
+        },
+        "floor_hit": null,
+        "step_ups": {
+          "step_up.provider_error": 2
+        },
+        "provider_error_recoveries": 2,
+        "policy_version": 5,
+        "policy_sha": "cb788695a8ca"
+      }
+    }
+  },
+  {
+    "cfg": "Best",
+    "task": "copier-org__copier-2646",
+    "suffix": ".final3",
+    "reward": "0",
+    "passed": false,
+    "calls": 2,
+    "calls_error": 0,
+    "calls_429": 0,
+    "tokens": {
+      "input": 3022,
+      "cached": 0,
+      "write": 0,
+      "output": 103
+    },
+    "cache_hit_rate": 0.0,
+    "cost_usd": {
+      "uncached": 0.000514,
+      "cached": 0.0,
+      "output": 3.7e-05
+    },
+    "cost_total_usd": 0.000551,
+    "median_latency_ms_per_call": 445.0,
+    "wall_clock_s": 1240,
+    "model_switches": 0,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 2,
+        "errors": 0
+      }
+    },
+    "plugin_commit": "6c3d283",
+    "throttle_wait_s": 0.0,
+    "wall_clock_excl_throttle_s": 1240.0,
+    "router": {
+      "decisions": 2,
+      "step_ups": {},
+      "step_downs": 0,
+      "floor_rules": 0,
+      "estimate_mismatch": 1,
+      "policy_versions": [
+        "v5/cb788695a8ca"
+      ]
+    }
+  },
+  {
+    "cfg": "Best",
+    "task": "copier-org__copier-2646",
+    "suffix": ".fix1",
+    "reward": "0",
+    "passed": false,
+    "calls": 41,
+    "calls_error": 0,
+    "calls_429": 0,
+    "tokens": {
+      "input": 128100,
+      "cached": 519315,
+      "write": 0,
+      "output": 1291
+    },
+    "cache_hit_rate": 0.8021,
+    "cost_usd": {
+      "uncached": 0.037084,
+      "cached": 0.015608,
+      "output": 0.002712
+    },
+    "cost_total_usd": 0.055404,
+    "median_latency_ms_per_call": 761.0,
+    "wall_clock_s": 286,
+    "model_switches": 1,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 4,
+        "errors": 0
+      },
+      "gemini-3.5-flash-lite": {
+        "calls": 37,
+        "errors": 0
+      }
+    },
+    "plugin_commit": "62dbbd8",
+    "throttle_wait_s": 155.5,
+    "wall_clock_excl_throttle_s": 130.5,
+    "router": {
+      "decisions": 45,
+      "step_ups": {
+        "step_up.no_progress": 1
+      },
+      "step_downs": 0,
+      "floor_rules": 0,
+      "estimate_mismatch": 4,
+      "policy_versions": [
+        "v6/5ef902c8cde4"
+      ],
+      "receipt": {
+        "task": "copier-org__copier-2646",
+        "routing_off": false,
+        "engine": "rules",
+        "calls": 41,
+        "switches": 1,
+        "model_mix": {
+          "groq/openai/gpt-oss-20b": {
+            "calls": 4,
+            "usd": 0.00188995
+          },
+          "google/gemini-3.5-flash-lite": {
+            "calls": 37,
+            "usd": 0.05351378999999999
+          }
+        },
+        "cost_usd_list_price": 0.055404,
+        "tokens": {
+          "input": 128100,
+          "cached": 519315,
+          "write": 0,
+          "output": 1291
+        },
+        "cache_hit_rate": 0.8021,
+        "median_latency_ms": 748,
+        "estimate_if_pinned_to_A_usd": {
+          "value": 0.057237,
+          "label": "estimate: same reported tokens priced at the pinned model; ignores that A would take a different path"
+        },
+        "floor_hit": null,
+        "step_ups": {
+          "step_up.no_progress": 1
+        },
+        "provider_error_recoveries": 0,
+        "policy_version": 6,
+        "policy_sha": "5ef902c8cde4"
+      }
+    }
+  },
+  {
+    "cfg": "Best",
+    "task": "olofk__fusesoc-776_interface",
+    "suffix": ".final3",
+    "reward": "0",
+    "passed": false,
+    "calls": 3,
+    "calls_error": 0,
+    "calls_429": 0,
+    "tokens": {
+      "input": 10268,
+      "cached": 0,
+      "write": 0,
+      "output": 133
+    },
+    "cache_hit_rate": 0.0,
+    "cost_usd": {
+      "uncached": 0.001746,
+      "cached": 0.0,
+      "output": 4.8e-05
+    },
+    "cost_total_usd": 0.001793,
+    "median_latency_ms_per_call": 504,
+    "wall_clock_s": 1239,
+    "model_switches": 0,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 3,
+        "errors": 0
+      }
+    },
+    "plugin_commit": "c29242f",
+    "throttle_wait_s": 0.0,
+    "wall_clock_excl_throttle_s": 1239.0,
+    "router": {
+      "decisions": 3,
+      "step_ups": {},
+      "step_downs": 0,
+      "floor_rules": 0,
+      "estimate_mismatch": 2,
+      "policy_versions": [
+        "v5/cb788695a8ca"
+      ]
+    }
+  },
+  {
+    "cfg": "Best",
+    "task": "olofk__fusesoc-776_interface",
+    "suffix": ".fix1",
+    "reward": "0",
+    "passed": false,
+    "calls": 41,
+    "calls_error": 1,
+    "calls_429": 0,
+    "tokens": {
+      "input": 157412,
+      "cached": 1760663,
+      "write": 0,
+      "output": 18375
+    },
+    "cache_hit_rate": 0.9179,
+    "cost_usd": {
+      "uncached": 0.046023,
+      "cached": 0.052876,
+      "output": 0.045661
+    },
+    "cost_total_usd": 0.14456,
+    "median_latency_ms_per_call": 15634,
+    "wall_clock_s": 772,
+    "model_switches": 1,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 4,
+        "errors": 1
+      },
+      "gemini-3.5-flash-lite": {
+        "calls": 37,
+        "errors": 0
+      }
+    },
+    "plugin_commit": "62dbbd8",
+    "throttle_wait_s": 567.4,
+    "wall_clock_excl_throttle_s": 204.6,
+    "router": {
+      "decisions": 44,
+      "step_ups": {
+        "step_up.provider_error": 1
+      },
+      "step_downs": 0,
+      "floor_rules": 0,
+      "estimate_mismatch": 4,
+      "policy_versions": [
+        "v6/5ef902c8cde4"
+      ],
+      "receipt": {
+        "task": "olofk__fusesoc-776_interface",
+        "routing_off": false,
+        "engine": "rules",
+        "calls": 41,
+        "switches": 1,
+        "model_mix": {
+          "groq/openai/gpt-oss-20b": {
+            "calls": 4,
+            "usd": 0.00170411
+          },
+          "google/gemini-3.5-flash-lite": {
+            "calls": 37,
+            "usd": 0.14285606999999997
+          }
+        },
+        "cost_usd_list_price": 0.14456,
+        "tokens": {
+          "input": 157412,
+          "cached": 1760663,
+          "write": 0,
+          "output": 18375
+        },
+        "cache_hit_rate": 0.9179,
+        "median_latency_ms": 15636,
+        "estimate_if_pinned_to_A_usd": {
+          "value": 0.145981,
+          "label": "estimate: same reported tokens priced at the pinned model; ignores that A would take a different path"
+        },
+        "floor_hit": null,
+        "step_ups": {
+          "step_up.provider_error": 1
+        },
+        "provider_error_recoveries": 1,
+        "policy_version": 6,
+        "policy_sha": "5ef902c8cde4"
+      }
+    }
+  },
+  {
+    "cfg": "Best",
+    "task": "sigma67__ytmusicapi-909_interface",
+    "suffix": ".final3",
+    "reward": "0",
+    "passed": false,
+    "calls": 41,
+    "calls_error": 1,
+    "calls_429": 0,
+    "tokens": {
+      "input": 138646,
+      "cached": 924930,
+      "write": 0,
+      "output": 17651
+    },
+    "cache_hit_rate": 0.8696,
+    "cost_usd": {
+      "uncached": 0.04066,
+      "cached": 0.027804,
+      "output": 0.043881
+    },
+    "cost_total_usd": 0.112345,
+    "median_latency_ms_per_call": 1655,
+    "wall_clock_s": 389,
+    "model_switches": 1,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 4,
+        "errors": 1
+      },
+      "gemini-3.5-flash-lite": {
+        "calls": 37,
+        "errors": 0
+      }
+    },
+    "plugin_commit": "c29242f",
+    "throttle_wait_s": 247.0,
+    "wall_clock_excl_throttle_s": 142.0,
+    "router": {
+      "decisions": 42,
+      "step_ups": {
+        "step_up.provider_error": 1
+      },
+      "step_downs": 0,
+      "floor_rules": 0,
+      "estimate_mismatch": 3,
+      "policy_versions": [
+        "v5/cb788695a8ca"
+      ],
+      "receipt": {
+        "task": "sigma67__ytmusicapi-909_interface",
+        "routing_off": false,
+        "engine": "rules",
+        "calls": 41,
+        "switches": 1,
+        "model_mix": {
+          "groq/openai/gpt-oss-20b": {
+            "calls": 4,
+            "usd": 0.0013500600000000001
+          },
+          "google/gemini-3.5-flash-lite": {
+            "calls": 37,
+            "usd": 0.11099518
+          }
+        },
+        "cost_usd_list_price": 0.112345,
+        "tokens": {
+          "input": 138646,
+          "cached": 924930,
+          "write": 0,
+          "output": 17651
+        },
+        "cache_hit_rate": 0.8696,
+        "median_latency_ms": 1577,
+        "estimate_if_pinned_to_A_usd": {
+          "value": 0.113469,
+          "label": "estimate: same reported tokens priced at the pinned model; ignores that A would take a different path"
+        },
+        "floor_hit": null,
+        "step_ups": {
+          "step_up.provider_error": 1
+        },
+        "provider_error_recoveries": 1,
+        "policy_version": 5,
+        "policy_sha": "cb788695a8ca"
+      }
+    }
   }
 ]

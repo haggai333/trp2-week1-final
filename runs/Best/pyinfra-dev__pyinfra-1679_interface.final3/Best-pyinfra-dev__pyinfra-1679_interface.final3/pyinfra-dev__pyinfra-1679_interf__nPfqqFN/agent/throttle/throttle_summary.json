@@ -1,0 +1,11 @@
+{
+  "calls": 31,
+  "total_wait_ms": 181700,
+  "budgets": {
+    "google": {
+      "tokensPerMin": 200000,
+      "requestsPerMin": 12
+    }
+  },
+  "window_ms": 60000
+}

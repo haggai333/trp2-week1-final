@@ -1,0 +1,8 @@
+{
+  "run": "runs/Best/pyinfra-dev__pyinfra-1679_interface.final3",
+  "run_start_utc": "2026-12-12T15:55:52.322970+00:00",
+  "plugin_commit": "6c3d283",
+  "plugin_commit_subject": "throttle.ts (identical for A, B, Best; Gemini <=200k tok & <=12 req / 60 s), agent retry from 15 s; throttle test; queue .final3 with 20:45 cutoff",
+  "router_ts_sha256_12": "c3e147685aa1",
+  "method": "newest commit (git-log order) touching plugin/ committed before run start; start = meta mtime - wall_clock_s. Note: the author rewrite at 15:41 UTC reset older commit times, all runs here started after it."
+}

@@ -1,0 +1,8 @@
+{
+  "run": "runs/Best/olofk__fusesoc-776_interface.final3",
+  "run_start_utc": "2026-12-12T16:40:54.784828+00:00",
+  "plugin_commit": "c29242f",
+  "plugin_commit_subject": "offline tests (no API): floors, step-up/down, G0-G2, provider-error, off switch, score engine, sub-task routing, /route; finish.sh",
+  "router_ts_sha256_12": "ae11f9fb5fc4",
+  "method": "newest commit (git-log order) touching plugin/ committed before run start; start = meta mtime - wall_clock_s. Note: the author rewrite at 15:41 UTC reset older commit times, all runs here started after it."
+}

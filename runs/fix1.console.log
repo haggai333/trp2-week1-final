@@ -1,0 +1,65 @@
+[2026-12-12T17:28:28Z] Best/sigma67__ytmusicapi-909_interface loaded pre-fix router; deploying v6
+# 20/20 passed
+deployed_utc=2026-12-12T17:28:29Z commit=62dbbd8 # 20/20 passed
+can't find window: queue3
+[2026-12-12T17:28:44Z] Best/sigma67__ytmusicapi-909_interface done; queue3 stopped before its B phase
+[2026-12-12T17:28:44Z] START Best copier-org__copier-2646
+LiteLLM could not resolve model 'google/gemini-3.5-flash-lite'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'google/gemini-3.5-flash-lite'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:04:40 0:00:00
+adhoc • pi • google/gemini-3.5-flash-lite
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 4m 40s
+Results written to 
+/home/ubuntu/trp2-week1-final/runs/Best/copier-org__copier-2646.fix1/Best-copier
+-org__copier-2646.fix1/result.json
+Inspect results by running `harbor view 
+/home/ubuntu/trp2-week1-final/runs/Best/copier-org__copier-2646.fix1`
+Share results by running `harbor upload 
+/home/ubuntu/trp2-week1-final/runs/Best/copier-org__copier-2646.fix1/Best-copier
+-org__copier-2646.fix1`
+
+[2026-12-12T17:33:30Z] END Best copier-org__copier-2646
+[2026-12-12T17:33:30Z] START Best olofk__fusesoc-776_interface
+LiteLLM could not resolve model 'google/gemini-3.5-flash-lite'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+LiteLLM could not resolve model 'google/gemini-3.5-flash-lite'; passing it unchanged to the agent. For an OpenAI-compatible endpoint, use openai/<model-id> with OPENAI_API_KEY and OPENAI_BASE_URL. Use --api-format if supported, or --api-key-name and --base-url to override the connection.
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:12:46 0:00:00
+adhoc • pi • google/gemini-3.5-flash-lite
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 12m 46s
+Results written to 
+/home/ubuntu/trp2-week1-final/runs/Best/olofk__fusesoc-776_interface.fix1/Best-o
+lofk__fusesoc-776_interface.fix1/result.json
+Inspect results by running `harbor view 
+/home/ubuntu/trp2-week1-final/runs/Best/olofk__fusesoc-776_interface.fix1`
+Share results by running `harbor upload 
+/home/ubuntu/trp2-week1-final/runs/Best/olofk__fusesoc-776_interface.fix1/Best-o
+lofk__fusesoc-776_interface.fix1`
+
+[2026-12-12T17:46:22Z] END Best olofk__fusesoc-776_interface
+FIX1-DONE
+[2026-12-12T17:46:22Z] fix1 window finished (timeout or done)

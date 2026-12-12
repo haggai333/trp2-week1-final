@@ -33,3 +33,14 @@ Pool v4: strong = google/gemini-3.5-flash-lite, cheap = groq/openai/gpt-oss-20b 
 Run dirs: `runs/<cfg>/<task>.final`. Free-tier limits seen on the Groq key (response headers of a test call):
 `x-ratelimit-limit-requests: 1000` (per day), `x-ratelimit-limit-tokens: 8000` (per minute).
 Gemini 3.5-flash-lite free daily limit: not published; recorded here if hit.
+
+## Attempt labels (pool v4)
+
+- `.final`: quota-limited (429, no retry). Kept.
+- `.final2`: re-attempt after an infrastructure fix (retry settings added 18:30 EAT). Kept.
+- `.final3`: retry + throttle (≤ 200k input tokens and ≤ 12 requests per rolling 60 s on Gemini; agent retry from 15 s).
+  **The main table.** Queue order: A then Best per task, then B in its own tmux window from 20:04 EAT (max 2 runs at once).
+- `.fix1`: Best after policy v6 (tool guard), copier + olofk only, 20:28–20:46 EAT. Not blind (KNOWN_GAPS 18).
+
+All `.final3` and `.fix1` runs finished before the cutoffs (A/Best 20:45 EAT, B 21:30 EAT): no task is "not run".
+Per-task numbers: RESULTS.md (generated from `results/summary.json`).

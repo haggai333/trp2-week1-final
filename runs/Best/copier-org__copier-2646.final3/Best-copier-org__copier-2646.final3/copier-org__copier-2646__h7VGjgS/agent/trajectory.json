@@ -1,0 +1,126 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26b05-e8a4-7521-a910-9d4286ceee83",
+  "agent": {
+    "name": "pi",
+    "version": "1.10.0",
+    "model_name": "groq/openai/gpt-oss-20b"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T16:11:19.827Z",
+      "source": "user",
+      "message": "/tmp/copier._vcs.clone... directories er not being deleted after failed update\n### Describe the problem\n\n/tmp/copier._vcs.clone... directories er not being deleted after failed update.\nWe run batch updates of almost 200 subprojects in CI piplines. If it fails a number of times the disk runs full.\nTo do the cleanup outside of copier requires locks because of parallel processes and unknown directory names.\n\n\n### Template\n\nAny template\n\n### To Reproduce\n\nrun `copier update` in a subproject, kill it before it finishes.\n\n\n\n### Logs\n\n```console\n\n```\n\n### Expected behavior\n\ntmp directories are always deleted (optionally left for investigation if an option is provided).\n\n### Screenshots/screencasts/logs\n\n_No response_\n\n### Operating system\n\nLinux\n\n### Operating system distribution and version\n\nFedora, CentOS, RHEL\n\n### Copier version\n\n9.14.3\n\n### Python version\n\n3.12.x,  3.13.11\n\n### Installation method\n\npip+pypi\n\n### Additional context\n\nuv installed also fails",
+      "extra": {
+        "pi_event_id": "91177182",
+        "pi_parent_id": "8afd973a"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T16:11:20.294Z",
+      "source": "agent",
+      "model_name": "groq/openai/gpt-oss-20b",
+      "message": "",
+      "reasoning_content": "We need to investigate why /tmp/copier._vcs.clone... directories aren't deleted after a failed update. We need to look at copier source code. Let's search repository.",
+      "tool_calls": [
+        {
+          "tool_call_id": "fc_bb020b8b-e1b7-40b8-83bf-5a159a77c86a",
+          "function_name": "bash",
+          "arguments": {
+            "command": "ls -R . | head"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "fc_bb020b8b-e1b7-40b8-83bf-5a159a77c86a",
+            "content": ".:\nCHANGELOG.md\nCONTRIBUTING.md\nLICENSE\nREADME.md\ncopier\ndevbox.json\ndevbox.lock\ndevtasks.py\ndocs",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 1459,
+        "completion_tokens": 61,
+        "cached_tokens": 0,
+        "cost_usd": 0.00026999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 47,
+          "pi_total_tokens": 1520
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "77dbf4a3",
+        "pi_parent_id": "91177182",
+        "provider": "groq",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-4dbeaaeb-0835-4e93-9d3d-0178d1506ad1",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-12T16:11:20.791Z",
+      "source": "agent",
+      "model_name": "groq/openai/gpt-oss-20b",
+      "message": "",
+      "reasoning_content": "Search for cleanup logic.",
+      "tool_calls": [
+        {
+          "tool_call_id": "fc_6bbd5fdb-6b4e-45cd-be51-1eb16c6c4098",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -R \"tmp/copier._vcs.clone\" -n .. | head"
+          }
+        }
+      ],
+      "observation": {
+        "results": []
+      },
+      "metrics": {
+        "prompt_tokens": 1563,
+        "completion_tokens": 42,
+        "cached_tokens": 0,
+        "cost_usd": 0.00028083,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 6,
+          "pi_total_tokens": 1605
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "c9eaa102",
+        "pi_parent_id": "a49ae321",
+        "provider": "groq",
+        "api": "openai-completions",
+        "response_id": "chatcmpl-cfe9fa5b-c862-48b5-b8d7-43963c89b9b4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "tool_calls"
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 3022,
+    "total_completion_tokens": 103,
+    "total_cached_tokens": 0,
+    "total_cost_usd": 0.00055082,
+    "total_steps": 3,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 53,
+      "pi_total_tokens": 3125
+    }
+  }
+}

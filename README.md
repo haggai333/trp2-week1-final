@@ -51,7 +51,7 @@ There is one exception: the provider-error rule (FAILURES.md F2, CLAIMS.md).
 |---|---|
 | `plugin/router.ts` | The routing extension: 2 engines, policy layer with floors applied last, switch-cost estimator, traces, `/route`, receipt, `delegate_subtask` |
 | `plugin/throttle.ts` | Rate throttle, identical for A, B and Best (free-tier quotas). Not part of routing |
-| `plugin/policy.yaml` | The policy (v5). Plain-language guide: POLICY.md |
+| `plugin/policy.yaml` | The policy (v6; v5 for the main `.final3` Best runs, v6 for `.fix1`). Plain-language guide: POLICY.md |
 | `plugin/routed_agent.py` | Harbor agent classes `PiRetry` (A, B) and `RoutedPi` (Best) |
 | `traces/` | Controlled tests: mid-run switch, provider-error recovery, throttle, the thought_signature 400 |
 | `runs/` | Every Harbor run, including pilot and quota-limited attempts (never overwritten). Status: RUNLOG.md |
@@ -85,3 +85,8 @@ Docs: DESIGN.md, POLICY.md, RESULTS.md, FAILURES.md, CLAIMS.md, KNOWN_GAPS.md, M
   reuses the adapter's own max-turns extension text through its public static method.
 - SWE-rebench tasks and images: Nebius AI R&D.
 - No code was forked from other projects.
+
+## Results in one line
+
+A (strong pinned) 2 / 5, B (cheap pinned) 0 / 5, Best (router) 0 / 5; Best after the v6 tool guard 0 / 2. One run per cell.
+See RESULTS.md, CLAIMS.md and MEMO.md. Routing off: `ROUTER_OFF=1`.
