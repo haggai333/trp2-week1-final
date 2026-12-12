@@ -1,0 +1,6 @@
+.env
+*.env
+.trp2.env
+node_modules/
+jobs/
+__pycache__/

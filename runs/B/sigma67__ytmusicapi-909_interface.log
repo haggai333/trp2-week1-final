@@ -1,0 +1,25 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:04:21 0:00:00
+adhoc • pi • nvidia/nemotron-3.5-super-vl:free
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 4m 21s
+Results written to 
+/home/ubuntu/trp2-week1-final/runs/B/sigma67__ytmusicapi-909_interface/B-sigma67
+__ytmusicapi-909_interface/result.json
+Inspect results by running `harbor view 
+/home/ubuntu/trp2-week1-final/runs/B/sigma67__ytmusicapi-909_interface`
+Share results by running `harbor upload 
+/home/ubuntu/trp2-week1-final/runs/B/sigma67__ytmusicapi-909_interface/B-sigma67
+__ytmusicapi-909_interface`
+

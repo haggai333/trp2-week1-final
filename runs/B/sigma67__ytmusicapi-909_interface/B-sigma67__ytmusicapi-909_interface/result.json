@@ -1,0 +1,40 @@
+{
+    "schema_version": 1,
+    "id": "0b34f99a-3bf6-4d3b-8e94-e946c1cf7056",
+    "started_at": "2026-12-12T14:58:56.890242",
+    "updated_at": "2026-12-12T15:03:18.867414",
+    "finished_at": "2026-12-12T15:03:18.867414",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "pi__nvidia/nemotron-3.5-super-vl:free__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "sigma67__ytmusicapi-909_interfac__Qdv7D7f"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 1072207,
+        "n_cache_tokens": 958256,
+        "n_output_tokens": 24116,
+        "cost_usd": null
+    }
+}
