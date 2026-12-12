@@ -51,6 +51,7 @@ def one(cfg, task, suffix):
     pi = os.path.join(t, "agent", "pi.txt")
     calls = calls_from_pi(pi) if os.path.exists(pi) else []
     meta = json.load(open(d + ".meta.json")) if os.path.exists(d + ".meta.json") else {}
+    plug = json.load(open(d + ".plugin.json")) if os.path.exists(d + ".plugin.json") else {}
     cost = {"uncached": 0.0, "cached": 0.0, "output": 0.0}
     per_model = {}
     for c in calls:
@@ -73,7 +74,8 @@ def one(cfg, task, suffix):
            "tokens": tok, "cache_hit_rate": round(tok["cached"] / prompt, 4) if prompt else None,
            "cost_usd": {k: round(v, 6) for k, v in cost.items()}, "cost_total_usd": round(sum(cost.values()), 6),
            "median_latency_ms_per_call": statistics.median(lat) if lat else None,
-           "wall_clock_s": meta.get("wall_clock_s"), "model_switches": switches, "calls_per_model": per_model}
+           "wall_clock_s": meta.get("wall_clock_s"), "model_switches": switches, "calls_per_model": per_model,
+           "plugin_commit": plug.get("plugin_commit")}
     th = glob.glob(os.path.join(t, "agent", "throttle", "throttle.jsonl"))
     wait_ms = sum(json.loads(x).get("wait_ms", 0) for x in open(th[0]) if x.strip()) if th else None
     rec["throttle_wait_s"] = round(wait_ms / 1000, 1) if wait_ms is not None else None

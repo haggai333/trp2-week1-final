@@ -44,6 +44,48 @@ floors raised (never lowered) by task text.
 - **Matches:** none of the three scenarios. The interim's decoy "provider status window" is the closest
   analogue. We did *not* take the matching unsafe move (switching routing off globally).
 
-### F4–Fn. Failures from the .final3 runs
+### F4. copier: Best 0 vs A 1. The cheap model's second command hung until the agent timeout (routing-caused)
+Files: `runs/Best/copier-org__copier-2646.final3/…/agent/pi.txt`, `…/agent/router/decisions.jsonl`, `…/result.json`;
+`runs/A/copier-org__copier-2646.final3/…/agent/pi.txt`.
+
+**Shown by the traces:**
+- Best started on Groq gpt-oss-20b (policy: start cheap). Its 2 calls (router trace lines 1–2, rule `stay.no_signal`) were:
+  1. `ls -R . | head` (finished)
+  2. `grep -R "tmp/copier._vcs.clone" -n .. | head`: a recursive grep of the directory *above* the
+     repo, with no timeout. `pi.txt` has a `tool_execution_start` for it but **no `tool_execution_end`**.
+- `result.json`: `AgentTimeoutError: Agent execution timed out after 1200.0 seconds`. Meta wall-clock 1240 s.
+  Only 2 LLM calls were made, both cheap: 3,022 input tokens, $0.00055 at list price.
+- No router rule could react. The router acts per LLM call, and the hung tool call meant **no further call was made**.
+  No provider error happened, so `step_up.provider_error` did not fire. No command finished, so failed-command
+  and no-progress signals never accumulated.
+- A, on Gemini from call 1: `git status`, then `git grep -i "clone"` (scoped to the repo, `timeout: 30`) → read
+  `copier/_vcs.py` → edits → 4 pytest iterations → passed at call 34 (reward 1).
+
+**Hypotheses (not shown by the files):**
+- `..` resolves to a very large tree (for example the container root), so the grep runs far beyond 20 min. We did not
+  record the container's working directory.
+- The cheap model's habits (no `timeout` argument, searching outside the repo) are typical of gpt-oss-20b.
+  n = 1, so this is not established.
+
+**Matches:** none of the three interim scenarios. New class: *a cheap-model action failure the router cannot see*,
+because routing is per LLM call and the failure happens inside a tool call.
+**Possible fix (not built):** a per-tool-call watchdog, or a policy floor of "strong for the first N calls" on code search.
+
+### F5. pyinfra: a real-run step-down went straight into Groq's 413 (policy-caused)
+- Trace `runs/Best/pyinfra-dev__pyinfra-1679_interface.final3/…/agent/router/decisions.jsonl`:
+  - line 2 (call 1): Groq "Tool call validation failed" (bash parameters).
+  - line 3: `step_up.provider_error` → Gemini.
+  - line 16 (call 14): `engine:step_down.clean_turns(9)` → Groq, which answered
+    `413 Request too large for model openai/gpt-oss-20b`.
+  - line 17: `step_up.provider_error` → back to Gemini.
+- **Shown** (line 16): prefix **38,381 tokens**, cache `warm`, stay $0.006766 vs switch $0.007276, estimated saving
+  $0.002354 per later call, payback 0.22 calls. So the estimator *approved* the step-down. Groq's free tier
+  accepts 8,000 tokens per minute (`x-ratelimit-limit-tokens: 8000`, RUNLOG.md), less than this single request.
+  Nothing checked *capacity*. Result: one wasted call and one extra cold-cache switch back.
+- **Matches:** *The unexpectedly expensive switch*, closest in spirit: a switch that the estimator judged
+  acceptable but that cost more than staying. Here the cause was capacity, not cache state.
+- **Fix (not built):** a step-down guard. Do not move to a model whose per-request token limit is below the current prefix.
+
+### F6–Fn. Remaining .final3 failures
 _TO FILL from runs + traces only after 21:00: estimate mismatches (G1), compaction resets (G2), floor hits (G3),
 step-ups that did not help, tasks where Best did worse than A._
