@@ -30,7 +30,9 @@ for T in "${TASKS[@]}"; do
     --override-memory-mb 3072 --agent-timeout-multiplier 0.4 -o "$OUT" --job-name "$CFG-$T${RUN_SUFFIX:-}" 2>&1 | grep -vE "SyntaxWarning|no-package" | tee "$OUT.log"
   echo "{\"config\":\"$CFG\",\"task\":\"$T\",\"model\":\"$MODEL\",\"pi_version\":\"$PI_VERSION\",\"max_turns\":$MAX_TURNS,\"wall_clock_s\":$(( $(date +%s)-start ))}" > "$OUT.meta.json"
   # remove only task images we pulled ourselves
-  if [ $HAD -eq 0 ] && [ -n "$IMG" ]; then docker image rm "$IMG" >/dev/null 2>&1; fi
-  docker images --format "{{.Repository}}:{{.Tag}}" | grep -E "^hb__|swe-rebench|$T" | xargs -r docker image rm >/dev/null 2>&1
+  if [ "${KEEP_IMAGES:-0}" != 1 ]; then  # queue_final.sh removes images itself after A+Best
+    if [ $HAD -eq 0 ] && [ -n "$IMG" ]; then docker image rm "$IMG" >/dev/null 2>&1; fi
+    docker images --format "{{.Repository}}:{{.Tag}}" | grep -E "^hb__|swe-rebench|$T" | xargs -r docker image rm >/dev/null 2>&1
+  fi
   echo "[$(date -u +%FT%TZ)] END $CFG $T"
 done
