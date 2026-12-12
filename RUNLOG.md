@@ -1,0 +1,22 @@
+# Run log (raw status, from run files; source of truth for RESULTS.md)
+
+Stopped both runners cleanly at ~15:08 UTC (18:08 EAT) on 2026-12-12 after both free quotas ran out:
+- Gemini `gemini-3.8-flash` free tier: 429, `quotaValue: "20"` requests/day/project, retryDelay 60868 s (`runs/A/nesquena__hermes-webui-330_interface/*/*/agent/pi.txt`).
+- OpenRouter free tier: 429, `X-RateLimit-Limit: 50`/day/account, `limit_source: openrouter_free_tier_daily` (`runs/B/olofk__fusesoc-776_interface/*/*/agent/pi.txt`).
+
+Requests = assistant `message_end` events in `agent/pi.txt` (ok = served, err = error response). Tokens from Harbor `result.json` `agent_result`.
+
+| Config | Task | Status | Reward | Req ok | Req err (429) | Input tok | Cached tok | Output tok | Wall s |
+|---|---|---|---|---|---|---|---|---|---|
+| A | nesquena__hermes-webui-330_interface | finished, quota-limited (429 mid-task) | 0 | 15 | 4 (1) | 123948 | 86189 | 1224 | 609 |
+| A | pyinfra-dev__pyinfra-1679_interface | finished, quota-limited (429 on 1st call) | 0 | 0 | 1 (1) | 0 | 0 | 0 | 56 |
+| A | copier-org__copier-2646 | interrupted by stop, no verifier result | none | 0 | 0 | – | – | – | 34 |
+| A | olofk__fusesoc-776_interface | not run | – | – | – | – | – | – | – |
+| A | sigma67__ytmusicapi-909_interface | not run | – | – | – | – | – | – | – |
+| B | sigma67__ytmusicapi-909_interface | finished (complete run) | 0 | 41 | 0 | 1072207 | 958256 | 24116 | 272 |
+| B | olofk__fusesoc-776_interface | finished, quota-limited (429 near end) | **1** | 15 | 5 (4) | 155654 | 108400 | 2637 | 107 |
+| B | copier-org__copier-2646 | finished, quota-limited (429 on 1st call) | 0 | 0 | 4 (4) | 0 | 0 | 0 | 73 |
+| B | pyinfra-dev__pyinfra-1679_interface | finished, quota-limited (429 on 1st call) | 0 | 0 | 4 (4) | 0 | 0 | 0 | 50 |
+| B | nesquena__hermes-webui-330_interface | not run (paused placeholder file) | – | – | – | – | – | – | – |
+
+Rule: finished runs are never deleted or overwritten. A re-attempt of a quota-killed task goes to `runs/<cfg>/<task>.retry1`.
