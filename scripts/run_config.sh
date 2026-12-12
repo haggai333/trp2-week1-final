@@ -9,9 +9,9 @@ set -a; . "$HOME/.trp2.env"; set +a          # keys live outside the repo
 PI_VERSION=1.10.0
 MAX_TURNS=${MAX_TURNS:-40}                   # quota cap per task
 case $CFG in
-  A)    MODEL=google/gemini-3.8-flash; AGENT=pi; EXTRA=() ;;
-  B)    MODEL=openrouter/nvidia/nemotron-3.5-super-vl:free; AGENT=pi; EXTRA=() ;;
-  Best) MODEL=google/gemini-3.8-flash; AGENT=routed_agent:RoutedPi; EXTRA=(ROUTER) ;;
+  A)    MODEL=google/gemini-3.5-flash-lite; AGENT=pi; EXTRA=() ;;
+  B)    MODEL=groq/openai/gpt-oss-20b; AGENT=pi; EXTRA=() ;;
+  Best) MODEL=google/gemini-3.5-flash-lite; AGENT=routed_agent:RoutedPi; EXTRA=(ROUTER) ;;
 esac
 TASKS=("$@"); [ ${#TASKS[@]} -eq 0 ] && mapfile -t TASKS < "$REPO/HELDOUT.md"
 mkdir -p "$REPO/runs/$CFG"
@@ -26,7 +26,7 @@ for T in "${TASKS[@]}"; do
   start=$(date +%s)
   PYTHONPATH="$REPO/plugin:${PYTHONPATH:-}" harbor run -y -t "swe-rebench/$T" -a "$AGENT" -m "$MODEL" \
     --ak version=$PI_VERSION --ak max_turns=$MAX_TURNS "${RX[@]}" \
-    --ae GEMINI_API_KEY="$GEMINI_API_KEY" --ae OPENROUTER_API_KEY="$OPENROUTER_API_KEY" \
+    --ae GEMINI_API_KEY="$GEMINI_API_KEY" --ae GROQ_API_KEY="$GROQ_API_KEY" \
     --override-memory-mb 3072 --agent-timeout-multiplier 0.4 -o "$OUT" --job-name "$CFG-$T${RUN_SUFFIX:-}" 2>&1 | grep -vE "SyntaxWarning|no-package" | tee "$OUT.log"
   echo "{\"config\":\"$CFG\",\"task\":\"$T\",\"model\":\"$MODEL\",\"pi_version\":\"$PI_VERSION\",\"max_turns\":$MAX_TURNS,\"wall_clock_s\":$(( $(date +%s)-start ))}" > "$OUT.meta.json"
   # remove only task images we pulled ourselves
