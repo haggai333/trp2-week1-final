@@ -74,6 +74,11 @@ def one(cfg, task, suffix):
            "cost_usd": {k: round(v, 6) for k, v in cost.items()}, "cost_total_usd": round(sum(cost.values()), 6),
            "median_latency_ms_per_call": statistics.median(lat) if lat else None,
            "wall_clock_s": meta.get("wall_clock_s"), "model_switches": switches, "calls_per_model": per_model}
+    th = glob.glob(os.path.join(t, "agent", "throttle", "throttle.jsonl"))
+    wait_ms = sum(json.loads(x).get("wait_ms", 0) for x in open(th[0]) if x.strip()) if th else None
+    rec["throttle_wait_s"] = round(wait_ms / 1000, 1) if wait_ms is not None else None
+    rec["wall_clock_excl_throttle_s"] = (round(meta["wall_clock_s"] - wait_ms / 1000, 1)
+                                         if wait_ms is not None and meta.get("wall_clock_s") is not None else None)
     tr = glob.glob(os.path.join(t, "agent", "router", "decisions.jsonl"))
     if tr:
         recs = [json.loads(x) for x in open(tr[0]) if x.strip()]
@@ -97,13 +102,13 @@ def one(cfg, task, suffix):
 rows = []
 for cfg in ("A", "B", "Best"):
     for task in TASKS:
-        for suffix in ("", ".final", ".final2"):
+        for suffix in ("", ".final", ".final2", ".final3"):
             r = one(cfg, task, suffix)
             if r:
                 rows.append(r)
 os.makedirs(os.path.join(REPO, "results"), exist_ok=True)
 json.dump(rows, open(os.path.join(REPO, "results", "summary.json"), "w"), indent=2)
-hdr = "| cfg | task | attempt | reward | calls (err/429) | in uncached | cached | out | cache hit | cost $ (uncached/cached/out) | median ms/call | wall s | switches | per-model calls | router step-ups |"
+hdr = "| cfg | task | attempt | reward | calls (err/429) | in uncached | cached | out | cache hit | cost $ (uncached/cached/out) | median ms/call | wall s (excl. throttle) | switches | per-model calls | router step-ups |"
 lines = [hdr, "|" + "---|" * hdr.count("|")[:-1] if False else "|" + "|".join(["---"] * 15) + "|"]
 for r in rows:
     if "tokens" not in r:
@@ -114,7 +119,7 @@ for r in rows:
         r["cfg"], r["task"], r["suffix"] or "pilot", r["reward"], f'{r["calls"]} ({r["calls_error"]}/{r["calls_429"]})',
         r["tokens"]["input"] + r["tokens"]["write"], r["tokens"]["cached"], r["tokens"]["output"], r["cache_hit_rate"],
         f'{r["cost_total_usd"]:.4f} ({c["uncached"]:.4f}/{c["cached"]:.4f}/{c["output"]:.4f})',
-        r["median_latency_ms_per_call"], r["wall_clock_s"], r["model_switches"],
+        r["median_latency_ms_per_call"], f'{r["wall_clock_s"]} ({r.get("wall_clock_excl_throttle_s")})', r["model_switches"],
         "; ".join(f'{k}:{v["calls"]}' for k, v in r["calls_per_model"].items()),
         json.dumps(r.get("router", {}).get("step_ups", "")) if r["cfg"] == "Best" else ""])) + " |")
 open(os.path.join(REPO, "results", "summary.md"), "w").write("\n".join(lines) + "\n")
