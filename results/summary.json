@@ -29,7 +29,9 @@
         "calls": 19,
         "errors": 4
       }
-    }
+    },
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
   },
   {
     "cfg": "A",
@@ -61,7 +63,9 @@
         "calls": 18,
         "errors": 2
       }
-    }
+    },
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
   },
   {
     "cfg": "A",
@@ -93,7 +97,38 @@
         "calls": 20,
         "errors": 2
       }
-    }
+    },
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
+  },
+  {
+    "cfg": "A",
+    "task": "nesquena__hermes-webui-330_interface",
+    "suffix": ".final3",
+    "reward": null,
+    "passed": false,
+    "calls": 0,
+    "calls_error": 0,
+    "calls_429": 0,
+    "tokens": {
+      "input": 0,
+      "cached": 0,
+      "write": 0,
+      "output": 0
+    },
+    "cache_hit_rate": null,
+    "cost_usd": {
+      "uncached": 0.0,
+      "cached": 0.0,
+      "output": 0.0
+    },
+    "cost_total_usd": 0.0,
+    "median_latency_ms_per_call": null,
+    "wall_clock_s": null,
+    "model_switches": 0,
+    "calls_per_model": {},
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
   },
   {
     "cfg": "A",
@@ -125,7 +160,9 @@
         "calls": 1,
         "errors": 1
       }
-    }
+    },
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
   },
   {
     "cfg": "A",
@@ -157,7 +194,9 @@
         "calls": 17,
         "errors": 1
       }
-    }
+    },
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
   },
   {
     "cfg": "A",
@@ -184,7 +223,9 @@
     "median_latency_ms_per_call": null,
     "wall_clock_s": 34,
     "model_switches": 0,
-    "calls_per_model": {}
+    "calls_per_model": {},
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
   },
   {
     "cfg": "A",
@@ -216,7 +257,9 @@
         "calls": 13,
         "errors": 0
       }
-    }
+    },
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
   },
   {
     "cfg": "B",
@@ -248,7 +291,9 @@
         "calls": 4,
         "errors": 4
       }
-    }
+    },
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
   },
   {
     "cfg": "B",
@@ -280,7 +325,9 @@
         "calls": 4,
         "errors": 4
       }
-    }
+    },
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
   },
   {
     "cfg": "B",
@@ -312,7 +359,9 @@
         "calls": 20,
         "errors": 5
       }
-    }
+    },
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
   },
   {
     "cfg": "B",
@@ -344,7 +393,9 @@
         "calls": 2,
         "errors": 1
       }
-    }
+    },
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
   },
   {
     "cfg": "B",
@@ -376,7 +427,9 @@
         "calls": 41,
         "errors": 0
       }
-    }
+    },
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
   },
   {
     "cfg": "Best",
@@ -403,7 +456,9 @@
     "median_latency_ms_per_call": null,
     "wall_clock_s": 30,
     "model_switches": 0,
-    "calls_per_model": {}
+    "calls_per_model": {},
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
   },
   {
     "cfg": "Best",
@@ -428,8 +483,10 @@
     },
     "cost_total_usd": 0.0,
     "median_latency_ms_per_call": null,
-    "wall_clock_s": null,
+    "wall_clock_s": 28,
     "model_switches": 0,
-    "calls_per_model": {}
+    "calls_per_model": {},
+    "throttle_wait_s": null,
+    "wall_clock_excl_throttle_s": null
   }
 ]
