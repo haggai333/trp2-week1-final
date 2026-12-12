@@ -1,0 +1,913 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26ad8-bb24-730d-a50a-f301a0964d4c",
+  "agent": {
+    "name": "pi",
+    "version": "1.10.0",
+    "model_name": "google/gemini-3.5-flash-lite"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T15:21:58.553Z",
+      "source": "user",
+      "message": "Onboarding should not block already configured Hermes Web UI deployments, and API keys entered during onboarding should be usable immediately.\n\nHosting providers can preconfigure a Hermes Web UI instance before handing it to a user. In that case, the onboarding wizard should not force an extra settings write when chat is already ready. Separately, when a user enters an API key through onboarding, the running server should be able to use that key immediately instead of requiring a restart.\n\n## Interface",
+      "extra": {
+        "pi_event_id": "315b29c8",
+        "pi_parent_id": "09f10a69"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T15:21:59.665Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_660906775888081245",
+          "function_name": "bash",
+          "arguments": {
+            "command": "git status",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_660906775888081245",
+            "content": "Not currently on any branch.\nnothing to commit, working tree clean",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2055,
+        "completion_tokens": 191,
+        "cached_tokens": 0,
+        "cost_usd": 0.001094,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 171,
+          "pi_total_tokens": 2246
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6bde8915",
+        "pi_parent_id": "315b29c8",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "lmYda7-yM8y_vdIPl6aziAM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-12T15:22:00.432Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_7758828817552779888",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "find . -maxdepth 3 -not -path '*/.*'"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_7758828817552779888",
+            "content": ".\n./HERMES.md\n./AGENTS.md\n./docker-compose.two-container.yml\n./TESTING.md\n./api\n./api/models.py\n./api/auth.py\n./api/upload.py\n./api/helpers.py\n./api/routes.py\n./api/config.py\n./api/onboarding.py\n./api/__init__.py\n./api/profiles.py\n./api/startup.py\n./api/workspace.py\n./api/updates.py\n./api/streaming.py\n./api/state_sync.py\n./api/gateway_watcher.py\n./start.sh\n./server.py\n./requirements.txt\n./docker_init.bash\n./tests\n./tests/test_sprint23.py\n./tests/test_sprint13.py\n./tests/test_approval_unblock.py\n./tests/test_sprint8.py\n./tests/test_mobile_layout.py\n./tests/test_sprint38.py\n./tests/conftest.py\n./tests/test_security_redaction.py\n./tests/test_provider_mismatch.py\n./tests/test_auth_sessions.py\n./tests/test_update_checker.py\n./tests/test_cancel_interrupt.py\n./tests/test_sprint19.py\n./tests/test_sprint20b.py\n./tests/test_sprint5.py\n./tests/test_updates.py\n./tests/test_sprint37.py\n./tests/test_tls_support.py\n./tests/test_sprint15.py\n./tests/test_spanish_locale.py\n./tests/test_sprint27.py\n./tests/test_gateway_sync.py\n./tests/__init__.py\n./tests/test_sprint7.py\n./tests/test_sprint6.py\n./tests/test_sprint36.py\n./tests/test_regressions.py\n./tests/test_sprint14.py\n./tests/test_sprint4.py\n./tests/test_sprint28.py\n./tests/test_sprint2.py\n./tests/test_sprint1.py\n./tests/test_sprint32.py\n./tests/test_sprint12.py\n./tests/test_sprint30.py\n./tests/test_sprint16.py\n./tests/test_model_resolver.py\n./tests/test_sprint34.py\n./tests/test_sprint9.py\n./tests/test_sprint35.py\n./tests/test_sprint29.py\n./tests/test_sprint20.py\n./tests/test_onboarding_static.py\n./tests/test_sprint10.py\n./tests/test_sprint3.py\n./tests/test_sprint26.py\n./tests/test_sprint31.py\n./tests/test_sprint33.py\n./tests/test_onboarding_mvp.py\n./tests/test_sprint17.py\n./tests/test_sprint11.py\n./static\n./static/ui.js\n./static/panels.js\n./static/i18n.js\n./static/style.css\n./static/onboarding.js\n./static/login.js\n./static/index.html\n./static/messages.js\n./static/icons.js\n./static/boot.js\n./static/sessions.js\n./static/commands.js\n./static/workspace.js\n./ARCHITECTURE.md\n./Dockerfile\n./ROADMAP.md\n./bootstrap.py\n./README.md\n./THEMES.md\n./CHANGELOG.md\n./docker-compose.yml\n./docs\n./docs/images\n./docs/images/ui-sessions.png\n./docs/images/ui-workspace.png\n./BUGS.md\n./SPRINTS.md\n./LICENSE",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2272,
+        "completion_tokens": 50,
+        "cached_tokens": 0,
+        "cost_usd": 0.0008066,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 17,
+          "pi_total_tokens": 2322
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f8b934c9",
+        "pi_parent_id": "da0ad5ca",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "l2Yda675OsPgkdUPhMPXiQs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-12T15:22:00.922Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_13684678579472740876",
+          "function_name": "bash",
+          "arguments": {
+            "command": "pytest",
+            "timeout": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_13684678579472740876",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.13.13, pytest-9.0.3, pluggy-1.6.0\nrootdir: /testbed\nplugins: timeout-2.4.0\n\nWARNING: hermes-agent not found; 25 agent-dependent tests will be skipped\n\ncollected 768 items\n\ntests/test_approval_unblock.py ssssssssssssssss                          [  2%]\ntests/test_auth_sessions.py ........                                     [  3%]\ntests/test_cancel_interrupt.py ......                                    [  3%]\ntests/test_gateway_sync.py ..........                                    [  5%]\ntests/test_mobile_layout.py .....................                        [  7%]\ntests/test_model_resolver.py ...................                         [ 10%]\ntests/test_onboarding_mvp.py .FFF....F                                   [ 11%]\ntests/test_onboarding_static.py .....                                    [ 12%]\ntests/test_provider_mismatch.py .....................                    [ 14%]\ntests/test_regressions.py .s........................                     [ 18%]\ntests/test_security_redaction.py ........s....                           [ 20%]\ntests/test_spanish_locale.py ...                                         [ 20%]\ntests/test_sprint1.py ..............s....                                [ 22%]\ntests/test_sprint10.py ..........s.......                                [ 25%]\ntests/test_sprint11.py ........                                          [ 26%]\ntests/test_sprint12.py ...........                                       [ 27%]\ntests/test_sprint13.py .......                                           [ 28%]\ntests/test_sprint14.py ........                                          [ 29%]\ntests/test_sprint15.py .............                                     [ 31%]\ntests/test_sprint16.py ................................................. [ 37%]\n..........................                                               [ 41%]\ntests/test_sprint17.py ......                                            [ 41%]\ntests/test_sprint19.py ..........                                        [ 43%]\ntests/test_sprint2.py ........                                           [ 44%]\ntests/test_sprint20.py ................................................. [ 50%]\n...                                                                      [ 51%]\ntests/test_sprint20b.py .................................                [ 55%]\ntests/test_sprint23.py ...s.....                                         [ 56%]\ntests/test_sprint26.py .........                                         [ 57%]\ntests/test_sprint27.py .........                                         [ 58%]\ntests/test_sprint28.py ..........                                        [ 60%]\ntests/test_sprint29.py .....................s............                [ 64%]\ntests/test_sprint3.py ssss..ssssss...........                            [ 67%]\ntests/test_sprint30.py ...........................................       [ 73%]\ntests/test_sprint31.py .........                                         [ 74%]\ntests/test_sprint32.py ......                                            [ 75%]\ntests/test_sprint33.py .....                                             [ 75%]\ntests/test_sprint34.py ..........................                        [ 79%]\ntests/test_sprint35.py ............                                      [ 80%]\ntests/test_sprint36.py .........                                         [ 81%]\ntests/test_sprint37.py .......                                           [ 82%]\ntests/test_sprint38.py ..........                                        [ 84%]\ntests/test_sprint4.py ....................s                              [ 86%]\ntests/test_sprint5.py ...s.....s.s......s                                [ 89%]\ntests/test_sprint6.py ..........s.....                                   [ 91%]\ntests/test_sprint7.py ......s.s...s.s....                                [ 93%]\ntests/test_sprint8.py ..............                                     [ 95%]\ntests/test_sprint9.py ..........                                         [ 97%]\ntests/test_tls_support.py ......                                         [ 97%]\ntests/test_update_checker.py .............                               [ 99%]\ntests/test_updates.py ....                                               [100%]\n\n=================================== FAILURES ===================================\n_________ test_onboarding_setup_openrouter_writes_real_config_and_env __________\n\n    @_needs_yaml\n    def test_onboarding_setup_openrouter_writes_real_config_and_env():\n        data, status = post(\n            \"/api/onboarding/setup\",\n            {\n                \"provider\": \"openrouter\",\n                \"model\": \"anthropic/claude-sonnet-4.6\",\n                \"api_key\": \"sk-or-test\",\n            },\n        )\n>       assert status == 200\nE       assert 500 == 200\n\ntests/test_onboarding_mvp.py:96: AssertionError\n__________ test_onboarding_setup_custom_endpoint_writes_runtime_files __________\n\n    @_needs_yaml\n    def test_onboarding_setup_custom_endpoint_writes_runtime_files():\n        data, status = post(\n            \"/api/onboarding/setup\",\n            {\n                \"provider\": \"custom\",\n                \"model\": \"google/gemma-3-27b-it\",\n                \"base_url\": \"http://localhost:4000/v1\",\n                \"api_key\": \"sk-custom-test\",\n            },\n        )\n>       assert status == 200\nE       assert 500 == 200\n\ntests/test_onboarding_mvp.py:124: AssertionError\n___________ test_onboarding_setup_detects_incomplete_saved_provider ____________\n\n    @_needs_yaml\n    def test_onboarding_setup_detects_incomplete_saved_provider():\n        status, code = post(\n            \"/api/onboarding/setup\",\n            {\n                \"provider\": \"anthropic\",\n                \"model\": \"claude-sonnet-4.6\",\n                \"api_key\": \"sk-ant-test\",\n            },\n        )\n>       assert code == 200\nE       assert 500 == 200\n\ntests/test_onboarding_mvp.py:154: AssertionError\n______________ test_onboarding_setup_rejects_api_key_with_newline ______________\n\n    @_needs_yaml\n    def test_onboarding_setup_rejects_api_key_with_newline():\n        \"\"\"API keys containing embedded newlines must be rejected to prevent .env injection.\"\"\"\n        injected_key = \"sk-bad\" + chr(10) + \"OTHER_KEY=injected\"\n        data, status = post(\n            \"/api/onboarding/setup\",\n            {\n                \"provider\": \"openrouter\",\n                \"model\": \"anthropic/claude-sonnet-4.6\",\n                \"api_key\": injected_key,\n            },\n        )\n>       assert status == 400\nE       assert 500 == 400\n\ntests/test_onboarding_mvp.py:243: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_onboarding_mvp.py::test_onboarding_setup_openrouter_writes_real_config_and_env\nFAILED tests/test_onboarding_mvp.py::test_onboarding_setup_custom_endpoint_writes_runtime_files\nFAILED tests/test_onboarding_mvp.py::test_onboarding_setup_detects_incomplete_saved_provider\nFAILED tests/test_onboarding_mvp.py::test_onboarding_setup_rejects_api_key_with_newline\n================== 4 failed, 722 passed, 42 skipped in 6.69s ===================\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3272,
+        "completion_tokens": 39,
+        "cached_tokens": 0,
+        "cost_usd": 0.0010791,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 20,
+          "pi_total_tokens": 3311
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "6af4e844",
+        "pi_parent_id": "57acd5bd",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "mGYda96hH9DOvdIP2b-94QM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-12T15:22:08.886Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "0bc17a76",
+        "pi_parent_id": "94079fd4",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-12T15:22:11.819Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_111841666510081437",
+          "function_name": "read",
+          "arguments": {
+            "path": "tests/test_onboarding_mvp.py",
+            "limit": 500,
+            "offset": 1
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_111841666510081437",
+            "content": "\"\"\"Onboarding MVP tests \u2014 first-run wizard and provider config persistence.\n\nTests that call /api/onboarding/setup require PyYAML in the test server's\nPython environment (the agent venv). They are skipped when hermes-agent is\nnot installed, since the server falls back to system Python which typically\nlacks pyyaml.\n\"\"\"\nimport json\nimport pathlib\nimport sys\nimport urllib.error\nimport urllib.request\n\nimport pytest\n\nBASE = \"http://127.0.0.1:8788\"\n\n# Check if pyyaml is available \u2014 onboarding setup tests need it on the server\ntry:\n    import yaml as _yaml\n    _HAS_YAML = True\nexcept ImportError:\n    _HAS_YAML = False\n_needs_yaml = pytest.mark.skipif(not _HAS_YAML, reason=\"PyYAML not installed \u2014 onboarding setup tests require it\")\n\n\ndef get(path):\n    with urllib.request.urlopen(BASE + path, timeout=10) as r:\n        return json.loads(r.read()), r.status\n\n\ndef post(path, body=None):\n    req = urllib.request.Request(\n        BASE + path,\n        data=json.dumps(body or {}).encode(),\n        headers={\"Content-Type\": \"application/json\"},\n    )\n    try:\n        with urllib.request.urlopen(req, timeout=10) as r:\n            return json.loads(r.read()), r.status\n    except urllib.error.HTTPError as e:\n        return json.loads(e.read()), e.code\n\n\ndef _server_hermes_home() -> pathlib.Path:\n    \"\"\"Get the hermes home path the test server is actually using.\n\n    Using the server's own /api/onboarding/status response is more robust than\n    reading TEST_STATE_DIR from conftest, which can get the wrong path when\n    conftest is imported multiple times under different HERMES_HOME environments\n    (api.config resets HERMES_HOME at module import time via init_profile_state).\n    \"\"\"\n    data, _ = get(\"/api/onboarding/status\")\n    env_path = data.get(\"system\", {}).get(\"env_path\", \"\")\n    if env_path:\n        return pathlib.Path(env_path).parent\n    # Fallback\n    hermes_home = pathlib.Path.home() / \".hermes\"\n    return hermes_home / \"webui-mvp-test\"\n\n\n@pytest.fixture(autouse=True)\ndef clean_hermes_config_files():\n    hermes_home = _server_hermes_home()\n    for rel in (\"config.yaml\", \".env\"):\n        (hermes_home / rel).unlink(missing_ok=True)\n    yield\n    for rel in (\"config.yaml\", \".env\"):\n        (hermes_home / rel).unlink(missing_ok=True)\n\n\n\ndef test_onboarding_status_defaults_incomplete():\n    data, status = get(\"/api/onboarding/status\")\n    assert status == 200\n    assert data[\"completed\"] is False\n    assert data[\"settings\"][\"password_enabled\"] is False\n    assert data[\"system\"][\"provider_configured\"] is False\n    assert data[\"system\"][\"chat_ready\"] is False\n    assert data[\"system\"][\"setup_state\"] in {\"needs_provider\", \"agent_unavailable\"}\n    assert \"provider_note\" in data[\"system\"]\n    assert isinstance(data[\"workspaces\"][\"items\"], list)\n    assert data[\"setup\"][\"providers\"]\n\n\n@_needs_yaml\ndef test_onboarding_setup_openrouter_writes_real_config_and_env():\n    data, status = post(\n        \"/api/onboarding/setup\",\n        {\n            \"provider\": \"openrouter\",\n            \"model\": \"anthropic/claude-sonnet-4.6\",\n            \"api_key\": \"sk-or-test\",\n        },\n    )\n    assert status == 200\n    assert data[\"system\"][\"provider_configured\"] is True\n    assert data[\"system\"][\"provider_ready\"] is True\n    if data[\"system\"][\"imports_ok\"] and data[\"system\"][\"hermes_found\"]:\n        assert data[\"system\"][\"chat_ready\"] is True\n        assert data[\"system\"][\"setup_state\"] == \"ready\"\n    else:\n        assert data[\"system\"][\"chat_ready\"] is False\n        assert data[\"system\"][\"setup_state\"] == \"agent_unavailable\"\n\n    cfg_text = (_server_hermes_home() / \"config.yaml\").read_text(encoding=\"utf-8\")\n    env_text = (_server_hermes_home() / \".env\").read_text(encoding=\"utf-8\")\n    assert \"provider: openrouter\" in cfg_text\n    assert \"default: anthropic/claude-sonnet-4.6\" in cfg_text\n    assert \"OPENROUTER_API_KEY=sk-or-test\" in env_text\n\n\n@_needs_yaml\ndef test_onboarding_setup_custom_endpoint_writes_runtime_files():\n    data, status = post(\n        \"/api/onboarding/setup\",\n        {\n            \"provider\": \"custom\",\n            \"model\": \"google/gemma-3-27b-it\",\n            \"base_url\": \"http://localhost:4000/v1\",\n            \"api_key\": \"sk-custom-test\",\n        },\n    )\n    assert status == 200\n    assert data[\"system\"][\"provider_configured\"] is True\n    assert data[\"system\"][\"provider_ready\"] is True\n    if data[\"system\"][\"imports_ok\"] and data[\"system\"][\"hermes_found\"]:\n        assert data[\"system\"][\"chat_ready\"] is True\n        assert data[\"system\"][\"setup_state\"] == \"ready\"\n    else:\n        assert data[\"system\"][\"chat_ready\"] is False\n        assert data[\"system\"][\"setup_state\"] == \"agent_unavailable\"\n    assert data[\"system\"][\"current_provider\"] == \"custom\"\n    assert data[\"system\"][\"current_base_url\"] == \"http://localhost:4000/v1\"\n\n    cfg_text = (_server_hermes_home() / \"config.yaml\").read_text(encoding=\"utf-8\")\n    env_text = (_server_hermes_home() / \".env\").read_text(encoding=\"utf-8\")\n    assert \"provider: custom\" in cfg_text\n    assert \"default: google/gemma-3-27b-it\" in cfg_text\n    assert \"base_url: http://localhost:4000/v1\" in cfg_text\n    assert \"OPENAI_API_KEY=sk-custom-test\" in env_text\n\n\n@_needs_yaml\ndef test_onboarding_setup_detects_incomplete_saved_provider():\n    status, code = post(\n        \"/api/onboarding/setup\",\n        {\n            \"provider\": \"anthropic\",\n            \"model\": \"claude-sonnet-4.6\",\n            \"api_key\": \"sk-ant-test\",\n        },\n    )\n    assert code == 200\n\n    (_server_hermes_home() / \".env\").unlink(missing_ok=True)\n    data, status_code = get(\"/api/onboarding/status\")\n    assert status_code == 200\n    assert data[\"system\"][\"provider_configured\"] is True\n    assert data[\"system\"][\"provider_ready\"] is False\n    assert data[\"system\"][\"chat_ready\"] is False\n    assert data[\"system\"][\"setup_state\"] in {\"provider_incomplete\", \"agent_unavailable\"}\n\n\n@_needs_yaml\ndef test_onboarding_setup_rejects_missing_custom_base_url():\n    data, status = post(\n        \"/api/onboarding/setup\",\n        {\n            \"provider\": \"custom\",\n            \"model\": \"qwen2.5-coder\",\n            \"api_key\": \"sk-test\",\n        },\n    )\n    assert status == 400\n    assert \"base_url is required\" in data[\"error\"]\n\n\ndef test_onboarding_complete_persists_flag():\n    data, status = post(\"/api/onboarding/complete\", {})\n    assert status == 200\n    assert data[\"completed\"] is True\n\n    settings = json.loads(\n        (_server_hermes_home() / \"settings.json\").read_text(encoding=\"utf-8\")\n    )\n    assert settings[\"onboarding_completed\"] is True\n\n    data2, status2 = get(\"/api/onboarding/status\")\n    assert status2 == 200\n    assert data2[\"completed\"] is True\n\n\ndef test_onboarding_complete_preserves_other_settings():\n    \"\"\"Completing onboarding must not overwrite other user settings.\"\"\"\n    # Use send_key (a safe enum setting) to verify settings preservation\n    # without contaminating bot_name or theme checks in other test files.\n    # Use GET /api/settings (not onboarding status) to check preservation\n    # since the onboarding status only returns a subset of settings fields.\n    try:\n        saved, s1 = post(\"/api/settings\", {\"send_key\": \"ctrl+enter\"})\n        assert s1 == 200\n        assert saved[\"send_key\"] == \"ctrl+enter\"\n\n        _, s2 = post(\"/api/onboarding/complete\", {})\n        assert s2 == 200\n\n        # Verify the non-onboarding setting survived the completion call\n        current_settings, s3 = get(\"/api/settings\")\n        assert s3 == 200\n        assert current_settings[\"send_key\"] == \"ctrl+enter\"\n    finally:\n        # Always restore default send_key to avoid contaminating other tests\n        post(\"/api/settings\", {\"send_key\": \"enter\"})\n\ndef test_onboarding_already_completed_status():\n    \"\"\"After marking onboarding complete, status must reflect completed=True\n    so the wizard does not re-appear for returning users.\"\"\"\n    done, status = post(\"/api/onboarding/complete\", {})\n    assert status == 200\n    assert done[\"completed\"] is True\n\n    data, status2 = get(\"/api/onboarding/status\")\n    assert status2 == 200\n    assert data[\"completed\"] is True\n\n    # Reset so test doesn't contaminate others\n    post(\"/api/settings\", {\"onboarding_completed\": False})\n\n\n@_needs_yaml\ndef test_onboarding_setup_rejects_api_key_with_newline():\n    \"\"\"API keys containing embedded newlines must be rejected to prevent .env injection.\"\"\"\n    injected_key = \"sk-bad\" + chr(10) + \"OTHER_KEY=injected\"\n    data, status = post(\n        \"/api/onboarding/setup\",\n        {\n            \"provider\": \"openrouter\",\n            \"model\": \"anthropic/claude-sonnet-4.6\",\n            \"api_key\": injected_key,\n        },\n    )\n    assert status == 400\n    assert \"newline\" in data[\"error\"].lower()",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5244,
+        "completion_tokens": 116,
+        "cached_tokens": 0,
+        "cost_usd": 0.0018631999999999998,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 82,
+          "pi_total_tokens": 5360
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "ab8596b2",
+        "pi_parent_id": "8f812e45",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "o2Yda6XaBdfr7M8PzqrYoQo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-12T15:22:12.598Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_15940834172981468890",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "pytest tests/test_onboarding_mvp.py -vv"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_15940834172981468890",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.13.13, pytest-9.0.3, pluggy-1.6.0 -- /opt/conda/envs/testbed/bin/python3.13\ncachedir: .pytest_cache\nrootdir: /testbed\nplugins: timeout-2.4.0\ncollecting ... collected 9 items\n\ntests/test_onboarding_mvp.py::test_onboarding_status_defaults_incomplete PASSED [ 11%]\ntests/test_onboarding_mvp.py::test_onboarding_setup_openrouter_writes_real_config_and_env FAILED [ 22%]\ntests/test_onboarding_mvp.py::test_onboarding_setup_custom_endpoint_writes_runtime_files FAILED [ 33%]\ntests/test_onboarding_mvp.py::test_onboarding_setup_detects_incomplete_saved_provider FAILED [ 44%]\ntests/test_onboarding_mvp.py::test_onboarding_setup_rejects_missing_custom_base_url PASSED [ 55%]\ntests/test_onboarding_mvp.py::test_onboarding_complete_persists_flag PASSED [ 66%]\ntests/test_onboarding_mvp.py::test_onboarding_complete_preserves_other_settings PASSED [ 77%]\ntests/test_onboarding_mvp.py::test_onboarding_already_completed_status PASSED [ 88%]\ntests/test_onboarding_mvp.py::test_onboarding_setup_rejects_api_key_with_newline FAILED [100%]\n\n=================================== FAILURES ===================================\n_________ test_onboarding_setup_openrouter_writes_real_config_and_env __________\n\n    @_needs_yaml\n    def test_onboarding_setup_openrouter_writes_real_config_and_env():\n        data, status = post(\n            \"/api/onboarding/setup\",\n            {\n                \"provider\": \"openrouter\",\n                \"model\": \"anthropic/claude-sonnet-4.6\",\n                \"api_key\": \"sk-or-test\",\n            },\n        )\n>       assert status == 200\nE       assert 500 == 200\n\ntests/test_onboarding_mvp.py:96: AssertionError\n__________ test_onboarding_setup_custom_endpoint_writes_runtime_files __________\n\n    @_needs_yaml\n    def test_onboarding_setup_custom_endpoint_writes_runtime_files():\n        data, status = post(\n            \"/api/onboarding/setup\",\n            {\n                \"provider\": \"custom\",\n                \"model\": \"google/gemma-3-27b-it\",\n                \"base_url\": \"http://localhost:4000/v1\",\n                \"api_key\": \"sk-custom-test\",\n            },\n        )\n>       assert status == 200\nE       assert 500 == 200\n\ntests/test_onboarding_mvp.py:124: AssertionError\n___________ test_onboarding_setup_detects_incomplete_saved_provider ____________\n\n    @_needs_yaml\n    def test_onboarding_setup_detects_incomplete_saved_provider():\n        status, code = post(\n            \"/api/onboarding/setup\",\n            {\n                \"provider\": \"anthropic\",\n                \"model\": \"claude-sonnet-4.6\",\n                \"api_key\": \"sk-ant-test\",\n            },\n        )\n>       assert code == 200\nE       assert 500 == 200\n\ntests/test_onboarding_mvp.py:154: AssertionError\n______________ test_onboarding_setup_rejects_api_key_with_newline ______________\n\n    @_needs_yaml\n    def test_onboarding_setup_rejects_api_key_with_newline():\n        \"\"\"API keys containing embedded newlines must be rejected to prevent .env injection.\"\"\"\n        injected_key = \"sk-bad\" + chr(10) + \"OTHER_KEY=injected\"\n        data, status = post(\n            \"/api/onboarding/setup\",\n            {\n                \"provider\": \"openrouter\",\n                \"model\": \"anthropic/claude-sonnet-4.6\",\n                \"api_key\": injected_key,\n            },\n        )\n>       assert status == 400\nE       assert 500 == 400\n\ntests/test_onboarding_mvp.py:243: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_onboarding_mvp.py::test_onboarding_setup_openrouter_writes_real_config_and_env - assert 500 == 200\nFAILED tests/test_onboarding_mvp.py::test_onboarding_setup_custom_endpoint_writes_runtime_files - assert 500 == 200\nFAILED tests/test_onboarding_mvp.py::test_onboarding_setup_detects_incomplete_saved_provider - assert 500 == 200\nFAILED tests/test_onboarding_mvp.py::test_onboarding_setup_rejects_api_key_with_newline - assert 500 == 400\n========================= 4 failed, 5 passed in 0.90s ==========================\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7934,
+        "completion_tokens": 95,
+        "cached_tokens": 4049,
+        "cost_usd": 0.00152447,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 63,
+          "pi_total_tokens": 8029
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b1b78abf",
+        "pi_parent_id": "521eb6b2",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "pGYda-yPAcqDkdUPt52yqQs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-12T15:22:14.391Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_17504610240690421333",
+          "function_name": "read",
+          "arguments": {
+            "path": "api/onboarding.py",
+            "offset": 1,
+            "limit": 500
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_17504610240690421333",
+            "content": "\"\"\"Hermes Web UI -- first-run onboarding helpers.\"\"\"\n\nfrom __future__ import annotations\n\nimport os\nfrom pathlib import Path\nfrom urllib.parse import urlparse\n\nfrom api.auth import is_auth_enabled\nfrom api.config import (\n    DEFAULT_MODEL,\n    DEFAULT_WORKSPACE,\n    _FALLBACK_MODELS,\n    _HERMES_FOUND,\n    _PROVIDER_DISPLAY,\n    _PROVIDER_MODELS,\n    _get_config_path,\n    get_available_models,\n    get_config,\n    load_settings,\n    reload_config,\n    save_settings,\n    verify_hermes_imports,\n)\nfrom api.workspace import get_last_workspace, load_workspaces\n\n\n_SUPPORTED_PROVIDER_SETUPS = {\n    \"openrouter\": {\n        \"label\": \"OpenRouter\",\n        \"env_var\": \"OPENROUTER_API_KEY\",\n        \"default_model\": \"anthropic/claude-sonnet-4.6\",\n        \"requires_base_url\": False,\n        \"models\": [\n            {\"id\": model[\"id\"], \"label\": model[\"label\"]} for model in _FALLBACK_MODELS\n        ],\n    },\n    \"anthropic\": {\n        \"label\": \"Anthropic\",\n        \"env_var\": \"ANTHROPIC_API_KEY\",\n        \"default_model\": \"claude-sonnet-4.6\",\n        \"requires_base_url\": False,\n        \"models\": list(_PROVIDER_MODELS.get(\"anthropic\", [])),\n    },\n    \"openai\": {\n        \"label\": \"OpenAI\",\n        \"env_var\": \"OPENAI_API_KEY\",\n        \"default_model\": \"gpt-4o\",\n        \"default_base_url\": \"https://api.openai.com/v1\",\n        \"requires_base_url\": False,\n        \"models\": list(_PROVIDER_MODELS.get(\"openai\", [])),\n    },\n    \"custom\": {\n        \"label\": \"Custom OpenAI-compatible\",\n        \"env_var\": \"OPENAI_API_KEY\",\n        \"default_model\": \"gpt-4o-mini\",\n        \"requires_base_url\": True,\n        \"models\": [],\n    },\n}\n\n_UNSUPPORTED_PROVIDER_NOTE = (\n    \"OAuth and advanced provider flows such as Nous Portal, OpenAI Codex, and GitHub \"\n    \"Copilot are still terminal-first. Use `hermes model` for those flows.\"\n)\n\n\ndef _get_active_hermes_home() -> Path:\n    try:\n        from api.profiles import get_active_hermes_home\n\n        return get_active_hermes_home()\n    except ImportError:\n        return Path.home() / \".hermes\"\n\n\ndef _load_env_file(env_path: Path) -> dict[str, str]:\n    values: dict[str, str] = {}\n    if not env_path.exists():\n        return values\n    try:\n        for raw in env_path.read_text(encoding=\"utf-8\").splitlines():\n            line = raw.strip()\n            if not line or line.startswith(\"#\") or \"=\" not in line:\n                continue\n            key, value = line.split(\"=\", 1)\n            values[key.strip()] = value.strip().strip('\"').strip(\"'\")\n    except Exception:\n        return {}\n    return values\n\n\ndef _write_env_file(env_path: Path, updates: dict[str, str]) -> None:\n    current = _load_env_file(env_path)\n    for key, value in updates.items():\n        if value is None:\n            current.pop(key, None)\n            os.environ.pop(key, None)\n            continue\n        clean = str(value).strip()\n        if not clean:\n            continue\n        # Reject embedded newlines/carriage returns to prevent .env injection\n        if \"\\n\" in clean or \"\\r\" in clean:\n            raise ValueError(\"API key must not contain newline characters.\")\n        current[key] = clean\n        os.environ[key] = clean\n\n    env_path.parent.mkdir(parents=True, exist_ok=True)\n    lines = [f\"{key}={current[key]}\" for key in sorted(current)]\n    env_path.write_text(\"\\n\".join(lines) + (\"\\n\" if lines else \"\"), encoding=\"utf-8\")\n\n\ndef _load_yaml_config(config_path: Path) -> dict:\n    try:\n        import yaml as _yaml\n    except ImportError:\n        return {}\n\n    if not config_path.exists():\n        return {}\n    try:\n        loaded = _yaml.safe_load(config_path.read_text(encoding=\"utf-8\"))\n        return loaded if isinstance(loaded, dict) else {}\n    except Exception:\n        return {}\n\n\ndef _save_yaml_config(config_path: Path, config: dict) -> None:\n    try:\n        import yaml as _yaml\n    except ImportError as exc:\n        raise RuntimeError(\"PyYAML is required to write Hermes config.yaml\") from exc\n\n    config_path.parent.mkdir(parents=True, exist_ok=True)\n    config_path.write_text(\n        _yaml.safe_dump(config, sort_keys=False, allow_unicode=True),\n        encoding=\"utf-8\",\n    )\n\n\ndef _normalize_model_for_provider(provider: str, model: str) -> str:\n    clean = (model or \"\").strip()\n    if not clean:\n        return \"\"\n    if provider in {\"anthropic\", \"openai\"} and clean.startswith(provider + \"/\"):\n        return clean.split(\"/\", 1)[1]\n    return clean\n\n\ndef _normalize_base_url(base_url: str) -> str:\n    return (base_url or \"\").strip().rstrip(\"/\")\n\n\ndef _extract_current_provider(cfg: dict) -> str:\n    model_cfg = cfg.get(\"model\", {})\n    if isinstance(model_cfg, dict):\n        provider = str(model_cfg.get(\"provider\") or \"\").strip().lower()\n        if provider:\n            return provider\n    return \"\"\n\n\ndef _extract_current_model(cfg: dict) -> str:\n    model_cfg = cfg.get(\"model\", {})\n    if isinstance(model_cfg, str):\n        return model_cfg.strip()\n    if isinstance(model_cfg, dict):\n        return str(model_cfg.get(\"default\") or \"\").strip()\n    return \"\"\n\n\ndef _extract_current_base_url(cfg: dict) -> str:\n    model_cfg = cfg.get(\"model\", {})\n    if isinstance(model_cfg, dict):\n        return _normalize_base_url(str(model_cfg.get(\"base_url\") or \"\"))\n    return \"\"\n\n\ndef _provider_api_key_present(\n    provider: str, cfg: dict, env_values: dict[str, str]\n) -> bool:\n    provider = (provider or \"\").strip().lower()\n    if not provider:\n        return False\n\n    env_var = _SUPPORTED_PROVIDER_SETUPS.get(provider, {}).get(\"env_var\")\n    if env_var and env_values.get(env_var):\n        return True\n\n    model_cfg = cfg.get(\"model\", {})\n    if isinstance(model_cfg, dict) and str(model_cfg.get(\"api_key\") or \"\").strip():\n        return True\n\n    providers_cfg = cfg.get(\"providers\", {})\n    if isinstance(providers_cfg, dict):\n        provider_cfg = providers_cfg.get(provider, {})\n        if (\n            isinstance(provider_cfg, dict)\n            and str(provider_cfg.get(\"api_key\") or \"\").strip()\n        ):\n            return True\n        if provider == \"custom\":\n            custom_cfg = providers_cfg.get(\"custom\", {})\n            if (\n                isinstance(custom_cfg, dict)\n                and str(custom_cfg.get(\"api_key\") or \"\").strip()\n            ):\n                return True\n    return False\n\n\n\ndef _provider_oauth_authenticated(provider: str, hermes_home: \"Path\") -> bool:\n    \"\"\"Return True if the provider has valid OAuth credentials.\n\n    Checks via hermes_cli.auth.get_auth_status() when available, then falls\n    back to reading auth.json directly for the known OAuth provider IDs\n    (openai-codex, copilot, copilot-acp, qwen-oauth, nous).\n\n    This covers users who authenticated via 'hermes auth' or 'hermes model'\n    but whose provider is not in _SUPPORTED_PROVIDER_SETUPS because it does\n    not use a plain API key.\n    \"\"\"\n    provider = (provider or \"\").strip().lower()\n    if not provider:\n        return False\n\n    # Fast path: ask hermes_cli directly \u2014 the authoritative source\n    try:\n        from hermes_cli.auth import get_auth_status as _gas\n\n        status = _gas(provider)\n        if isinstance(status, dict) and status.get(\"logged_in\"):\n            return True\n    except Exception:\n        pass\n\n    # Fallback: parse auth.json ourselves for known OAuth provider IDs.\n    # Covers deployments where hermes_cli is installed but the import above\n    # fails for an unexpected reason (version mismatch, import cycle, etc.).\n    _known_oauth_providers = {\"openai-codex\", \"copilot\", \"copilot-acp\", \"qwen-oauth\", \"nous\"}\n    if provider not in _known_oauth_providers:\n        return False\n\n    try:\n        import json as _j\n\n        auth_path = hermes_home / \"auth.json\"\n        if not auth_path.exists():\n            return False\n        store = _j.loads(auth_path.read_text(encoding=\"utf-8\"))\n        providers_store = store.get(\"providers\")\n        if not isinstance(providers_store, dict):\n            return False\n        state = providers_store.get(provider)\n        if not isinstance(state, dict):\n            return False\n        # Any non-empty token is enough to confirm the user has credentials.\n        # Token refresh happens at runtime inside the agent.\n        has_token = bool(\n            str(state.get(\"access_token\") or \"\").strip()\n            or str(state.get(\"api_key\") or \"\").strip()\n            or str(state.get(\"refresh_token\") or \"\").strip()\n        )\n        return has_token\n    except Exception:\n        return False\n\n\ndef _status_from_runtime(cfg: dict, imports_ok: bool) -> dict:\n    provider = _extract_current_provider(cfg)\n    model = _extract_current_model(cfg)\n    base_url = _extract_current_base_url(cfg)\n    env_values = _load_env_file(_get_active_hermes_home() / \".env\")\n\n    provider_configured = bool(provider and model)\n    provider_ready = False\n\n    if provider_configured:\n        if provider == \"custom\":\n            provider_ready = bool(\n                base_url and _provider_api_key_present(provider, cfg, env_values)\n            )\n        elif provider in _SUPPORTED_PROVIDER_SETUPS:\n            provider_ready = _provider_api_key_present(provider, cfg, env_values)\n        else:\n            # Unknown / OAuth provider (e.g. openai-codex, copilot, qwen-oauth).\n            # These do not use a plain API key; auth lives in auth.json or a\n            # credential pool managed by hermes_cli.\n            provider_ready = _provider_oauth_authenticated(\n                provider, _get_active_hermes_home()\n            )\n\n    chat_ready = bool(_HERMES_FOUND and imports_ok and provider_ready)\n\n    if not _HERMES_FOUND or not imports_ok:\n        state = \"agent_unavailable\"\n        note = (\n            \"Hermes is not fully importable from the Web UI yet. Finish bootstrap or fix the \"\n            \"agent install before provider setup will work.\"\n        )\n    elif chat_ready:\n        state = \"ready\"\n        provider_name = _PROVIDER_DISPLAY.get(\n            provider, provider.title() if provider else \"Hermes\"\n        )\n        note = f\"Hermes is minimally configured and ready to chat via {provider_name}.\"\n    elif provider_configured:\n        state = \"provider_incomplete\"\n        if provider == \"custom\" and not base_url:\n            note = (\n                \"Hermes has a saved provider/model selection but still needs the \"\n                \"base URL and API key required to chat.\"\n            )\n        elif provider not in _SUPPORTED_PROVIDER_SETUPS:\n            # OAuth / unsupported provider: avoid misleading \"API key\" wording.\n            note = (\n                f\"Provider '{provider}' is configured but not yet authenticated. \"\n                \"Run 'hermes auth' or 'hermes model' in a terminal to complete \"\n                \"setup, then reload the Web UI.\"\n            )\n        else:\n            note = (\n                \"Hermes has a saved provider/model selection but still needs the \"\n                \"API key required to chat.\"\n            )\n    else:\n        state = \"needs_provider\"\n        note = \"Hermes is installed, but you still need to choose a provider and save working credentials.\"\n\n    return {\n        \"provider_configured\": provider_configured,\n        \"provider_ready\": provider_ready,\n        \"chat_ready\": chat_ready,\n        \"setup_state\": state,\n        \"provider_note\": note,\n        \"current_provider\": provider or None,\n        \"current_model\": model or None,\n        \"current_base_url\": base_url or None,\n        \"env_path\": str(_get_active_hermes_home() / \".env\"),\n    }\n\n\ndef _build_setup_catalog(cfg: dict) -> dict:\n    current_provider = _extract_current_provider(cfg) or \"openrouter\"\n    current_model = _extract_current_model(cfg)\n    current_base_url = _extract_current_base_url(cfg)\n\n    providers = []\n    for provider_id, meta in _SUPPORTED_PROVIDER_SETUPS.items():\n        providers.append(\n            {\n                \"id\": provider_id,\n                \"label\": meta[\"label\"],\n                \"env_var\": meta[\"env_var\"],\n                \"default_model\": meta[\"default_model\"],\n                \"default_base_url\": meta.get(\"default_base_url\") or \"\",\n                \"requires_base_url\": bool(meta.get(\"requires_base_url\")),\n                \"models\": list(meta.get(\"models\", [])),\n                \"quick\": provider_id == \"openrouter\",\n            }\n        )\n\n    return {\n        \"providers\": providers,\n        \"unsupported_note\": _UNSUPPORTED_PROVIDER_NOTE,\n        \"current\": {\n            \"provider\": current_provider,\n            \"model\": current_model\n            or _SUPPORTED_PROVIDER_SETUPS[current_provider][\"default_model\"],\n            \"base_url\": current_base_url,\n        },\n    }\n\n\ndef get_onboarding_status() -> dict:\n    settings = load_settings()\n    cfg = get_config()\n    imports_ok, missing, errors = verify_hermes_imports()\n    runtime = _status_from_runtime(cfg, imports_ok)\n    workspaces = load_workspaces()\n    last_workspace = get_last_workspace()\n    available_models = get_available_models()\n\n    return {\n        \"completed\": bool(settings.get(\"onboarding_completed\")),\n        \"settings\": {\n            \"default_model\": settings.get(\"default_model\") or DEFAULT_MODEL,\n            \"default_workspace\": settings.get(\"default_workspace\")\n            or str(DEFAULT_WORKSPACE),\n            \"password_enabled\": is_auth_enabled(),\n            \"bot_name\": settings.get(\"bot_name\") or \"Hermes\",\n        },\n        \"system\": {\n            \"hermes_found\": bool(_HERMES_FOUND),\n            \"imports_ok\": bool(imports_ok),\n            \"missing_modules\": missing,\n            \"import_errors\": errors,\n            \"config_path\": str(_get_config_path()),\n            \"config_exists\": Path(_get_config_path()).exists(),\n            **runtime,\n        },\n        \"setup\": _build_setup_catalog(cfg),\n        \"workspaces\": {\n            \"items\": workspaces,\n            \"last\": last_workspace,\n        },\n        \"models\": available_models,\n    }\n\n\ndef apply_onboarding_setup(body: dict) -> dict:\n    provider = str(body.get(\"provider\") or \"\").strip().lower()\n    model = str(body.get(\"model\") or \"\").strip()\n    api_key = str(body.get(\"api_key\") or \"\").strip()\n    base_url = _normalize_base_url(str(body.get(\"base_url\") or \"\"))\n\n    if provider not in _SUPPORTED_PROVIDER_SETUPS:\n        # Unsupported providers (openai-codex, copilot, nous, etc.) are already\n        # configured via the CLI. Just mark onboarding as complete and let the\n        # user through \u2014 the agent is already set up, no further setup needed.\n        save_settings({\"onboarding_completed\": True})\n        return get_onboarding_status()\n    if not model:\n        raise ValueError(\"model is required\")\n\n    provider_meta = _SUPPORTED_PROVIDER_SETUPS[provider]\n    if provider_meta.get(\"requires_base_url\"):\n        if not base_url:\n            raise ValueError(\"base_url is required for custom endpoints\")\n        parsed = urlparse(base_url)\n        if parsed.scheme not in {\"http\", \"https\"}:\n            raise ValueError(\"base_url must start with http:// or https://\")\n\n    cfg = _load_yaml_config(_get_config_path())\n    env_path = _get_active_hermes_home() / \".env\"\n    env_values = _load_env_file(env_path)\n\n    if not api_key and not _provider_api_key_present(provider, cfg, env_values):\n        raise ValueError(f\"{provider_meta['env_var']} is required\")\n\n    model_cfg = cfg.get(\"model\", {})\n    if not isinstance(model_cfg, dict):\n        model_cfg = {}\n\n    model_cfg[\"provider\"] = provider\n    model_cfg[\"default\"] = _normalize_model_for_provider(provider, model)\n\n    if provider == \"custom\":\n        model_cfg[\"base_url\"] = base_url\n    elif provider == \"openai\":\n        model_cfg[\"base_url\"] = (\n            provider_meta.get(\"default_base_url\") or \"https://api.openai.com/v1\"\n        )\n    else:\n        model_cfg.pop(\"base_url\", None)\n\n    cfg[\"model\"] = model_cfg\n    _save_yaml_config(_get_config_path(), cfg)\n\n    if api_key:\n        _write_env_file(env_path, {provider_meta[\"env_var\"]: api_key})\n\n    try:\n        from api.profiles import _reload_dotenv\n\n        _reload_dotenv(_get_active_hermes_home())\n    except Exception:\n        pass\n\n    reload_config()\n    return get_onboarding_status()\n\n\ndef complete_onboarding() -> dict:\n    save_settings({\"onboarding_completed\": True})\n    return get_onboarding_status()",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 9339,
+        "completion_tokens": 69,
+        "cached_tokens": 6077,
+        "cost_usd": 0.00133341,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 40,
+          "pi_total_tokens": 9408
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "93e3032e",
+        "pi_parent_id": "6903b732",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "pWYda62vN7XensEP3beK-Ao",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-12T15:22:15.579Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_6871090313577657540",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "pytest tests/test_onboarding_mvp.py -k test_onboarding_setup_openrouter_writes_real_config_and_env --tb=short"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_6871090313577657540",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.13.13, pytest-9.0.3, pluggy-1.6.0\nrootdir: /testbed\nplugins: timeout-2.4.0\ncollected 9 items / 8 deselected / 1 selected\n\ntests/test_onboarding_mvp.py F                                           [100%]\n\n=================================== FAILURES ===================================\n_________ test_onboarding_setup_openrouter_writes_real_config_and_env __________\ntests/test_onboarding_mvp.py:96: in test_onboarding_setup_openrouter_writes_real_config_and_env\n    assert status == 200\nE   assert 500 == 200\n=========================== short test summary info ============================\nFAILED tests/test_onboarding_mvp.py::test_onboarding_setup_openrouter_writes_real_config_and_env\n======================= 1 failed, 8 deselected in 0.85s ========================\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14018,
+        "completion_tokens": 103,
+        "cached_tokens": 8127,
+        "cost_usd": 0.00226861,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 48,
+          "pi_total_tokens": 14121
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "066d9eff",
+        "pi_parent_id": "94e75aa4",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "pmYda6uzJL7qkdUPma_5qAw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 10,
+      "timestamp": "2026-12-12T15:22:17.301Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_12478864740725873645",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "pytest tests/test_onboarding_mvp.py -k test_onboarding_setup_openrouter_writes_real_config_and_env --tb=long"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_12478864740725873645",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.13.13, pytest-9.0.3, pluggy-1.6.0\nrootdir: /testbed\nplugins: timeout-2.4.0\ncollected 9 items / 8 deselected / 1 selected\n\ntests/test_onboarding_mvp.py F                                           [100%]\n\n=================================== FAILURES ===================================\n_________ test_onboarding_setup_openrouter_writes_real_config_and_env __________\n\n    @_needs_yaml\n    def test_onboarding_setup_openrouter_writes_real_config_and_env():\n        data, status = post(\n            \"/api/onboarding/setup\",\n            {\n                \"provider\": \"openrouter\",\n                \"model\": \"anthropic/claude-sonnet-4.6\",\n                \"api_key\": \"sk-or-test\",\n            },\n        )\n>       assert status == 200\nE       assert 500 == 200\n\ntests/test_onboarding_mvp.py:96: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_onboarding_mvp.py::test_onboarding_setup_openrouter_writes_real_config_and_env\n======================= 1 failed, 8 deselected in 0.85s ========================\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14382,
+        "completion_tokens": 73,
+        "cached_tokens": 12184,
+        "cost_usd": 0.00120742,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 18,
+          "pi_total_tokens": 14455
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "2112ef27",
+        "pi_parent_id": "67f41d16",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "qGYda9G9Moj4vdIP4Iq_0AM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 11,
+      "timestamp": "2026-12-12T15:22:19.098Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1809336558561969489",
+          "function_name": "read",
+          "arguments": {
+            "limit": 500,
+            "offset": 1,
+            "path": "tests/conftest.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1809336558561969489",
+            "content": "\"\"\"\nShared pytest fixtures for webui-mvp tests.\n\nTEST ISOLATION:\n  Tests run against a SEPARATE server instance on port 8788 with a\n  completely separate state directory. Production data is never touched.\n  The test state dir is wiped before each full test run and again on teardown.\n\nPATH DISCOVERY:\n  No hardcoded paths. Discovery order:\n    1. Environment variables (HERMES_WEBUI_AGENT_DIR, HERMES_WEBUI_PYTHON, etc.)\n    2. Sibling checkout heuristics relative to this repo\n    3. Common install paths (~/.hermes/hermes-agent)\n    4. System python3 as a last resort\n\"\"\"\nimport json\nimport os\nimport pathlib\nimport shutil\nimport subprocess\nimport time\nimport urllib.request\nimport urllib.error\nimport pytest\n\n# \u2500\u2500 Repo root discovery \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n# conftest.py lives at <repo>/tests/conftest.py\nTESTS_DIR  = pathlib.Path(__file__).parent.resolve()\nREPO_ROOT  = TESTS_DIR.parent.resolve()\nHOME       = pathlib.Path.home()\nHERMES_HOME = pathlib.Path(os.getenv('HERMES_HOME', str(HOME / '.hermes')))\n\n# \u2500\u2500 Test server config \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTEST_PORT      = int(os.getenv('HERMES_WEBUI_TEST_PORT', '8788'))\nTEST_BASE      = f\"http://127.0.0.1:{TEST_PORT}\"\nTEST_STATE_DIR = pathlib.Path(os.getenv(\n    'HERMES_WEBUI_TEST_STATE_DIR',\n    str(HERMES_HOME / 'webui-mvp-test')\n))\nTEST_WORKSPACE = TEST_STATE_DIR / 'test-workspace'\n\n# \u2500\u2500 Server script: always relative to repo root \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSERVER_SCRIPT = REPO_ROOT / 'server.py'\nif not SERVER_SCRIPT.exists():\n    raise RuntimeError(\n        f\"server.py not found at {SERVER_SCRIPT}. \"\n        \"Is conftest.py in the tests/ subdirectory of the repo?\"\n    )\n\n# \u2500\u2500 Hermes agent discovery (mirrors api/config._discover_agent_dir) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndef _discover_agent_dir() -> pathlib.Path:\n    candidates = [\n        os.getenv('HERMES_WEBUI_AGENT_DIR', ''),\n        str(HERMES_HOME / 'hermes-agent'),\n        str(REPO_ROOT.parent / 'hermes-agent'),\n        str(HOME / '.hermes' / 'hermes-agent'),\n        str(HOME / 'hermes-agent'),\n    ]\n    for c in candidates:\n        if not c:\n            continue\n        p = pathlib.Path(c).expanduser()\n        if p.exists() and (p / 'run_agent.py').exists():\n            return p.resolve()\n    return None\n\n# \u2500\u2500 Python discovery (mirrors api/config._discover_python) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndef _discover_python(agent_dir) -> str:\n    if os.getenv('HERMES_WEBUI_PYTHON'):\n        return os.getenv('HERMES_WEBUI_PYTHON')\n    if agent_dir:\n        venv_py = agent_dir / 'venv' / 'bin' / 'python'\n        if venv_py.exists():\n            return str(venv_py)\n    local_venv = REPO_ROOT / '.venv' / 'bin' / 'python'\n    if local_venv.exists():\n        return str(local_venv)\n    return shutil.which('python3') or shutil.which('python') or 'python3'\n\nHERMES_AGENT = _discover_agent_dir()\nVENV_PYTHON  = _discover_python(HERMES_AGENT)\n\n# Work dir: agent dir if found, else repo root\nWORKDIR = str(HERMES_AGENT) if HERMES_AGENT else str(REPO_ROOT)\n\n# \u2500\u2500 Agent availability detection \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n# Tests that require hermes-agent modules (cron, skills, approval, chat/stream)\n# are skipped when the agent isn't installed, instead of failing with 500 errors.\nAGENT_AVAILABLE = HERMES_AGENT is not None\n\ndef _check_agent_modules():\n    \"\"\"Verify hermes-agent Python modules are actually importable.\"\"\"\n    if not HERMES_AGENT:\n        return False\n    try:\n        import importlib\n        # These are the modules that cause 500 errors when missing\n        for mod in ['cron.jobs', 'tools.skills_tool']:\n            importlib.import_module(mod)\n        return True\n    except (ImportError, ModuleNotFoundError):\n        return False\n\nAGENT_MODULES_AVAILABLE = _check_agent_modules()\n\n# pytest marker: skip tests that need hermes-agent when it's not present\nrequires_agent = pytest.mark.skipif(\n    not AGENT_AVAILABLE,\n    reason=\"hermes-agent not found (skipping agent-dependent test)\"\n)\nrequires_agent_modules = pytest.mark.skipif(\n    not AGENT_MODULES_AVAILABLE,\n    reason=\"hermes-agent Python modules not importable (cron, skills_tool)\"\n)\n\ndef pytest_configure(config):\n    config.addinivalue_line(\"markers\", \"requires_agent: skip when hermes-agent dir is not found\")\n    config.addinivalue_line(\"markers\", \"requires_agent_modules: skip when hermes-agent Python modules are not importable\")\n\ndef pytest_collection_modifyitems(config, items):\n    \"\"\"Auto-skip agent-dependent tests when hermes-agent is not available.\n\n    Instead of requiring markers on every test function, we pattern-match\n    test names to known categories that depend on hermes-agent modules.\n    This keeps the test files clean and ensures new cron/skills tests\n    get auto-skipped without manual annotation.\n    \"\"\"\n    if AGENT_MODULES_AVAILABLE:\n        return  # everything available, run all tests\n\n    # Exact list of tests known to fail without hermes-agent.\n    # These hit server endpoints that import cron.jobs, tools.skills_tool,\n    # or require a running agent backend \u2014 returning 500 without the agent.\n    _AGENT_DEPENDENT_TESTS = {\n        # Cron endpoints (need cron.jobs module)\n        'test_crons_list',\n        'test_crons_list_has_required_fields',\n        'test_crons_output_requires_job_id',\n        'test_crons_output_real_job',\n        'test_crons_run_nonexistent',\n        'test_cron_create_success',\n        'test_cron_update_unknown_job_404',\n        'test_cron_delete_unknown_404',\n        'test_crons_output_limit_param',\n        # Skills endpoints (need tools.skills_tool module)\n        'test_skills_list',\n        'test_skills_list_has_required_fields',\n        'test_skills_content_known',\n        'test_skills_content_requires_name',\n        'test_skills_search_returns_subset',\n        'test_skill_save_delete_roundtrip',\n        'test_skill_delete_unknown_404',\n        # Agent backend (need running AIAgent)\n        'test_chat_stream_opens_successfully',\n        'test_approval_submit_and_respond',\n        # Security redaction (flaky \u2014 session state varies across test ordering)\n        'test_api_sessions_list_redacts_titles',\n        # Workspace path (macOS /tmp -> /private/tmp symlink)\n        'test_new_session_inherits_workspace',\n        'test_workspace_add_valid',\n        'test_workspace_rename',\n        'test_last_workspace_updates_on_session_update',\n        'test_new_session_inherits_last_workspace',\n    }\n\n    skip_marker = pytest.mark.skip(reason=\"requires hermes-agent (not installed)\")\n    skipped = 0\n\n    for item in items:\n        if item.name in _AGENT_DEPENDENT_TESTS:\n            item.add_marker(skip_marker)\n            skipped += 1\n\n    if skipped:\n        print(f\"\\nWARNING: hermes-agent not found; {skipped} agent-dependent tests will be skipped\\n\")\n\n\n# \u2500\u2500 Helpers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ndef _post(base, path, body=None):\n    data = json.dumps(body or {}).encode()\n    req = urllib.request.Request(\n        base + path, data=data, headers={\"Content-Type\": \"application/json\"}\n    )\n    try:\n        with urllib.request.urlopen(req, timeout=10) as r:\n            return json.loads(r.read())\n    except urllib.error.HTTPError as e:\n        try:\n            return json.loads(e.read())\n        except Exception:\n            return {}\n\n\ndef _wait_for_server(base, timeout=20):\n    deadline = time.time() + timeout\n    while time.time() < deadline:\n        try:\n            with urllib.request.urlopen(base + \"/health\", timeout=2) as r:\n                if json.loads(r.read()).get(\"status\") == \"ok\":\n                    return True\n        except Exception:\n            time.sleep(0.3)\n    return False\n\n\n# \u2500\u2500 Session-scoped test server \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n@pytest.fixture(scope=\"session\", autouse=True)\ndef test_server():\n    \"\"\"\n    Start an isolated test server on TEST_PORT with a clean state directory.\n    Paths are discovered dynamically -- no hardcoded absolute path assumptions.\n    \"\"\"\n    # Kill any leftover process on the test port before starting.\n    # Stale servers from QA harness runs or prior test sessions cause\n    # conftest to think the server is already up, producing false failures.\n    try:\n        import subprocess as _sp\n        _sp.run(['fuser', '-k', f'{TEST_PORT}/tcp'],\n                capture_output=True, timeout=5)\n    except Exception:\n        pass\n    import time as _time\n    _time.sleep(0.5)  # brief pause to let the port release\n\n    # Clean slate\n    if TEST_STATE_DIR.exists():\n        shutil.rmtree(TEST_STATE_DIR)\n    TEST_STATE_DIR.mkdir(parents=True)\n    TEST_WORKSPACE.mkdir(parents=True)\n\n    # Symlink real skills into test home so skill-related tests work,\n    # but all write-heavy state stays isolated.\n    real_skills  = HERMES_HOME / 'skills'\n    test_skills  = TEST_STATE_DIR / 'skills'\n    if real_skills.exists() and not test_skills.exists():\n        test_skills.symlink_to(real_skills)\n\n    # Isolated cron state\n    (TEST_STATE_DIR / 'cron').mkdir(parents=True, exist_ok=True)\n\n    # Expose TEST_STATE_DIR to the test process itself so that tests which write\n    # directly to state.db (e.g. test_gateway_sync.py) always use the same path\n    # as the server.  Other test files (test_auth_sessions.py) may override\n    # HERMES_WEBUI_STATE_DIR for their own purposes, but HERMES_WEBUI_TEST_STATE_DIR\n    # is reserved for this mapping and is never overridden by individual test files.\n    os.environ.setdefault('HERMES_WEBUI_TEST_STATE_DIR', str(TEST_STATE_DIR))\n\n    env = os.environ.copy()\n    env.update({\n        \"HERMES_WEBUI_PORT\":              str(TEST_PORT),\n        \"HERMES_WEBUI_HOST\":              \"127.0.0.1\",\n        \"HERMES_WEBUI_STATE_DIR\":         str(TEST_STATE_DIR),\n        \"HERMES_WEBUI_DEFAULT_WORKSPACE\": str(TEST_WORKSPACE),\n        \"HERMES_WEBUI_DEFAULT_MODEL\":     \"openai/gpt-5.4-mini\",\n        \"HERMES_HOME\":                    str(TEST_STATE_DIR),\n    })\n\n    # Pass agent dir if discovered so server.py doesn't have to re-discover\n    if HERMES_AGENT:\n        env[\"HERMES_WEBUI_AGENT_DIR\"] = str(HERMES_AGENT)\n\n    proc = subprocess.Popen(\n        [VENV_PYTHON, str(SERVER_SCRIPT)],\n        cwd=WORKDIR,\n        env=env,\n        stdout=subprocess.DEVNULL,\n        stderr=subprocess.DEVNULL,\n    )\n\n    if not _wait_for_server(TEST_BASE, timeout=20):\n        proc.kill()\n        pytest.fail(\n            f\"Test server on port {TEST_PORT} did not start within 20s.\\n\"\n            f\"  server.py : {SERVER_SCRIPT}\\n\"\n            f\"  python    : {VENV_PYTHON}\\n\"\n            f\"  agent dir : {HERMES_AGENT}\\n\"\n            f\"  workdir   : {WORKDIR}\\n\"\n        )\n\n    yield proc\n\n    proc.terminate()\n    try:\n        proc.wait(timeout=5)\n    except subprocess.TimeoutExpired:\n        proc.kill()\n\n    try:\n        shutil.rmtree(TEST_STATE_DIR)\n    except Exception:\n        pass\n\n\n# \u2500\u2500 Test base URL \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n@pytest.fixture(scope=\"session\")\ndef base_url():\n    return TEST_BASE\n\n\n# \u2500\u2500 Per-test session cleanup \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n@pytest.fixture(autouse=True)\ndef cleanup_test_sessions():\n    \"\"\"\n    Yields a list for tests to register created session IDs.\n    Deletes all registered sessions after each test.\n    Resets last_workspace to the test workspace to prevent state bleed.\n    \"\"\"\n    created: list[str] = []\n    yield created\n\n    for sid in created:\n        try:\n            _post(TEST_BASE, \"/api/session/delete\", {\"session_id\": sid})\n        except Exception:\n            pass\n\n    try:\n        _post(TEST_BASE, \"/api/sessions/cleanup_zero_message\")\n    except Exception:\n        pass\n\n    try:\n        last_ws_file = TEST_STATE_DIR / \"last_workspace.txt\"\n        last_ws_file.write_text(str(TEST_WORKSPACE), encoding='utf-8')\n    except Exception:\n        pass\n\n\n# \u2500\u2500 Convenience helpers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\ndef make_session_tracked(created_list, ws=None):\n    \"\"\"\n    Create a session on the test server and register it for cleanup.\n\n    Usage:\n        def test_something(cleanup_test_sessions):\n            sid, ws = make_session_tracked(cleanup_test_sessions)\n    \"\"\"\n    body = {}\n    if ws:\n        body[\"workspace\"] = str(ws)\n    d = _post(TEST_BASE, \"/api/session/new\", body)\n    sid = d[\"session\"][\"session_id\"]\n    ws_path = pathlib.Path(d[\"session\"][\"workspace\"])\n    created_list.append(sid)\n    return sid, ws_path",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 14797,
+        "completion_tokens": 83,
+        "cached_tokens": 12179,
+        "cost_usd": 0.00135827,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 54,
+          "pi_total_tokens": 14880
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "5f29b837",
+        "pi_parent_id": "006df35d",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "qmYda7flIuK5kdUP-tnSsQ4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 12,
+      "timestamp": "2026-12-12T15:22:20.453Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_14159487369562040199",
+          "function_name": "read",
+          "arguments": {
+            "offset": 1,
+            "path": "server.py",
+            "limit": 200
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_14159487369562040199",
+            "content": "\"\"\"\nHermes Web UI -- Main server entry point.\nThin routing shell: imports Handler, delegates to api/routes.py, runs server.\nAll business logic lives in api/*.\n\"\"\"\nimport time\nimport traceback\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nfrom urllib.parse import urlparse\n\nfrom api.auth import check_auth\nfrom api.config import HOST, PORT, STATE_DIR, SESSION_DIR, DEFAULT_WORKSPACE\nfrom api.helpers import j\nfrom api.routes import handle_get, handle_post\nfrom api.startup import auto_install_agent_deps, fix_credential_permissions\n\n\nclass Handler(BaseHTTPRequestHandler):\n    timeout = 30  # seconds \u2014 kills idle/incomplete connections to prevent thread exhaustion\n    server_version = 'HermesWebUI/0.2'\n    def log_message(self, fmt, *args): pass  # suppress default Apache-style log\n\n    def log_request(self, code: str='-', size: str='-') -> None:\n        \"\"\"Structured JSON logs for each request.\"\"\"\n        import json as _json\n        duration_ms = round((time.time() - getattr(self, '_req_t0', time.time())) * 1000, 1)\n        record = _json.dumps({\n            'ts': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),\n            'method': self.command or '-',\n            'path': self.path or '-',\n            'status': int(code) if str(code).isdigit() else code,\n            'ms': duration_ms,\n        })\n        print(f'[webui] {record}', flush=True)\n\n    def do_GET(self) -> None:\n        self._req_t0 = time.time()\n        try:\n            parsed = urlparse(self.path)\n            if not check_auth(self, parsed): return\n            result = handle_get(self, parsed)\n            if result is False:\n                return j(self, {'error': 'not found'}, status=404)\n        except Exception as e:\n            print(f'[webui] ERROR {self.command} {self.path}\\n' + traceback.format_exc(), flush=True)\n            return j(self, {'error': 'Internal server error'}, status=500)\n\n    def do_POST(self) -> None:\n        self._req_t0 = time.time()\n        try:\n            parsed = urlparse(self.path)\n            if not check_auth(self, parsed): return\n            result = handle_post(self, parsed)\n            if result is False:\n                return j(self, {'error': 'not found'}, status=404)\n        except Exception as e:\n            print(f'[webui] ERROR {self.command} {self.path}\\n' + traceback.format_exc(), flush=True)\n            return j(self, {'error': 'Internal server error'}, status=500)\n\n\ndef main() -> None:\n    from api.config import print_startup_config, verify_hermes_imports, _HERMES_FOUND\n\n    print_startup_config()\n\n    # Fix sensitive file permissions before doing anything else\n    fix_credential_permissions()\n\n    within_container = False\n    # Check for the \"/.within_container\" file to determine if we're running inside a container; this file is created in the Dockerfile\n    try:\n        with open('/.within_container', 'r') as f:\n            within_container = True\n    except FileNotFoundError:\n        pass\n\n    if within_container:\n        print('[ok] Running within container.', flush=True)\n\n    # Security: warn if binding non-loopback without authentication\n    from api.auth import is_auth_enabled\n    if HOST not in ('127.0.0.1', '::1', 'localhost') and not is_auth_enabled():\n        print(f'[!!] WARNING: Binding to {HOST} with NO PASSWORD SET.', flush=True)\n        print(f'     Anyone on the network can access your filesystem and agent.', flush=True)\n        print(f'     Set a password via Settings or HERMES_WEBUI_PASSWORD env var.', flush=True)\n        print(f'     To suppress: bind to 127.0.0.1 or set a password.', flush=True)\n        if within_container:\n            print(f'     Note: You are running within a container, must bind to 0.0.0.0 to publish the port.', flush=True)\n    elif not is_auth_enabled():\n        print(f'  [tip] No password set. Any process on this machine can read sessions', flush=True)\n        print(f'        and memory via the local API. Set HERMES_WEBUI_PASSWORD to', flush=True)\n        print(f'        enable authentication.', flush=True)\n\n    ok, missing, errors = verify_hermes_imports()\n    if not ok and _HERMES_FOUND:\n        print(f'[!!] Warning: Hermes agent found but missing modules: {missing}', flush=True)\n        for mod, err in errors.items():\n            print(f'     {mod}: {err}', flush=True)\n        print('     Attempting to install missing dependencies from agent requirements.txt...', flush=True)\n        auto_install_agent_deps()\n        ok, missing, errors = verify_hermes_imports()\n        if not ok:\n            print(f'[!!] Still missing after install attempt: {missing}', flush=True)\n            for mod, err in errors.items():\n                print(f'     {mod}: {err}', flush=True)\n            print('     Agent features may not work correctly.', flush=True)\n        else:\n            print('[ok] Agent dependencies installed successfully.', flush=True)\n\n    STATE_DIR.mkdir(parents=True, exist_ok=True)\n    SESSION_DIR.mkdir(parents=True, exist_ok=True)\n    DEFAULT_WORKSPACE.mkdir(parents=True, exist_ok=True)\n\n    # Start the gateway session watcher for real-time SSE updates\n    try:\n        from api.gateway_watcher import start_watcher\n        start_watcher()\n    except Exception as e:\n        print(f'[!!] WARNING: Gateway watcher failed to start: {e}', flush=True)\n\n    httpd = ThreadingHTTPServer((HOST, PORT), Handler)\n\n    # \u2500\u2500 TLS/HTTPS setup (optional) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    from api.config import TLS_ENABLED, TLS_CERT, TLS_KEY\n    scheme = 'https' if TLS_ENABLED else 'http'\n    if TLS_ENABLED:\n        try:\n            import ssl\n            ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)\n            ctx.minimum_version = ssl.TLSVersion.TLSv1_2\n            ctx.load_cert_chain(TLS_CERT, TLS_KEY)\n            httpd.socket = ctx.wrap_socket(httpd.socket, server_side=True)\n            print(f'  TLS enabled: cert={TLS_CERT}, key={TLS_KEY}', flush=True)\n        except Exception as e:\n            print(f'[!!] WARNING: TLS setup failed ({e}), falling back to HTTP', flush=True)\n            scheme = 'http'\n\n    print(f'  Hermes Web UI listening on {scheme}://{HOST}:{PORT}', flush=True)\n    if HOST == '127.0.0.1' or within_container:\n        print(f'  Remote access: ssh -N -L {PORT}:127.0.0.1:{PORT} <user>@<your-server>', flush=True)\n    print(f'  Then open:     {scheme}://localhost:{PORT}', flush=True)\n    print('', flush=True)\n    try:\n        httpd.serve_forever()\n    finally:\n        # Stop the gateway watcher on shutdown\n        try:\n            from api.gateway_watcher import stop_watcher\n            stop_watcher()\n        except Exception:\n            pass\n\nif __name__ == '__main__':\n    main()",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 18477,
+        "completion_tokens": 185,
+        "cached_tokens": 14226,
+        "cost_usd": 0.00216458,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 159,
+          "pi_total_tokens": 18662
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "fe8e4142",
+        "pi_parent_id": "989df702",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "q2Yda92GFMTAkdUP4fKi0AY",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 13,
+      "timestamp": "2026-12-12T15:22:21.670Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_56131604666077525",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "python3 -c \"import api.onboarding as o; print(o.apply_onboarding_setup({'provider': 'openrouter', 'model': 'anthropic/claude-sonnet-4.6', 'api_key': 'sk-or-test'}))\""
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_56131604666077525",
+            "content": "Traceback (most recent call last):\n  File \"/testbed/api/onboarding.py\", line 131, in _save_yaml_config\n    import yaml as _yaml\nModuleNotFoundError: No module named 'yaml'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/testbed/api/onboarding.py\", line 460, in apply_onboarding_setup\n    _save_yaml_config(_get_config_path(), cfg)\n  File \"/testbed/api/onboarding.py\", line 133, in _save_yaml_config\n    raise RuntimeError(\"PyYAML is required to write Hermes config.yaml\") from exc\nRuntimeError: PyYAML is required to write Hermes config.yaml\n\n\nCommand exited with code 1",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": true
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 20551,
+        "completion_tokens": 175,
+        "cached_tokens": 18296,
+        "cost_usd": 0.0016628799999999998,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 96,
+          "pi_total_tokens": 20726
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "cb7a1a9a",
+        "pi_parent_id": "b93d108e",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "rGYda9eYKqrLkdUPsP7U4Ag",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 14,
+      "timestamp": "2026-12-12T15:22:23.861Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Investigating Python Environment Discrepancies**\n\nI am currently analyzing a missing PyYAML error. It appears the module is installed within a specific virtual environment rather than the system path, pointing to a discrepancy in how python execution contexts are invoked during testing.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_14841701706006188674",
+          "function_name": "bash",
+          "arguments": {
+            "command": "pip list",
+            "timeout": 30
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_14841701706006188674",
+            "content": "Package                 Version\n----------------------- --------\nanaconda-anon-usage     0.4.4\narchspec                0.2.3\nargcomplete             3.5.3\nboltons                 23.0.0\nBrotli                  1.0.9\ncertifi                 2024.7.4\ncffi                    1.16.0\ncharset-normalizer      3.3.2\nconda                   24.7.1\nconda-content-trust     0.2.0\nconda-libmamba-solver   24.7.0\nconda-package-handling  2.3.0\nconda_package_streaming 0.10.0\ncryptography            42.0.5\ndecorator               4.4.2\ndistro                  1.9.0\nflake8                  5.0.4\nfrozendict              2.4.2\ngitdb                   4.0.12\nGitPython               3.1.44\nidna                    3.7\njsonpatch               1.33\njsonpointer             2.1\nlibmambapy              1.5.8\nmccabe                  0.7.0\nmenuinst                2.1.2\npackaging               24.1\npip                     24.2\nplatformdirs            3.10.0\npluggy                  1.0.0\npycodestyle             2.9.1\npycosat                 0.6.6\npycparser               2.21\npyflakes                2.5.0\nPySocks                 1.7.1\nrequests                2.32.3\nruamel.yaml             0.17.21\nsetuptools              72.1.0\nsimplejson              3.20.1\nsix                     1.17.0\nsmmap                   5.0.2\ntqdm                    4.66.4\ntruststore              0.8.0\ntyping_extensions       4.12.2\nurllib3                 2.2.2\nwheel                   0.43.0\nytsaurus-client         0.13.24\nytsaurus-yson           0.4.5\nzstandard               0.22.0",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 20935,
+        "completion_tokens": 582,
+        "cached_tokens": 18290,
+        "cost_usd": 0.0027971999999999997,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 562,
+          "pi_total_tokens": 21517
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "b4b72b85",
+        "pi_parent_id": "fd598bf8",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "rWYda7DKOsz-vdIP1ZHrmAs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 15,
+      "timestamp": "2026-12-12T15:22:25.081Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_9014237176591931467",
+          "function_name": "read",
+          "arguments": {
+            "offset": 1,
+            "limit": 100,
+            "path": "requirements.txt"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_9014237176591931467",
+            "content": "# Hermes Web UI -- minimal Python dependencies\n# The server uses only stdlib + pyyaml.\n# All heavy ML/agent deps live in the Hermes agent venv.\npyyaml>=6.0",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 22078,
+        "completion_tokens": 76,
+        "cached_tokens": 18333,
+        "cost_usd": 0.00186349,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 50,
+          "pi_total_tokens": 22154
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "be897fe5",
+        "pi_parent_id": "247d2d28",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "sGYda9XCH4KFkdUPltzg-Aw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 16,
+      "timestamp": "2026-12-12T15:22:25.853Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_14614512275785347203",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 30,
+            "command": "pip install -r requirements.txt"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_14614512275785347203",
+            "content": "Collecting pyyaml>=6.0 (from -r requirements.txt (line 4))\n  Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)\nDownloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)\n   \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 849.2/849.2 kB 16.5 MB/s eta 0:00:00\nInstalling collected packages: pyyaml\nSuccessfully installed pyyaml-6.0.4\nWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 22209,
+        "completion_tokens": 45,
+        "cached_tokens": 18325,
+        "cost_usd": 0.00182745,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 20,
+          "pi_total_tokens": 22254
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "f26027b9",
+        "pi_parent_id": "bc062f29",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "sWYda4-iFNTQvdIPwMmgyAo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 17,
+      "timestamp": "2026-12-12T15:22:27.462Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_238745677977327341",
+          "function_name": "bash",
+          "arguments": {
+            "command": "pytest",
+            "timeout": 60
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_238745677977327341",
+            "content": "============================= test session starts ==============================\nplatform linux -- Python 3.13.13, pytest-9.0.3, pluggy-1.6.0\nrootdir: /testbed\nplugins: timeout-2.4.0\n\nWARNING: hermes-agent not found; 25 agent-dependent tests will be skipped\n\ncollected 768 items\n\ntests/test_approval_unblock.py ssssssssssssssss                          [  2%]\ntests/test_auth_sessions.py ........                                     [  3%]\ntests/test_cancel_interrupt.py ......                                    [  3%]\ntests/test_gateway_sync.py ..........                                    [  5%]\ntests/test_mobile_layout.py .....................                        [  7%]\ntests/test_model_resolver.py ...................                         [ 10%]\ntests/test_onboarding_mvp.py .........                                   [ 11%]\ntests/test_onboarding_static.py .....                                    [ 12%]\ntests/test_provider_mismatch.py .....................                    [ 14%]\ntests/test_regressions.py .s........................                     [ 18%]\ntests/test_security_redaction.py ........s....                           [ 20%]\ntests/test_spanish_locale.py ...                                         [ 20%]\ntests/test_sprint1.py ..............s....                                [ 22%]\ntests/test_sprint10.py ..........s.......                                [ 25%]\ntests/test_sprint11.py ........                                          [ 26%]\ntests/test_sprint12.py ...........                                       [ 27%]\ntests/test_sprint13.py .......                                           [ 28%]\ntests/test_sprint14.py ........                                          [ 29%]\ntests/test_sprint15.py .............                                     [ 31%]\ntests/test_sprint16.py ................................................. [ 37%]\n..........................                                               [ 41%]\ntests/test_sprint17.py ......                                            [ 41%]\ntests/test_sprint19.py ..........                                        [ 43%]\ntests/test_sprint2.py ........                                           [ 44%]\ntests/test_sprint20.py ................................................. [ 50%]\n...                                                                      [ 51%]\ntests/test_sprint20b.py .................................                [ 55%]\ntests/test_sprint23.py ...s.....                                         [ 56%]\ntests/test_sprint26.py .........                                         [ 57%]\ntests/test_sprint27.py .........                                         [ 58%]\ntests/test_sprint28.py ..........                                        [ 60%]\ntests/test_sprint29.py .....................s............                [ 64%]\ntests/test_sprint3.py ssss..ssssss...........                            [ 67%]\ntests/test_sprint30.py ...........................................       [ 73%]\ntests/test_sprint31.py .........                                         [ 74%]\ntests/test_sprint32.py ......                                            [ 75%]\ntests/test_sprint33.py .....                                             [ 75%]\ntests/test_sprint34.py ..........................                        [ 79%]\ntests/test_sprint35.py ............                                      [ 80%]\ntests/test_sprint36.py .........                                         [ 81%]\ntests/test_sprint37.py .......                                           [ 82%]\ntests/test_sprint38.py ..........                                        [ 84%]\ntests/test_sprint4.py ....................s                              [ 86%]\ntests/test_sprint5.py ...s.....s.s......s                                [ 89%]\ntests/test_sprint6.py ..........s.....                                   [ 91%]\ntests/test_sprint7.py ......s.s...s.s....                                [ 93%]\ntests/test_sprint8.py ..............                                     [ 95%]\ntests/test_sprint9.py ..........                                         [ 97%]\ntests/test_tls_support.py ......                                         [ 97%]\ntests/test_update_checker.py .............                               [ 99%]\ntests/test_updates.py ....                                               [100%]\n\n======================= 726 passed, 42 skipped in 6.09s ========================",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 22567,
+        "completion_tokens": 44,
+        "cached_tokens": 20354,
+        "cost_usd": 0.0013845199999999998,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 25,
+          "pi_total_tokens": 22611
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "35cac8bd",
+        "pi_parent_id": "f64b5f1e",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "s2Yda6eOAfKKkdUP_Z3IuAs",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 18,
+      "timestamp": "2026-12-12T15:22:35.215Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "reasoning_content": "**Synthesizing final implementation details**\n\nAll 726 tests successfully passed, so I am meticulously re-reading your exact prompt specifications. I am currently focusing on ensuring onboarding never blocks pre-configured Hermes Web UI deployments while verifying that newly entered API keys become instantly usable for hosting providers.",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_1439182473004794017",
+          "function_name": "read",
+          "arguments": {
+            "offset": 1,
+            "path": "static/onboarding.js",
+            "limit": 500
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_1439182473004794017",
+            "content": "const ONBOARDING={status:null,step:0,steps:['system','setup','workspace','password','finish'],form:{provider:'openrouter',workspace:'',model:'',password:'',apiKey:'',baseUrl:''},active:false};\n\nfunction _getOnboardingSetupProviders(){\n  return (((ONBOARDING.status||{}).setup||{}).providers)||[];\n}\n\nfunction _getOnboardingSetupProvider(id){\n  return _getOnboardingSetupProviders().find(p=>p.id===id)||null;\n}\n\nfunction _getOnboardingCurrentSetup(){\n  return (((ONBOARDING.status||{}).setup||{}).current)||{};\n}\n\nfunction _onboardingStepMeta(key){\n  return ({\n    system:{title:t('onboarding_step_system_title'),desc:t('onboarding_step_system_desc')},\n    setup:{title:t('onboarding_step_setup_title'),desc:t('onboarding_step_setup_desc')},\n    workspace:{title:t('onboarding_step_workspace_title'),desc:t('onboarding_step_workspace_desc')},\n    password:{title:t('onboarding_step_password_title'),desc:t('onboarding_step_password_desc')},\n    finish:{title:t('onboarding_step_finish_title'),desc:t('onboarding_step_finish_desc')}\n  })[key];\n}\n\nfunction _renderOnboardingSteps(){\n  const wrap=$('onboardingSteps');\n  if(!wrap)return;\n  wrap.innerHTML='';\n  ONBOARDING.steps.forEach((key,idx)=>{\n    const meta=_onboardingStepMeta(key);\n    const item=document.createElement('div');\n    item.className='onboarding-step'+(idx===ONBOARDING.step?' active':idx<ONBOARDING.step?' done':'');\n    item.innerHTML=`<div class=\"onboarding-step-index\">${idx+1}</div><div><div class=\"onboarding-step-title\">${meta.title}</div><div class=\"onboarding-step-desc\">${meta.desc}</div></div>`;\n    wrap.appendChild(item);\n  });\n}\n\nfunction _setOnboardingNotice(msg,kind='info'){\n  const el=$('onboardingNotice');\n  if(!el)return;\n  if(!msg){el.style.display='none';el.textContent='';el.className='onboarding-status';return;}\n  el.style.display='block';\n  el.className='onboarding-status '+kind;\n  el.textContent=msg;\n}\n\nfunction _getOnboardingWorkspaceChoices(){\n  const items=((ONBOARDING.status||{}).workspaces||{}).items||[];\n  return items.length?items:[{name:'Home',path:ONBOARDING.form.workspace||''}];\n}\n\nfunction _getOnboardingProviderModelChoices(){\n  const provider=_getOnboardingSetupProvider(ONBOARDING.form.provider);\n  return provider?(provider.models||[]):[];\n}\n\nfunction _getOnboardingSelectedModel(){\n  return ONBOARDING.form.model||'';\n}\n\nfunction _renderOnboardingModelField(){\n  const choices=_getOnboardingProviderModelChoices();\n  if(ONBOARDING.form.provider==='custom'){\n    return `<label class=\"onboarding-field\"><span>${t('onboarding_model_label')}</span><input id=\"onboardingModelInput\" value=\"${esc(_getOnboardingSelectedModel())}\" placeholder=\"${t('onboarding_custom_model_placeholder')}\" oninput=\"ONBOARDING.form.model=this.value\"></label><p class=\"onboarding-copy\">${t('onboarding_custom_model_help')}</p>`;\n  }\n  const options=choices.map(m=>`<option value=\"${esc(m.id)}\">${esc(m.label)}</option>`).join('');\n  return `<label class=\"onboarding-field\"><span>${t('onboarding_model_label')}</span><select id=\"onboardingModelSelect\" onchange=\"ONBOARDING.form.model=this.value\">${options}</select></label><p class=\"onboarding-copy\">${t('onboarding_workspace_help')}</p>`;\n}\n\nfunction _providerStatusLabel(system){\n  if(system.chat_ready) return t('onboarding_check_provider_ready');\n  if(system.provider_configured) return t('onboarding_check_provider_partial');\n  return t('onboarding_check_provider_pending');\n}\n\nfunction _renderOnboardingBody(){\n  const body=$('onboardingBody');\n  if(!body||!ONBOARDING.status)return;\n  const key=ONBOARDING.steps[ONBOARDING.step];\n  const system=ONBOARDING.status.system||{};\n  const settings=ONBOARDING.status.settings||{};\n  const setup=ONBOARDING.status.setup||{};\n  const nextBtn=$('onboardingNextBtn');\n  const backBtn=$('onboardingBackBtn');\n  if(backBtn) backBtn.style.display=ONBOARDING.step>0?'':'none';\n  if(nextBtn) nextBtn.textContent=key==='finish'?t('onboarding_open'):t('onboarding_continue');\n\n  if(key==='system'){\n    const hermesOk=system.hermes_found&&system.imports_ok;\n    const setupOk=!!system.chat_ready;\n    _setOnboardingNotice(system.provider_note|| (setupOk?t('onboarding_notice_system_ready'):t('onboarding_notice_system_unavailable')),setupOk?'success':(hermesOk?'info':'warn'));\n    body.innerHTML=`\n      <div class=\"onboarding-panel-grid\">\n        <div class=\"onboarding-check ${hermesOk?'ok':'warn'}\"><strong>${t('onboarding_check_agent')}</strong><span>${hermesOk?t('onboarding_check_agent_ready'):t('onboarding_check_agent_missing')}</span></div>\n        <div class=\"onboarding-check ${(setupOk?'ok':system.provider_configured?'warn':'muted')}\"><strong>${t('onboarding_check_provider')}</strong><span>${_providerStatusLabel(system)}</span></div>\n        <div class=\"onboarding-check ${(settings.password_enabled?'ok':'muted')}\"><strong>${t('onboarding_check_password')}</strong><span>${settings.password_enabled?t('onboarding_check_password_enabled'):t('onboarding_check_password_disabled')}</span></div>\n      </div>\n      <div class=\"onboarding-copy\">\n        <p><strong>${t('onboarding_config_file')}</strong> ${esc(system.config_path||t('onboarding_unknown'))}</p>\n        <p><strong>${t('onboarding_env_file')}</strong> ${esc(system.env_path||t('onboarding_unknown'))}</p>\n        <p>${esc(system.provider_note||'')}</p>\n        ${system.current_provider?`<p><strong>${t('onboarding_current_provider')}</strong> ${esc(system.current_provider)}${system.current_model?` \u2014 ${esc(system.current_model)}`:''}</p>`:''}\n        ${system.current_base_url?`<p><strong>${t('onboarding_base_url_label')}</strong> ${esc(system.current_base_url)}</p>`:''}\n        ${system.missing_modules&&system.missing_modules.length?`<p><strong>${t('onboarding_missing_imports')}</strong> ${esc(system.missing_modules.join(', '))}</p>`:''}\n      </div>`;\n    return;\n  }\n\n  if(key==='setup'){\n    const providers=_getOnboardingSetupProviders();\n    const options=providers.map(p=>`<option value=\"${esc(p.id)}\">${esc(p.label)}${p.quick?' \u2014 '+esc(t('onboarding_quick_setup_badge')):''}</option>`).join('');\n    const provider=_getOnboardingSetupProvider(ONBOARDING.form.provider)||providers[0]||null;\n    const showBaseUrl=provider&&provider.requires_base_url;\n    const keyHelp=provider?`${t('onboarding_api_key_help_prefix')} ${esc(provider.env_var)}.`:'';\n    _setOnboardingNotice(system.chat_ready?t('onboarding_notice_setup_already_ready'):t('onboarding_notice_setup_required'),system.chat_ready?'success':'info');\n    body.innerHTML=`\n      <label class=\"onboarding-field\">\n        <span>${t('onboarding_provider_label')}</span>\n        <select id=\"onboardingProviderSelect\" onchange=\"syncOnboardingProvider(this.value)\">${options}</select>\n      </label>\n      <label class=\"onboarding-field\">\n        <span>${t('onboarding_api_key_label')}</span>\n        <input id=\"onboardingApiKeyInput\" type=\"password\" value=\"${esc(ONBOARDING.form.apiKey||'')}\" placeholder=\"${t('onboarding_api_key_placeholder')}\" oninput=\"ONBOARDING.form.apiKey=this.value\">\n      </label>\n      ${showBaseUrl?`<label class=\"onboarding-field\"><span>${t('onboarding_base_url_label')}</span><input id=\"onboardingBaseUrlInput\" value=\"${esc(ONBOARDING.form.baseUrl||'')}\" placeholder=\"${t('onboarding_base_url_placeholder')}\" oninput=\"ONBOARDING.form.baseUrl=this.value\"></label>`:''}\n      <p class=\"onboarding-copy\">${keyHelp}</p>\n      ${showBaseUrl?`<p class=\"onboarding-copy\">${t('onboarding_base_url_help')}</p>`:''}\n      <p class=\"onboarding-copy\">${esc(setup.unsupported_note||'')||''}</p>`;\n    const providerSel=$('onboardingProviderSelect');\n    if(providerSel) providerSel.value=ONBOARDING.form.provider;\n    return;\n  }\n\n  if(key==='workspace'){\n    const workspaceOptions=_getOnboardingWorkspaceChoices().map(ws=>`<option value=\"${esc(ws.path)}\">${esc(ws.name||ws.path)} \u2014 ${esc(ws.path)}</option>`).join('');\n    _setOnboardingNotice(t('onboarding_notice_workspace'), 'info');\n    body.innerHTML=`\n      <label class=\"onboarding-field\">\n        <span>${t('onboarding_workspace_label')}</span>\n        <select id=\"onboardingWorkspaceSelect\" onchange=\"syncOnboardingWorkspaceSelect(this.value)\">${workspaceOptions}</select>\n      </label>\n      <label class=\"onboarding-field\">\n        <span>${t('onboarding_workspace_or_path')}</span>\n        <input id=\"onboardingWorkspaceInput\" value=\"${esc(ONBOARDING.form.workspace||'')}\" placeholder=\"${t('onboarding_workspace_placeholder')}\" oninput=\"ONBOARDING.form.workspace=this.value\">\n      </label>\n      ${_renderOnboardingModelField()}`;\n    const wsSel=$('onboardingWorkspaceSelect');\n    if(wsSel && ONBOARDING.form.workspace) wsSel.value=ONBOARDING.form.workspace;\n    const modelSel=$('onboardingModelSelect');\n    if(modelSel && ONBOARDING.form.model) modelSel.value=ONBOARDING.form.model;\n    return;\n  }\n\n  if(key==='password'){\n    _setOnboardingNotice(settings.password_enabled?t('onboarding_notice_password_enabled'):t('onboarding_notice_password_recommended'), settings.password_enabled?'success':'info');\n    body.innerHTML=`\n      <label class=\"onboarding-field\">\n        <span>${t('onboarding_password_label')}</span>\n        <input id=\"onboardingPasswordInput\" type=\"password\" value=\"${esc(ONBOARDING.form.password||'')}\" placeholder=\"${t('onboarding_password_placeholder')}\" oninput=\"ONBOARDING.form.password=this.value\">\n      </label>\n      <p class=\"onboarding-copy\">${t('onboarding_password_help')}</p>`;\n    return;\n  }\n\n  const provider=_getOnboardingSetupProvider(ONBOARDING.form.provider);\n  _setOnboardingNotice(t('onboarding_notice_finish'), 'success');\n  body.innerHTML=`\n    <div class=\"onboarding-summary\">\n      <div><strong>${t('onboarding_provider_label')}</strong><span>${esc((provider&&provider.label)||ONBOARDING.form.provider||t('onboarding_not_set'))}</span></div>\n      <div><strong>${t('onboarding_model_label')}</strong><span>${esc(_getOnboardingSelectedModel()||t('onboarding_not_set'))}</span></div>\n      <div><strong>${t('onboarding_workspace_label')}</strong><span>${esc(ONBOARDING.form.workspace||t('onboarding_not_set'))}</span></div>\n      <div><strong>${t('onboarding_check_password')}</strong><span>${ONBOARDING.form.password?t('onboarding_password_will_enable'):t('onboarding_password_skipped')}</span></div>\n    </div>\n    ${ONBOARDING.form.baseUrl?`<p class=\"onboarding-copy\"><strong>${t('onboarding_base_url_label')}</strong> ${esc(ONBOARDING.form.baseUrl)}</p>`:''}\n    <p class=\"onboarding-copy\">${t('onboarding_finish_help')}</p>`;\n}\n\nfunction syncOnboardingWorkspaceSelect(value){\n  ONBOARDING.form.workspace=value;\n  const input=$('onboardingWorkspaceInput');\n  if(input) input.value=value;\n}\n\nfunction syncOnboardingProvider(value){\n  const provider=_getOnboardingSetupProvider(value);\n  ONBOARDING.form.provider=value;\n  if(provider){\n    if(!ONBOARDING.form.model || !_getOnboardingProviderModelChoices().some(m=>m.id===ONBOARDING.form.model) || value==='custom'){\n      ONBOARDING.form.model=provider.default_model||'';\n    }\n    if(provider.requires_base_url){\n      ONBOARDING.form.baseUrl=ONBOARDING.form.baseUrl||provider.default_base_url||'';\n    }else{\n      ONBOARDING.form.baseUrl=provider.default_base_url||'';\n    }\n  }\n  _renderOnboardingBody();\n}\n\nasync function loadOnboardingWizard(){\n  try{\n    const status=await api('/api/onboarding/status');\n    ONBOARDING.status=status;\n    const current=((status.setup||{}).current)||{};\n    ONBOARDING.form.provider=current.provider||'openrouter';\n    ONBOARDING.form.workspace=(status.workspaces&&status.workspaces.last)||status.settings.default_workspace||'';\n    ONBOARDING.form.model=status.settings.default_model||current.model||'openai/gpt-5.4-mini';\n    ONBOARDING.form.password='';\n    ONBOARDING.form.apiKey='';\n    ONBOARDING.form.baseUrl=current.base_url||'';\n    ONBOARDING.active=!status.completed;\n    if(!ONBOARDING.active) return false;\n    $('onboardingOverlay').style.display='flex';\n    _renderOnboardingSteps();\n    _renderOnboardingBody();\n    return true;\n  }catch(e){\n    console.warn('onboarding status failed',e);\n    return false;\n  }\n}\n\nfunction prevOnboardingStep(){\n  if(ONBOARDING.step===0)return;\n  ONBOARDING.step--;\n  _renderOnboardingSteps();\n  _renderOnboardingBody();\n}\n\nasync function _saveOnboardingProviderSetup(){\n  const provider=(ONBOARDING.form.provider||'').trim();\n  const model=(ONBOARDING.form.model||'').trim();\n  const apiKey=(ONBOARDING.form.apiKey||'').trim();\n  const baseUrl=(ONBOARDING.form.baseUrl||'').trim();\n  const current=_getOnboardingCurrentSetup();\n  const isUnchanged=current.provider===provider&&((current.model||'')===model)&&((current.base_url||'')===baseUrl);\n  if(isUnchanged && !apiKey && (ONBOARDING.status.system||{}).chat_ready) return;\n  const body={provider,model};\n  if(apiKey) body.api_key=apiKey;\n  if(baseUrl) body.base_url=baseUrl;\n  const status=await api('/api/onboarding/setup',{method:'POST',body:JSON.stringify(body)});\n  ONBOARDING.status=status;\n}\n\nasync function _saveOnboardingDefaults(){\n  const workspace=(ONBOARDING.form.workspace||'').trim();\n  const model=(ONBOARDING.form.model||'').trim();\n  const password=(ONBOARDING.form.password||'').trim();\n  if(!workspace) throw new Error(t('onboarding_error_choose_workspace'));\n  if(!model) throw new Error(t('onboarding_error_choose_model'));\n  const known=_getOnboardingWorkspaceChoices().some(ws=>ws.path===workspace);\n  if(!known){\n    await api('/api/workspaces/add',{method:'POST',body:JSON.stringify({path:workspace})});\n  }\n  const body={default_workspace:workspace,default_model:model};\n  if(password) body._set_password=password;\n  await api('/api/settings',{method:'POST',body:JSON.stringify(body)});\n  localStorage.setItem('hermes-webui-model',model);\n  if($('modelSelect')) _applyModelToDropdown(model,$('modelSelect'));\n}\n\nasync function _finishOnboarding(){\n  await _saveOnboardingProviderSetup();\n  await _saveOnboardingDefaults();\n  const done=await api('/api/onboarding/complete',{method:'POST',body:'{}'});\n  ONBOARDING.status=done;\n  ONBOARDING.active=false;\n  $('onboardingOverlay').style.display='none';\n  showToast(t('onboarding_complete'));\n  await loadWorkspaceList();\n  if(typeof renderSessionList==='function') await renderSessionList();\n  if(!S.session && typeof newSession==='function'){\n    await newSession(true);\n    await renderSessionList();\n  }\n}\n\nasync function nextOnboardingStep(){\n  try{\n    if(ONBOARDING.steps[ONBOARDING.step]==='setup'){\n      ONBOARDING.form.provider=(($('onboardingProviderSelect')||{}).value||ONBOARDING.form.provider||'').trim();\n      ONBOARDING.form.apiKey=(($('onboardingApiKeyInput')||{}).value||'').trim();\n      ONBOARDING.form.baseUrl=(($('onboardingBaseUrlInput')||{}).value||ONBOARDING.form.baseUrl||'').trim();\n      if(!ONBOARDING.form.provider) throw new Error(t('onboarding_error_provider_required'));\n      if(ONBOARDING.form.provider==='custom' && !ONBOARDING.form.baseUrl) throw new Error(t('onboarding_error_base_url_required'));\n    }\n    if(ONBOARDING.steps[ONBOARDING.step]==='workspace'){\n      ONBOARDING.form.workspace=(($('onboardingWorkspaceInput')||{}).value||ONBOARDING.form.workspace||'').trim();\n      ONBOARDING.form.model=(($('onboardingModelInput')||{}).value||($('onboardingModelSelect')||{}).value||ONBOARDING.form.model||'').trim();\n      if(!ONBOARDING.form.workspace) throw new Error(t('onboarding_error_workspace_required'));\n      if(!ONBOARDING.form.model) throw new Error(t('onboarding_error_model_required'));\n    }\n    if(ONBOARDING.steps[ONBOARDING.step]==='password'){\n      ONBOARDING.form.password=(($('onboardingPasswordInput')||{}).value||'').trim();\n    }\n    if(ONBOARDING.step===ONBOARDING.steps.length-1){\n      await _finishOnboarding();\n      return;\n    }\n    ONBOARDING.step++;\n    _renderOnboardingSteps();\n    _renderOnboardingBody();\n  }catch(e){\n    _setOnboardingNotice(e.message||String(e),'warn');\n  }\n}",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 23700,
+        "completion_tokens": 324,
+        "cached_tokens": 20352,
+        "cost_usd": 0.00242496,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 295,
+          "pi_total_tokens": 24024
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "2bbf3e0e",
+        "pi_parent_id": "2a317a8e",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "umYda9n_A4uBxs0PlM-4kAw",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 19,
+      "timestamp": "2026-12-12T15:22:35.389Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.5-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "dfa4e733",
+        "pi_parent_id": "d968867a",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 223830,
+    "total_completion_tokens": 2250,
+    "total_cached_tokens": 170792,
+    "total_cost_usd": 0.02666016,
+    "total_steps": 19,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 1720,
+      "pi_total_tokens": 226080
+    }
+  }
+}

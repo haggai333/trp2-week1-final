@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "updated": "2026-12-12",
   "owner": "platform-eng",
   "models": {
@@ -55,7 +55,9 @@
     "failed_commands_in_a_row": 2,
     "failing_test_runs": 1,
     "edits_to_same_file": 3,
-    "turns_without_progress": 4
+    "turns_without_progress": 4,
+    "provider_error_on_cheap": true,
+    "max_provider_error_recoveries": 3
   },
   "step_down": {
     "after_successful_turns_on_strong": 5,

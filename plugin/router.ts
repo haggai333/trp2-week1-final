@@ -35,7 +35,8 @@ export interface Engine { name: string; decide(f: Features, p: any): Advice }
 const REQUIRED: Record<string, string[]> = {
   "": ["version", "updated", "owner", "models", "start_model", "routing_enabled", "pinned_model", "cost_ceiling_per_task_usd",
        "latency_target_ms_per_call", "floors", "step_up", "step_down", "no_switch", "engine"],
-  step_up: ["failed_commands_in_a_row", "failing_test_runs", "edits_to_same_file", "turns_without_progress"],
+  step_up: ["failed_commands_in_a_row", "failing_test_runs", "edits_to_same_file", "turns_without_progress",
+            "provider_error_on_cheap", "max_provider_error_recoveries"],
   step_down: ["after_successful_turns_on_strong", "or_when_tests_pass", "only_if_switch_pays_back_within_calls"],
   no_switch: ["min_calls_between_switches", "keep_warm_cache_unless_step_up"],
 };
@@ -158,7 +159,8 @@ export function routerExtension(pi: any) {
     cacheReset: "session_start" as string | null, floorTier: 0, floorPath: null as string | null,
     pending: null as any, callStart: 0, switches: 0, decisions: [] as any[],
     mix: {} as Record<string, { calls: number; usd: number }>, tok: { input: 0, cached: 0, write: 0, output: 0 },
-    pinnedUsd: 0, latencies: [] as number[],
+    pinnedUsd: 0, latencies: [] as number[], providerError: null as any, recoveries: 0,
+    stepUps: {} as Record<string, number>,
   };
 
   const notePath = (p: string) => {
@@ -248,6 +250,8 @@ export function routerExtension(pi: any) {
   pi.on("before_provider_request", (e: any) => {
     const pl = e.payload;
     if (st.pending) st.pending.request_model_in_payload = pl?.model ?? null;
+    if (process.env.ROUTER_TEST_FAIL_CHEAP_AT_CALL && st.current === "cheap" && st.callIndex === Number(process.env.ROUTER_TEST_FAIL_CHEAP_AT_CALL))
+      return { ...pl, model: "router-test-nonexistent-model" }; // test only: makes the provider return an error
     if (!Array.isArray(pl?.contents)) return;
     let patched = 0;
     for (const c of pl.contents) for (const part of c.parts || [])
@@ -284,6 +288,9 @@ export function routerExtension(pi: any) {
       applied_on_this_call: served === st.pending.decided_model || served.endsWith(splitId(st.pending.decided_model).id),
       stop_reason: m.stopReason, error: m.errorMessage ?? null };
     trace(rec); st.decisions.push(rec); st.pending = null;
+    if (m.stopReason === "error") st.providerError = { model: key, error: String(m.errorMessage || "").slice(0, 300), call_index: st.callIndex };
+    else st.providerError = null;
+    if (rec.switched && /step_up/.test(String(rec.policy_rule))) { const r = String(rec.policy_rule).replace(/^engine:/, "").split("(")[0]; st.stepUps[r] = (st.stepUps[r] || 0) + 1; }
     st.callIndex += 1; st.callsSinceSwitch += 1; st.lastCallEnd = Date.now();
   });
 
@@ -291,6 +298,27 @@ export function routerExtension(pi: any) {
     st.turnsNoProgress = st.progressThisTurn ? 0 : st.turnsNoProgress + 1;
     if (st.current === "strong") st.cleanTurnsOnStrong = st.errorThisTurn ? 0 : st.cleanTurnsOnStrong + 1;
     st.progressThisTurn = false; st.errorThisTurn = false;
+  });
+
+  // --- step_up.provider_error (policy v5, added 2026-12-12 18:20 EAT after gpt-oss-20b produced the
+  // malformed tool name "read<|channel|>commentary" on olofk__fusesoc-776_interface and Pi ended the run):
+  // if the CHEAP model's last call ended in a provider error, switch to the strong model and continue.
+  pi.on("agent_before_settle", async (e: any, ctx: any) => {
+    const pe = st.providerError;
+    if (off || !pe || !pol.step_up.provider_error_on_cheap || st.current !== "cheap") return;
+    if (st.recoveries >= pol.step_up.max_provider_error_recoveries) return;
+    const ok = await setTier("strong", ctx);
+    const rec = { ts: new Date().toISOString(), task: taskId, level: "call", call_index: st.callIndex, engine: "policy",
+      engine_input: { provider_error: pe }, engine_output: { model: "strong", effort: null, confidence: 1 },
+      policy_rule: "step_up.provider_error", from_model: pol.models.cheap.id, to_model: pol.models.strong.id,
+      decided_model: pol.models.strong.id, switched: !!ok, recovery_n: st.recoveries + 1, setModel_ok: !!ok };
+    trace(rec); st.decisions.push(rec);
+    if (!ok) return;
+    st.recoveries += 1; st.current = "strong"; st.switches += 1; st.callsSinceSwitch = 0; st.cleanTurnsOnStrong = 0;
+    st.stepUps["step_up.provider_error"] = (st.stepUps["step_up.provider_error"] || 0) + 1;
+    st.providerError = null; st.cacheReset = "model_switch_after_error";
+    return { entries: [...(e.entries || []), { type: "custom_message", customType: "router-recovery",
+      content: "The previous model call failed with a provider error. Continue the task from where you were.", display: false }], continue: true };
   });
 
   // --- level 2: hand a sub-task to a fresh context with a written spec
@@ -343,7 +371,8 @@ export function routerExtension(pi: any) {
       cost_usd_list_price: +st.spentUsd.toFixed(6), tokens: st.tok, cache_hit_rate: tot ? +(st.tok.cached / tot).toFixed(4) : null,
       median_latency_ms: lat.length ? lat[Math.floor(lat.length / 2)] : null,
       estimate_if_pinned_to_A_usd: { value: +st.pinnedUsd.toFixed(6), label: "estimate: same reported tokens priced at the pinned model; ignores that A would take a different path" },
-      floor_hit: st.floorPath };
+      floor_hit: st.floorPath, step_ups: st.stepUps, provider_error_recoveries: st.recoveries,
+      policy_version: pol.version, policy_sha: polHash };
   };
   pi.registerCommand("route", {
     description: "Explain recent routing decisions",

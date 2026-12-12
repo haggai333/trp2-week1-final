@@ -1,7 +1,7 @@
 # Copperline routing policy — readable by non-engineers.
 # Change a value, bump `version`, commit. The router reads this file at start-up
 # (scripts/build_policy.py turns it into policy.json for the plugin).
-version: 4
+version: 5
 updated: 2026-12-12
 owner: platform-eng
 
@@ -46,6 +46,10 @@ step_up:
   failing_test_runs: 1            # a test run that reports failures/errors
   edits_to_same_file: 3           # the same file edited 3+ times
   turns_without_progress: 4       # turns with no successful edit and no passing test
+  provider_error_on_cheap: true   # v5 (added 18:20 EAT 2026-12-12 after gpt-oss-20b sent a malformed tool name
+                                  # on olofk__fusesoc-776_interface): cheap call ends in a provider error ->
+                                  # switch to strong and continue the same run
+  max_provider_error_recoveries: 3
 
 # 6. When to move back DOWN to the cheap model.
 step_down:
