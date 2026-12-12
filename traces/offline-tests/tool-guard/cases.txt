@@ -1,0 +1,8 @@
+copier hang:blocked
+olofk hang:blocked
+root find:blocked
+in-repo grep:timeout=60
+git grep:timeout=30
+long pytest:timeout=300
+ls -R no path:timeout=60
+relative path:timeout=60

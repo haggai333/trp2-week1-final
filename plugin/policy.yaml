@@ -1,7 +1,7 @@
 # Copperline routing policy — readable by non-engineers.
 # Change a value, bump `version`, commit. The router reads this file at start-up
 # (scripts/build_policy.py turns it into policy.json for the plugin).
-version: 5
+version: 6
 updated: 2026-12-12
 owner: platform-eng
 
@@ -63,6 +63,14 @@ no_switch:
   keep_warm_cache_unless_step_up: true  # a step-DOWN waits for a cheap moment
                                         # (compaction, idle > cache TTL, new sub-task)
                                         # unless it pays back as above
+
+# 9. Tool guard (v6, added ~20:10 EAT 2026-12-12 after two Best runs hung on `grep -R ... ..`).
+#    Applies to Best only (it is part of the router). Every shell command gets a timeout; searching
+#    outside the repository is blocked with an explanation to the agent.
+tool_guard:
+  bash_default_timeout_s: 60      # when the agent gives no timeout
+  bash_max_timeout_s: 300         # cap on a timeout the agent asks for
+  block_search_outside_repo: true # grep/rg/find/ls/du/tree on `..` or `/`
 
 # 8. Which engine gives advice. Both return {model, effort, confidence}.
 engine: rules                      # rules | score

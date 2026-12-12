@@ -196,6 +196,30 @@ async function main() {
     check("G0: renamed policy field stops the run (no default)", /policy rejected/.test(err) && /failing_test_runs/.test(err), err.slice(0, 160));
   }
 
+  // 11. TOOL GUARD (policy v6): search outside the repo is blocked; every bash call gets a bounded timeout.
+  if (POLICY.tool_guard) {
+    const t = makePi("tool-guard");
+    await t.call();
+    const cases: [string, any, string][] = [
+      ["copier hang", { command: 'grep -R "tmp/copier._vcs.clone" -n .. | head' }, "blocked"],
+      ["olofk hang", { command: 'grep -R "parse_errors" -n ..' }, "blocked"],
+      ["root find", { command: "find / -name '*.py'" }, "blocked"],
+      ["in-repo grep", { command: "grep -rn parse_errors ." }, "timeout=60"],
+      ["git grep", { command: "git grep clone", timeout: 30 }, "timeout=30"],
+      ["long pytest", { command: "pytest -q", timeout: 900 }, "timeout=300"],
+      ["ls -R no path", { command: "ls -R" }, "timeout=60"],
+      ["relative path", { command: "cat ../README.md" }, "timeout=60"],
+    ];
+    const got: string[] = [];
+    for (const [name, input, want] of cases) {
+      const r = await t.emit("tool_call", { toolName: "bash", input });
+      const res = r?.block ? "blocked" : `timeout=${input.timeout}`;
+      got.push(`${name}:${res}`);
+      check(`tool guard: ${name}`, res === want, `${JSON.stringify(input.command)} -> ${res} (want ${want})`);
+    }
+    fs.writeFileSync(path.join(t.dir, "cases.txt"), got.join("\n") + "\n");
+  }
+
   const report = ["# OFFLINE TESTS — not held-out results (fake Pi, fake usage numbers, no API calls)",
     `# ${new Date().toISOString()}  policy v${POLICY.version}`, ...results, `# ${results.length - failures}/${results.length} passed`].join("\n");
   fs.writeFileSync(path.join(OUT, "RESULTS_OF_TESTS.txt"), report + "\n");

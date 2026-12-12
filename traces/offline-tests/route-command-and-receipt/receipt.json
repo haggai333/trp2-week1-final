@@ -32,6 +32,6 @@
     "step_up.failing_tests": 1
   },
   "provider_error_recoveries": 0,
-  "policy_version": 5,
-  "policy_sha": "cb788695a8ca"
+  "policy_version": 6,
+  "policy_sha": "5ef902c8cde4"
 }

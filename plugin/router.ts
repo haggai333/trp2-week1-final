@@ -34,11 +34,12 @@ export interface Engine { name: string; decide(f: Features, p: any): Advice }
 // a missing, renamed or unknown policy field must stop the run, never fall back to a default.
 const REQUIRED: Record<string, string[]> = {
   "": ["version", "updated", "owner", "models", "start_model", "routing_enabled", "pinned_model", "cost_ceiling_per_task_usd",
-       "latency_target_ms_per_call", "floors", "step_up", "step_down", "no_switch", "engine"],
+       "latency_target_ms_per_call", "floors", "step_up", "step_down", "no_switch", "engine", "tool_guard"],
   step_up: ["failed_commands_in_a_row", "failing_test_runs", "edits_to_same_file", "turns_without_progress",
             "provider_error_on_cheap", "max_provider_error_recoveries"],
   step_down: ["after_successful_turns_on_strong", "or_when_tests_pass", "only_if_switch_pays_back_within_calls"],
   no_switch: ["min_calls_between_switches", "keep_warm_cache_unless_step_up"],
+  tool_guard: ["bash_default_timeout_s", "bash_max_timeout_s", "block_search_outside_repo"],
 };
 export function validatePolicy(pol: any): any {
   const errs: string[] = [];
@@ -321,6 +322,23 @@ export function routerExtension(pi: any) {
     st.providerError = null; st.cacheReset = "model_switch_after_error";
     return { entries: [...(e.entries || []), { type: "custom_message", customType: "router-recovery",
       content: "The previous model call failed with a provider error. Continue the task from where you were.", display: false }], continue: true };
+  });
+
+  // --- tool guard (policy v6, added 2026-12-12 ~20:10 EAT after two Best losses, copier and olofk:
+  // the cheap model ran `grep -R ... ..` with no timeout, the command never returned, and the agent hit its
+  // 1200 s timeout. The router decides per LLM call, so a hung tool call blinds it. The guard acts on the tool call.)
+  const SEARCH_OUTSIDE = /\b(grep|rg|ag|find|ls|du|tree)\b[^|;&]*?(\s|=)(\.\.(\/[^\s]*)?|\/)(?=\s|$|["'|;&)])/;
+  pi.on("tool_call", (e: any) => {
+    if (e.toolName !== "bash" || !e.input) return;
+    const g = pol.tool_guard, cmd = String(e.input.command || "");
+    const rec: any = { ts: new Date().toISOString(), task: taskId, level: "tool_guard", call_index: st.callIndex, command: cmd.slice(0, 300) };
+    if (g.block_search_outside_repo && SEARCH_OUTSIDE.test(cmd)) {
+      trace({ ...rec, action: "blocked", rule: "tool_guard.search_outside_repo" });
+      return { block: true, reason: "Blocked by router policy: searching outside the repository (`..` or `/`) can run for a very long time. Search inside the repository, e.g. `grep -rn PATTERN .` or `git grep PATTERN`." };
+    }
+    const t = Number(e.input.timeout);
+    const fixed = !Number.isFinite(t) || t <= 0 ? g.bash_default_timeout_s : Math.min(t, g.bash_max_timeout_s);
+    if (fixed !== t) { trace({ ...rec, action: "timeout_set", rule: "tool_guard.bash_timeout", from: Number.isFinite(t) ? t : null, to: fixed }); e.input.timeout = fixed; }
   });
 
   // --- level 2: hand a sub-task to a fresh context with a written spec

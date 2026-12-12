@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "updated": "2026-12-12",
   "owner": "platform-eng",
   "models": {
@@ -67,6 +67,11 @@
   "no_switch": {
     "min_calls_between_switches": 3,
     "keep_warm_cache_unless_step_up": true
+  },
+  "tool_guard": {
+    "bash_default_timeout_s": 60,
+    "bash_max_timeout_s": 300,
+    "block_search_outside_repo": true
   },
   "engine": "rules"
 }

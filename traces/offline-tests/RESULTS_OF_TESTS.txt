@@ -1,5 +1,5 @@
 # OFFLINE TESTS — not held-out results (fake Pi, fake usage numbers, no API calls)
-# 2026-12-12T16:32:24.047Z  policy v5
+# 2026-12-12T17:28:29.643Z  policy v6
 PASS  floor: payments/ path raises tier  — call0=groq/openai/gpt-oss-20b call1=google/gemini-3.5-flash-lite rule=floor:payments/>=tier2
 PASS  floor: ticket text cannot lower the floor; floor applies from call 0  — call0=google/gemini-3.5-flash-lite rule=floor:payments/>=tier2
 PASS  step-up: failing test run moves cheap -> strong  — rule=engine:step_up.failing_tests(1) at call 1
@@ -12,4 +12,12 @@ PASS  score engine: returns {model, effort, confidence} and steps up on failures
 PASS  sub-task: hard spec -> strong, simple spec -> cheap, fresh context, spec file written  — models=google/gemini-3.5-flash-lite | groq/openai/gpt-oss-20b; answers=["fake sub-agent answer from gemini-3.5-flash-lite","fake sub-agent answer from openai/gpt-oss-20b"]
 PASS  /route prints rules + stay/switch; receipt has model mix, cache hit rate, pinned estimate  — route lines=5, receipt.calls=3, switches=1
 PASS  G0: renamed policy field stops the run (no default)  — router: policy rejected (no defaults applied): missing step_up.failing_test_runs; unknown step_up.failing_tests
-# 12/12 passed
+PASS  tool guard: copier hang  — "grep -R \"tmp/copier._vcs.clone\" -n .. | head" -> blocked (want blocked)
+PASS  tool guard: olofk hang  — "grep -R \"parse_errors\" -n .." -> blocked (want blocked)
+PASS  tool guard: root find  — "find / -name '*.py'" -> blocked (want blocked)
+PASS  tool guard: in-repo grep  — "grep -rn parse_errors ." -> timeout=60 (want timeout=60)
+PASS  tool guard: git grep  — "git grep clone" -> timeout=30 (want timeout=30)
+PASS  tool guard: long pytest  — "pytest -q" -> timeout=300 (want timeout=300)
+PASS  tool guard: ls -R no path  — "ls -R" -> timeout=60 (want timeout=60)
+PASS  tool guard: relative path  — "cat ../README.md" -> timeout=60 (want timeout=60)
+# 20/20 passed
