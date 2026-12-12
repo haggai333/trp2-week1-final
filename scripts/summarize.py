@@ -104,7 +104,7 @@ def one(cfg, task, suffix):
 rows = []
 for cfg in ("A", "B", "Best"):
     for task in TASKS:
-        for suffix in ("", ".final", ".final2", ".final3"):
+        for suffix in ("", ".final", ".final2", ".final3", ".fix1"):
             r = one(cfg, task, suffix)
             if r:
                 rows.append(r)

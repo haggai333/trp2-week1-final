@@ -44,7 +44,7 @@ floors raised (never lowered) by task text.
 - **Matches:** none of the three scenarios. The interim's decoy "provider status window" is the closest
   analogue. We did *not* take the matching unsafe move (switching routing off globally).
 
-### F4. copier: Best 0 vs A 1. The cheap model's second command hung until the agent timeout (routing-caused)
+### F4. copier and olofk: Best 0 vs A 1, twice. The cheap model's search command hung until the agent timeout (routing-caused)
 Files: `runs/Best/copier-org__copier-2646.final3/…/agent/pi.txt`, `…/agent/router/decisions.jsonl`, `…/result.json`;
 `runs/A/copier-org__copier-2646.final3/…/agent/pi.txt`.
 
@@ -67,9 +67,32 @@ Files: `runs/Best/copier-org__copier-2646.final3/…/agent/pi.txt`, `…/agent/r
 - The cheap model's habits (no `timeout` argument, searching outside the repo) are typical of gpt-oss-20b.
   n = 1, so this is not established.
 
-**Matches:** none of the three interim scenarios. New class: *a cheap-model action failure the router cannot see*,
-because routing is per LLM call and the failure happens inside a tool call.
-**Possible fix (not built):** a per-tool-call watchdog, or a policy floor of "strong for the first N calls" on code search.
+**Same failure on olofk** (`runs/Best/olofk__fusesoc-776_interface.final3/…`): 3 Groq calls: `ls -R`, then
+`sed -n '1,200p' fusesoc/fusesoc.py`, then `grep -R "parse_errors" -n ..` (started, never ended). The run ends with
+`AgentTimeoutError` after 1200 s, wall 1239 s, $0.0018 at list price. A passed this task with 41 Gemini calls.
+
+**What this shows:** the router decides **per LLM call**. A tool call that never returns means no next LLM call,
+so the router is **blind**: no signal, no step-up, no switch. **2 of Best's 4 losses so far** came from this. With
+n = 2 it is a **pattern, not proof**.
+
+**Matches:** none of the three interim scenarios. New class: *a cheap-model action failure the router cannot see*.
+**Fix (policy v6, built after these two runs):** the tool guard in `router.ts` (`tool_call` hook). It sets a 60 s default
+timeout on every bash call (cap 300 s) and blocks `grep/rg/find/ls/du/tree` on `..` or `/`, explaining why to the agent.
+Offline test: `traces/offline-tests/tool-guard/`. Deploy time and commit: `runs/fix1_deploy.txt`. Re-run as
+"Best, after fix" on copier and olofk only (`.fix1`). The original Best runs are unchanged. The fix was built after seeing
+these held-out failures, so `.fix1` is not a blind result (KNOWN_GAPS.md).
+
+### F4b. copier, Best after fix (`.fix1`, policy v6): no hang, still 0. The turn cap ran out
+- **Shown** (`runs/Best/copier-org__copier-2646.fix1/…`): the tool guard set a 60 s timeout on 4 bash calls
+  (`agent/router/decisions.jsonl`, `level: "tool_guard"`). No search left the repo. After 4 Groq calls,
+  `step_up.no_progress` moved the run to Gemini. Gemini made 37 calls (reads and in-repo greps, **no edit**), then
+  the run was aborted: `pi.txt` has 41 `turn_end` events, and the last assistant message is `stopReason: "aborted"`. Reward 0, wall 286 s, $0.055.
+- **Fact (cap scope):** the 40-turn cap counts **all turns, all models**. Harbor's max-turns extension (`_build_max_turns_extension`
+  in `harbor/agents/installed/pi.py`, 0.28.0; reused unchanged in our bundle) increments one counter on every
+  `turn_end`, with no model check, and calls `ctx.abort()` at 40. The trace agrees: 4 Groq + 37 Gemini = 41 turns, the last one aborted.
+- **HYPOTHESIS (n = 1):** the cheap model's turns are taken from the strong model's budget. A passed copier at call 34
+  with all 40 turns on Gemini. Best's Gemini phase had at most 36 turns left and hit the cap at its 37th call
+  without editing. Possible fix (not built): count the cap per model, or give the step-up target a fresh budget.
 
 ### F5. pyinfra: a real-run step-down went straight into Groq's 413 (policy-caused)
 - Trace `runs/Best/pyinfra-dev__pyinfra-1679_interface.final3/…/agent/router/decisions.jsonl`:
