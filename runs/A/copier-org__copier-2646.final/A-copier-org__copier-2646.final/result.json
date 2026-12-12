@@ -2,20 +2,33 @@
     "schema_version": 1,
     "id": "f721c266-827c-4c0c-8038-66680ec488b5",
     "started_at": "2026-12-12T15:24:04.710874",
-    "updated_at": "2026-12-12T15:24:04.786871Z",
+    "updated_at": "2026-12-12T15:25:28.815328Z",
     "finished_at": null,
     "n_total_trials": 1,
     "stats": {
-        "n_completed_trials": 0,
-        "n_errored_trials": 0,
-        "n_running_trials": 1,
+        "n_completed_trials": 1,
+        "n_errored_trials": 1,
+        "n_running_trials": 0,
         "n_pending_trials": 0,
-        "n_cancelled_trials": 0,
+        "n_cancelled_trials": 1,
         "n_retries": 0,
-        "evals": {},
-        "n_input_tokens": null,
-        "n_cache_tokens": null,
-        "n_output_tokens": null,
-        "cost_usd": null
+        "evals": {
+            "pi__google/gemini-3.5-flash-lite__adhoc": {
+                "n_trials": 0,
+                "n_errors": 1,
+                "metrics": [],
+                "pass_at_k": {},
+                "reward_stats": {},
+                "exception_stats": {
+                    "CancelledError": [
+                        "copier-org__copier-2646__ijJsq5R"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 182938,
+        "n_cache_tokens": 136627,
+        "n_output_tokens": 2687,
+        "cost_usd": 0.02470961
     }
 }

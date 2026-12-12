@@ -9,8 +9,8 @@ set -a; . "$HOME/.trp2.env"; set +a          # keys live outside the repo
 PI_VERSION=1.10.0
 MAX_TURNS=${MAX_TURNS:-40}                   # quota cap per task
 case $CFG in
-  A)    MODEL=google/gemini-3.5-flash-lite; AGENT=pi; EXTRA=() ;;
-  B)    MODEL=groq/openai/gpt-oss-20b; AGENT=pi; EXTRA=() ;;
+  A)    MODEL=google/gemini-3.5-flash-lite; AGENT=routed_agent:PiRetry; EXTRA=() ;;
+  B)    MODEL=groq/openai/gpt-oss-20b; AGENT=routed_agent:PiRetry; EXTRA=() ;;
   Best) MODEL=google/gemini-3.5-flash-lite; AGENT=routed_agent:RoutedPi; EXTRA=(ROUTER) ;;
 esac
 TASKS=("$@"); [ ${#TASKS[@]} -eq 0 ] && mapfile -t TASKS < "$REPO/HELDOUT.md"

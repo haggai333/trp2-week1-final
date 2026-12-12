@@ -22,7 +22,26 @@ def bundle(max_turns: int) -> str:
     return src + "\n" + cap + "\nexport default function (pi: any) { maxTurnsExtension(pi); routerExtension(pi); }\n"
 
 
-class RoutedPi(Pi):
+# Same harness setting for A, B and Best (added 18:30 EAT 2026-12-12): let Pi wait out per-minute
+# 429s (Gemini free tier: 15 requests/min/model, server says "retryDelay: 12s") instead of ending
+# the run on the first 429. Max 8 provider retries, max 65 s server-requested wait.
+PI_SETTINGS = {"retry": {"provider": {"maxRetries": 8, "maxRetryDelayMs": 65000}}}
+
+
+class PiRetry(Pi):
+    """Harbor's Pi adapter + Pi retry settings file. No routing (used for A and B)."""
+
+    async def run(self, instruction, environment, context):  # type: ignore[override]
+        settings = json.dumps(PI_SETTINGS)
+        await self.exec_as_agent(
+            environment,
+            command='d="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"; mkdir -p "$d" && '
+            f"printf '%s' '{settings}' > \"$d/settings.json\"",
+        )
+        return await super().run(instruction, environment, context)
+
+
+class RoutedPi(PiRetry):
     @staticmethod
     def _build_max_turns_extension(max_turns: int) -> str:  # type: ignore[override]
         return bundle(max_turns)

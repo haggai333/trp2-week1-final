@@ -16,3 +16,7 @@ lines.on("line", line => {
         fs.writeFileSync(1, line + "\n");
     }
 });' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Wrote Pi trajectory to /home/ubuntu/trp2-week1-final/runs/A/copier-org__copier-2646.final/A-copier-org__copier-2646.final/copier-org__copier-2646__ijJsq5R/agent/trajectory.json
+Trial copier-org__copier-2646__ijJsq5R cancelled
+Collecting main service artifacts
+Cleanup interrupted for copier-org__copier-2646__ijJsq5R, but agent environment stop is shielded and will complete
