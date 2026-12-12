@@ -1,0 +1,403 @@
+[
+  {
+    "cfg": "A",
+    "task": "nesquena__hermes-webui-330_interface",
+    "suffix": "",
+    "reward": "0",
+    "passed": false,
+    "calls": 19,
+    "calls_error": 4,
+    "calls_429": 1,
+    "tokens": {
+      "input": 37759,
+      "cached": 86189,
+      "write": 0,
+      "output": 1224
+    },
+    "cache_hit_rate": 0.6954,
+    "cost_usd": {
+      "uncached": 0.028319,
+      "cached": 0.006464,
+      "output": 0.00459
+    },
+    "cost_total_usd": 0.039373,
+    "median_latency_ms_per_call": 33645,
+    "wall_clock_s": 609,
+    "model_switches": 0,
+    "calls_per_model": {
+      "gemini-3.8-flash": {
+        "calls": 19,
+        "errors": 4
+      }
+    }
+  },
+  {
+    "cfg": "A",
+    "task": "nesquena__hermes-webui-330_interface",
+    "suffix": ".final",
+    "reward": "0",
+    "passed": false,
+    "calls": 18,
+    "calls_error": 2,
+    "calls_429": 1,
+    "tokens": {
+      "input": 53038,
+      "cached": 170792,
+      "write": 0,
+      "output": 2250
+    },
+    "cache_hit_rate": 0.763,
+    "cost_usd": {
+      "uncached": 0.015911,
+      "cached": 0.005124,
+      "output": 0.005625
+    },
+    "cost_total_usd": 0.02666,
+    "median_latency_ms_per_call": 782.5,
+    "wall_clock_s": 74,
+    "model_switches": 0,
+    "calls_per_model": {
+      "gemini-3.5-flash-lite": {
+        "calls": 18,
+        "errors": 2
+      }
+    }
+  },
+  {
+    "cfg": "A",
+    "task": "nesquena__hermes-webui-330_interface",
+    "suffix": ".final2",
+    "reward": null,
+    "passed": false,
+    "calls": 0,
+    "calls_error": 0,
+    "calls_429": 0,
+    "tokens": {
+      "input": 0,
+      "cached": 0,
+      "write": 0,
+      "output": 0
+    },
+    "cache_hit_rate": null,
+    "cost_usd": {
+      "uncached": 0.0,
+      "cached": 0.0,
+      "output": 0.0
+    },
+    "cost_total_usd": 0.0,
+    "median_latency_ms_per_call": null,
+    "wall_clock_s": null,
+    "model_switches": 0,
+    "calls_per_model": {}
+  },
+  {
+    "cfg": "A",
+    "task": "pyinfra-dev__pyinfra-1679_interface",
+    "suffix": "",
+    "reward": "0",
+    "passed": false,
+    "calls": 1,
+    "calls_error": 1,
+    "calls_429": 1,
+    "tokens": {
+      "input": 0,
+      "cached": 0,
+      "write": 0,
+      "output": 0
+    },
+    "cache_hit_rate": null,
+    "cost_usd": {
+      "uncached": 0.0,
+      "cached": 0.0,
+      "output": 0.0
+    },
+    "cost_total_usd": 0.0,
+    "median_latency_ms_per_call": null,
+    "wall_clock_s": 56,
+    "model_switches": 0,
+    "calls_per_model": {
+      "gemini-3.8-flash": {
+        "calls": 1,
+        "errors": 1
+      }
+    }
+  },
+  {
+    "cfg": "A",
+    "task": "pyinfra-dev__pyinfra-1679_interface",
+    "suffix": ".final",
+    "reward": "0",
+    "passed": false,
+    "calls": 17,
+    "calls_error": 1,
+    "calls_429": 1,
+    "tokens": {
+      "input": 55659,
+      "cached": 154942,
+      "write": 0,
+      "output": 4575
+    },
+    "cache_hit_rate": 0.7357,
+    "cost_usd": {
+      "uncached": 0.016698,
+      "cached": 0.004648,
+      "output": 0.011438
+    },
+    "cost_total_usd": 0.032783,
+    "median_latency_ms_per_call": 956.0,
+    "wall_clock_s": 71,
+    "model_switches": 0,
+    "calls_per_model": {
+      "gemini-3.5-flash-lite": {
+        "calls": 17,
+        "errors": 1
+      }
+    }
+  },
+  {
+    "cfg": "A",
+    "task": "copier-org__copier-2646",
+    "suffix": "",
+    "reward": null,
+    "passed": false,
+    "calls": 0,
+    "calls_error": 0,
+    "calls_429": 0,
+    "tokens": {
+      "input": 0,
+      "cached": 0,
+      "write": 0,
+      "output": 0
+    },
+    "cache_hit_rate": null,
+    "cost_usd": {
+      "uncached": 0.0,
+      "cached": 0.0,
+      "output": 0.0
+    },
+    "cost_total_usd": 0.0,
+    "median_latency_ms_per_call": null,
+    "wall_clock_s": 34,
+    "model_switches": 0,
+    "calls_per_model": {}
+  },
+  {
+    "cfg": "A",
+    "task": "copier-org__copier-2646",
+    "suffix": ".final",
+    "reward": null,
+    "passed": false,
+    "calls": 13,
+    "calls_error": 0,
+    "calls_429": 0,
+    "tokens": {
+      "input": 46311,
+      "cached": 136627,
+      "write": 0,
+      "output": 2687
+    },
+    "cache_hit_rate": 0.7468,
+    "cost_usd": {
+      "uncached": 0.013893,
+      "cached": 0.004099,
+      "output": 0.006718
+    },
+    "cost_total_usd": 0.02471,
+    "median_latency_ms_per_call": 927,
+    "wall_clock_s": 94,
+    "model_switches": 0,
+    "calls_per_model": {
+      "gemini-3.5-flash-lite": {
+        "calls": 13,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "cfg": "B",
+    "task": "pyinfra-dev__pyinfra-1679_interface",
+    "suffix": "",
+    "reward": "0",
+    "passed": false,
+    "calls": 4,
+    "calls_error": 4,
+    "calls_429": 4,
+    "tokens": {
+      "input": 0,
+      "cached": 0,
+      "write": 0,
+      "output": 0
+    },
+    "cache_hit_rate": null,
+    "cost_usd": {
+      "uncached": 0.0,
+      "cached": 0.0,
+      "output": 0.0
+    },
+    "cost_total_usd": 0.0,
+    "median_latency_ms_per_call": null,
+    "wall_clock_s": 50,
+    "model_switches": 0,
+    "calls_per_model": {
+      "nvidia/nemotron-3.5-super-vl:free": {
+        "calls": 4,
+        "errors": 4
+      }
+    }
+  },
+  {
+    "cfg": "B",
+    "task": "copier-org__copier-2646",
+    "suffix": "",
+    "reward": "0",
+    "passed": false,
+    "calls": 4,
+    "calls_error": 4,
+    "calls_429": 4,
+    "tokens": {
+      "input": 0,
+      "cached": 0,
+      "write": 0,
+      "output": 0
+    },
+    "cache_hit_rate": null,
+    "cost_usd": {
+      "uncached": 0.0,
+      "cached": 0.0,
+      "output": 0.0
+    },
+    "cost_total_usd": 0.0,
+    "median_latency_ms_per_call": null,
+    "wall_clock_s": 73,
+    "model_switches": 0,
+    "calls_per_model": {
+      "nvidia/nemotron-3.5-super-vl:free": {
+        "calls": 4,
+        "errors": 4
+      }
+    }
+  },
+  {
+    "cfg": "B",
+    "task": "olofk__fusesoc-776_interface",
+    "suffix": "",
+    "reward": "1",
+    "passed": true,
+    "calls": 20,
+    "calls_error": 5,
+    "calls_429": 4,
+    "tokens": {
+      "input": 47254,
+      "cached": 108400,
+      "write": 0,
+      "output": 2637
+    },
+    "cache_hit_rate": 0.6964,
+    "cost_usd": {
+      "uncached": 0.007088,
+      "cached": 0.002168,
+      "output": 0.001239
+    },
+    "cost_total_usd": 0.010495,
+    "median_latency_ms_per_call": 1955,
+    "wall_clock_s": 107,
+    "model_switches": 0,
+    "calls_per_model": {
+      "nvidia/nemotron-3.5-super-vl:free": {
+        "calls": 20,
+        "errors": 5
+      }
+    }
+  },
+  {
+    "cfg": "B",
+    "task": "olofk__fusesoc-776_interface",
+    "suffix": ".final",
+    "reward": "0",
+    "passed": false,
+    "calls": 2,
+    "calls_error": 1,
+    "calls_429": 0,
+    "tokens": {
+      "input": 1556,
+      "cached": 0,
+      "write": 0,
+      "output": 44
+    },
+    "cache_hit_rate": 0.0,
+    "cost_usd": {
+      "uncached": 0.000265,
+      "cached": 0.0,
+      "output": 1.6e-05
+    },
+    "cost_total_usd": 0.00028,
+    "median_latency_ms_per_call": 568,
+    "wall_clock_s": 42,
+    "model_switches": 0,
+    "calls_per_model": {
+      "openai/gpt-oss-20b": {
+        "calls": 2,
+        "errors": 1
+      }
+    }
+  },
+  {
+    "cfg": "B",
+    "task": "sigma67__ytmusicapi-909_interface",
+    "suffix": "",
+    "reward": "0",
+    "passed": false,
+    "calls": 41,
+    "calls_error": 0,
+    "calls_429": 0,
+    "tokens": {
+      "input": 113951,
+      "cached": 958256,
+      "write": 0,
+      "output": 24116
+    },
+    "cache_hit_rate": 0.8937,
+    "cost_usd": {
+      "uncached": 0.017093,
+      "cached": 0.019165,
+      "output": 0.011335
+    },
+    "cost_total_usd": 0.047592,
+    "median_latency_ms_per_call": 3773.0,
+    "wall_clock_s": 272,
+    "model_switches": 0,
+    "calls_per_model": {
+      "nvidia/nemotron-3.5-super-vl:free": {
+        "calls": 41,
+        "errors": 0
+      }
+    }
+  },
+  {
+    "cfg": "Best",
+    "task": "nesquena__hermes-webui-330_interface",
+    "suffix": ".final",
+    "reward": null,
+    "passed": false,
+    "calls": 0,
+    "calls_error": 0,
+    "calls_429": 0,
+    "tokens": {
+      "input": 0,
+      "cached": 0,
+      "write": 0,
+      "output": 0
+    },
+    "cache_hit_rate": null,
+    "cost_usd": {
+      "uncached": 0.0,
+      "cached": 0.0,
+      "output": 0.0
+    },
+    "cost_total_usd": 0.0,
+    "median_latency_ms_per_call": null,
+    "wall_clock_s": 30,
+    "model_switches": 0,
+    "calls_per_model": {}
+  }
+]

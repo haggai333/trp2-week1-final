@@ -1,0 +1,31 @@
+{
+  "task": "switch-test",
+  "routing_off": false,
+  "engine": "rules",
+  "calls": 2,
+  "switches": 1,
+  "model_mix": {
+    "openrouter/nvidia/nemotron-3.5-super-vl:free": {
+      "calls": 1,
+      "usd": 0.0003417
+    },
+    "google/gemini-3.8-flash": {
+      "calls": 1,
+      "usd": 0
+    }
+  },
+  "cost_usd_list_price": 0.000342,
+  "tokens": {
+    "input": 1902,
+    "cached": 0,
+    "write": 0,
+    "output": 120
+  },
+  "cache_hit_rate": 0,
+  "median_latency_ms": 1676,
+  "estimate_if_pinned_to_A_usd": {
+    "value": 0.001876,
+    "label": "estimate: same reported tokens priced at the pinned model; ignores that A would take a different path"
+  },
+  "floor_hit": null
+}
