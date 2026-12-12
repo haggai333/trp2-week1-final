@@ -1,5 +1,11 @@
 # Run log (raw status, from run files; source of truth for RESULTS.md)
 
+## Pilot (quota-limited) - model pool v3, kept untouched
+
+Pool v3: A = google/gemini-3.8-flash, B = openrouter/nvidia/nemotron-3.5-super-vl:free.
+Run dirs: `runs/A/<task>` and `runs/B/<task>` (no suffix). These are **pilot, quota-limited** runs and are
+NOT used in the main table of RESULTS.md.
+
 Stopped both runners cleanly at ~15:08 UTC (18:08 EAT) on 2026-12-12 after both free quotas ran out:
 - Gemini `gemini-3.8-flash` free tier: 429, `quotaValue: "20"` requests/day/project, retryDelay 60868 s (`runs/A/nesquena__hermes-webui-330_interface/*/*/agent/pi.txt`).
 - OpenRouter free tier: 429, `X-RateLimit-Limit: 50`/day/account, `limit_source: openrouter_free_tier_daily` (`runs/B/olofk__fusesoc-776_interface/*/*/agent/pi.txt`).
@@ -20,3 +26,10 @@ Requests = assistant `message_end` events in `agent/pi.txt` (ok = served, err = 
 | B | nesquena__hermes-webui-330_interface | not run (paused placeholder file) | – | – | – | – | – | – | – |
 
 Rule: finished runs are never deleted or overwritten. A re-attempt of a quota-killed task goes to `runs/<cfg>/<task>.retry1`.
+
+## Final - model pool v4 (from 2026-12-12 15:20 UTC)
+
+Pool v4: strong = google/gemini-3.5-flash-lite, cheap = groq/openai/gpt-oss-20b (plugin/policy.yaml v4).
+Run dirs: `runs/<cfg>/<task>.final`. Free-tier limits seen on the Groq key (response headers of a test call):
+`x-ratelimit-limit-requests: 1000` (per day), `x-ratelimit-limit-tokens: 8000` (per minute).
+Gemini 3.5-flash-lite free daily limit: not published; recorded here if hit.
