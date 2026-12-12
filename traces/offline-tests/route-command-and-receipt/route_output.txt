@@ -1,0 +1,5 @@
+routing ON · engine=rules
+#0 gpt-oss-20b ← engine:stay.no_signal (conf 0.5; stay $0.00358 vs switch $0.00725, cache cold)
+#1 gemini-3.5-flash-lite ← engine:step_up.failing_tests(1) (conf 0.8; stay $0.002063 vs switch $0.00675, cache warm)
+#2 gemini-3.5-flash-lite ← engine:step_up.failing_tests(1) (conf 0.8; stay $0.00216 vs switch $0.003508, cache warm)
+{"task":"offline-test:route-command-and-receipt","routing_off":false,"engine":"rules","calls":3,"switches":1,"model_mix":{"groq/openai/gpt-oss-20b":{"calls":1,"usd":0.001723},"google/gemini-3.5-flash-lite":{"calls":2,"usd":0.0036}},"cost_usd_list_price":0.005323,"tokens":{"input":6000,"cached":45000,"write":0,"output":900},"cache_hit_rate":0.8824,"median_latency_ms":0,"estimate_if_pinned_to_A_usd":{"value":0.0054,"label":"estimate: same reported tokens priced at the pinned model; ignores that A would take a different path"},"floor_hit":null,"step_ups":{"step_up.failing_tests":1},"provider_error_recoveries":0,"policy_version":5,"policy_sha":"cb788695a8ca"}

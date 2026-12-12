@@ -1,0 +1,15 @@
+# OFFLINE TESTS — not held-out results (fake Pi, fake usage numbers, no API calls)
+# 2026-12-12T16:32:24.047Z  policy v5
+PASS  floor: payments/ path raises tier  — call0=groq/openai/gpt-oss-20b call1=google/gemini-3.5-flash-lite rule=floor:payments/>=tier2
+PASS  floor: ticket text cannot lower the floor; floor applies from call 0  — call0=google/gemini-3.5-flash-lite rule=floor:payments/>=tier2
+PASS  step-up: failing test run moves cheap -> strong  — rule=engine:step_up.failing_tests(1) at call 1
+PASS  step-down: tests pass -> strong -> cheap  — rule=engine:step_down.tests_pass at call 6, cache=cold, reset=compaction
+PASS  G2: after compaction the estimate is cold  — estimate.cache=cold reset=compaction
+PASS  G1: back-to-back call on same model is estimated warm, stay < switch  — cache=warm stay=$0.002063 switch=$0.00675
+PASS  provider error on cheap -> strong + continue  — continue=true from=groq/openai/gpt-oss-20b to=google/gemini-3.5-flash-lite
+PASS  off switch: all calls pinned to strong, rule routing_off.pinned  — 3 calls, models=google/gemini-3.5-flash-lite
+PASS  score engine: returns {model, effort, confidence} and steps up on failures  — engine=score output={"model":"strong","effort":null,"confidence":0.47,"reason":"score=0.74 thr=0.5"}
+PASS  sub-task: hard spec -> strong, simple spec -> cheap, fresh context, spec file written  — models=google/gemini-3.5-flash-lite | groq/openai/gpt-oss-20b; answers=["fake sub-agent answer from gemini-3.5-flash-lite","fake sub-agent answer from openai/gpt-oss-20b"]
+PASS  /route prints rules + stay/switch; receipt has model mix, cache hit rate, pinned estimate  — route lines=5, receipt.calls=3, switches=1
+PASS  G0: renamed policy field stops the run (no default)  — router: policy rejected (no defaults applied): missing step_up.failing_test_runs; unknown step_up.failing_tests
+# 12/12 passed

@@ -341,7 +341,7 @@ export function routerExtension(pi: any) {
       const { provider, id } = splitId(pol.models[tier].id);
       const t0 = Date.now();
       const out = await new Promise<string>((resolve) => {
-        const child = spawn(process.execPath, [process.argv[1], "--print", "--mode", "json", "--no-session", "--provider", provider, "--model", id, `Read and do the task in ${specFile}. Reply with a short final answer.`],
+        const child = spawn(process.execPath, [process.env.ROUTER_SUBTASK_PI || process.argv[1], "--print", "--mode", "json", "--no-session", "--provider", provider, "--model", id, `Read and do the task in ${specFile}. Reply with a short final answer.`],
           { cwd: ctx.cwd, env: process.env, signal });
         let buf = ""; child.stdout.on("data", (d) => (buf += d)); child.on("close", () => resolve(buf)); child.on("error", () => resolve(buf));
         setTimeout(() => child.kill("SIGTERM"), 600_000);
